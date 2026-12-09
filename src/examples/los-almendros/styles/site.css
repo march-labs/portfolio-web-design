@@ -47,7 +47,7 @@ nav a:last-child { color: var(--crema); font-weight: 700 }
 .button { display: inline-flex; width: fit-content; align-items: center; padding: .72rem 1.1rem; border: 1px solid var(--line); min-height: 45px }
 .button:hover { border-color: var(--cal) }
 .primary { background: var(--almagre); color: #fff; border-color: var(--almagre) }
-.text-link { padding: 0; border-bottom: 1px solid currentColor; width: fit-content }
+.text-link { padding: 0; border-bottom: 1px solid currentColor; width: fit-content; max-width: 100%; overflow-wrap: anywhere }
 .mobile-nav { display: none }
 .menu-overlay { border: 0; padding: 0; margin: 0; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: var(--grada); color: var(--cal) }
 html:has(.menu-overlay[open]) { overflow: hidden }
@@ -227,7 +227,7 @@ thead th { color: var(--tiza); font-weight: 400 }
   .form-actions { border: 0; padding: 0; margin: 0 }
 }
 @media (max-width: 630px) {
-  .split, .team-section { grid-template-columns: 1fr }
+  .split, .team-section { grid-template-columns: minmax(0, 1fr) }
   .split > :is(:first-child, :last-child), .team-section > :is(:first-child, :last-child) { grid-column: 1 }
   .signup { border-inline: 0; padding-inline: 0 }
   .news-grid, .gallery, .fields { grid-template-columns: 1fr }
