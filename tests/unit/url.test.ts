@@ -8,14 +8,14 @@ describe('url', () => {
   })
 
   it('conserva la barra final en las rutas de páginas', () => {
-    expect(url('ruido/')).toBe('/portfolio-web-design/ruido/')
+    expect(url('ruido/')).toBe('/ruido/')
   })
 
   it('une las rutas de recursos sin duplicar barras', () => {
-    expect(url('/examples/ruido/img/a.webp')).toBe('/portfolio-web-design/examples/ruido/img/a.webp')
+    expect(url('/examples/ruido/img/a.webp')).toBe('/examples/ruido/img/a.webp')
   })
 
   it('devuelve la raíz del sitio cuando la ruta está vacía', () => {
-    expect(url('')).toBe('/portfolio-web-design/')
+    expect(url('')).toBe('/')
   })
 })

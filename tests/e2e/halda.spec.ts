@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 
-const route = '/portfolio-web-design/halda/'
+const route = '/halda/'
 
 test('HALDA validates, previews local images, restores metadata and downloads a printable receipt', async ({ page }) => {
   await page.goto(route + 'contacto/')

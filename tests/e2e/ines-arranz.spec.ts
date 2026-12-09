@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import sharp from 'sharp'
 
-const base = '/portfolio-web-design/ines-arranz/'
+const base = '/ines-arranz/'
 
 test('la agenda completa la reserva y descarga el calendario', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-07-20T08:00:00Z'))

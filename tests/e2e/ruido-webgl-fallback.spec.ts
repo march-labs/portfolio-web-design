@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const home = '/portfolio-web-design/ruido/'
+const home = '/ruido/'
 
 test.use({ launchOptions: { args: ['--disable-webgl'] } })
 

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const home = '/portfolio-web-design/ruido/'
+const home = '/ruido/'
 
 test('renders the campaign and confirms newsletter signup locally at 375 px', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 })

@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 
-const base = '/portfolio-web-design/lia-ferro/'
+const base = '/lia-ferro/'
 
 test('lleva un flash al cuerpo, ajusta el tamaño y confirma una cita', async ({ page }) => {
   await page.goto(base + 'flash/')

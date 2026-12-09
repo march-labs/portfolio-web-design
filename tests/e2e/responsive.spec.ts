@@ -104,7 +104,7 @@ for (const [width, height] of viewports) {
             { slug: 'bloc-380', size: 'M', color: 'Asfalto', qty: 1 },
           ])))
         }
-        await page.goto(`/portfolio-web-design/${path}`)
+        await page.goto(`/${path}`)
         if (name === 'checkout') await expect(page.locator('[data-checkout-active]')).toBeVisible()
         await page.evaluate(async () => {
           await document.fonts.ready
@@ -169,7 +169,7 @@ for (const [width, height] of viewports) {
 test('the hero reveals the photo, docks the wordmark, and holds the final frame', async ({ page, reducedMotion }) => {
   test.skip(reducedMotion === 'reduce', 'The reduced-motion hero is stacked')
   await page.setViewportSize({ width: 844, height: 390 })
-  await page.goto('/portfolio-web-design/ruido/')
+  await page.goto('/ruido/')
   await page.evaluate(() => document.fonts.ready)
   const stage = page.locator('[data-hero-stage]')
   const word = stage.locator('[data-wordmark]')

@@ -4,7 +4,7 @@ import sharp from 'sharp'
 
 const origin = process.argv[2] ?? 'http://127.0.0.1:4321'
 const folder = 'public/examples/halda/img'
-const route = '/portfolio-web-design/halda/'
+const route = '/halda/'
 const shots = [
   ['hero', ''], ['surface', 'inspeccion-superficial'], ['bin', 'bin-picking'],
   ['pcb', 'aoi-placas'], ['laser', 'metrologia-3d'], ['dpm', 'trazabilidad-dpm'], ['edge', 'hardware-edge'],

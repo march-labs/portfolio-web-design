@@ -2,7 +2,7 @@ import { copyFile, mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
 import sharp from 'sharp'
 
-const root = new URL(process.argv[2] ?? 'http://127.0.0.1:4399/portfolio-web-design/')
+const root = new URL(process.argv[2] ?? 'http://127.0.0.1:4399/')
 const output = new URL('../../public/showcase/img/screens/', import.meta.url)
 const examples = ['ruido', 'bar-caribe', 'ines-arranz', 'mares', 'simon-lera', 'lia-ferro', 'los-almendros', 'pinar-alto', 'ramal', 'halda', 'las-moreras']
 const selected = process.argv.slice(3)

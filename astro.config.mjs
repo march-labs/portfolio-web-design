@@ -1,10 +1,10 @@
 import { defineConfig } from 'astro/config'
 
-// Por defecto, GitHub Pages (tests y CI). La imagen Docker de Dokploy compila con
-// SITE_URL=https://marchrovira.com y BASE_PATH=/ (ver Dockerfile).
+// Se publica en https://marchrovira.com (Dokploy, ver Dockerfile). SITE_URL y BASE_PATH
+// permiten compilar para otra URL o subruta sin tocar el código.
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://march-labs.github.io',
-  base: process.env.BASE_PATH ?? '/portfolio-web-design',
+  site: process.env.SITE_URL ?? 'https://marchrovira.com',
+  base: process.env.BASE_PATH ?? '/',
   output: 'static',
   trailingSlash: 'always',
 })

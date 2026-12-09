@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 import sharp from 'sharp'
 
-const base = '/portfolio-web-design/'
+const base = '/'
 const endpoint = 'https://script.google.com/macros/s/**'
 const next = (page: Page) => page.getByRole('button', { name: 'Siguiente' }).click()
 const choose = (page: Page, name: string | RegExp) => page.getByRole('radio', { name }).check()

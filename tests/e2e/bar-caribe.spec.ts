@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const root = '/portfolio-web-design/bar-caribe/'
+const root = '/bar-caribe/'
 
 test('la pizarra cambia con el día en Madrid', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-11-24T12:00:00Z'))

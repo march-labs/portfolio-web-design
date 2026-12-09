@@ -3,7 +3,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from '@playwright/test';
 
 const origin = 'http://localhost:4321';
-const paths = ['', 'ruido/', 'ruido/tienda/'].map((page) => '/portfolio-web-design/' + page);
+const paths = ['', 'ruido/', 'ruido/tienda/'].map((page) => '/' + page);
 const preview = spawn('npm', ['run', 'preview', '--', '--host', 'localhost', '--port', '4321'], {
   env: { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' },
   stdio: ['ignore', 'pipe', 'inherit'],

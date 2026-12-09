@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const home = '/portfolio-web-design/ruido/'
+const home = '/ruido/'
 
 async function addRonda(page: Page) {
   await page.goto(`${home}producto/ronda/`)

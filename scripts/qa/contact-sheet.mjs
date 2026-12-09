@@ -4,7 +4,7 @@ import { chromium } from '@playwright/test'
 import sharp from 'sharp'
 
 const usage = 'Usage: node scripts/qa/contact-sheet.mjs <out.jpg> <path1> [path2 ...] [--scroll=0,0.5,1]'
-const site = new URL('http://127.0.0.1:4321/portfolio-web-design/')
+const site = new URL('http://127.0.0.1:4321/')
 const viewports = [
   { width: 1440, height: 900 },
   { width: 390, height: 844 },

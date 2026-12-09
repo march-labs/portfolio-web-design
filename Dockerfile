@@ -1,7 +1,7 @@
 # Imagen de la web para Dokploy: compila con Node 24 y sirve el estático (dist/) con nginx.
 # Argumento de compilación (Dokploy → Build Args):
 #   SITE_URL      URL pública final (canónicas). Por defecto https://marchrovira.com
-#   BASE_PATH     ruta base. Por defecto / (GitHub Pages usaba /portfolio-web-design)
+#   BASE_PATH     ruta base. Por defecto /
 # Variable en tiempo de ejecución (Dokploy → Environment):
 #   X_ROBOTS_TAG  vacío en producción; "noindex, nofollow" en copias de prueba/staging.
 # Las PUBLIC_* de Astro también son de compilación: añadirlas como ARG/ENV aquí si se usan.

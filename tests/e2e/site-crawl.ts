@@ -1,6 +1,6 @@
 import { expect, type Page } from '@playwright/test'
 
-export const siteRoot = '/portfolio-web-design/'
+export const siteRoot = '/'
 
 export async function crawlSite(page: Page, baseURL: string, options: { inspect?: () => Promise<void>; checkImages?: boolean }) {
   const origin = new URL(baseURL).origin

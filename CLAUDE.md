@@ -31,9 +31,9 @@ Lee `AGENTS.md` (mapa del código, reglas y comandos). Este archivo solo describ
 - `scripts/photos/fetch-candidates.mjs` (adaptar queries) → hojas de contactos → Claude elige → `scripts/photos/apply-selection.mjs <map.json>` (recorta, optimiza, registra la descarga y escribe CREDITS.md). Sin logos visibles, sin fotos IA. **Nunca** saltarse el anti-bot de unsplash.com.
 
 ## Git y deploy
-- Trabajar en la rama de la sesión; el dueño autorizó fusionar en `main` (fast-forward) cuando todo pasa. Push a `main` despliega a GitHub Pages (workflow `deploy.yml`).
-- Comprobar el run: `gh api "repos/march-labs/portfolio-web-design/actions/runs?per_page=1"` hasta `completed success`.
-- URL: https://march-labs.github.io/portfolio-web-design/
+- Trabajar en la rama de la sesión; el dueño autorizó fusionar en `main` (fast-forward) cuando todo pasa. Push a `main` → CI (`ci.yml`: tests, build, imagen) → si pasa, tag `release-<sha>` → Dokploy despliega en marchrovira.com.
+- Comprobar el run: `gh api "repos/march-labs/portfolio-web-design/actions/runs?per_page=1"` hasta `completed success`; después la web tarda ~1-2 min en actualizarse.
+- URL: https://marchrovira.com/ (`www` redirige a la raíz). GitHub Pages retirado el 2026-12-09.
 
 ## Proceso por ejemplo nuevo
 Una **sesión nueva por ejemplo**. Brainstorm corto con el dueño (cliente, tono, páginas) → spec en `docs/superpowers/specs/` → plan en `docs/superpowers/plans/` → 2–3 briefs grandes a Codex → revisión con hoja de contactos → deploy. Cada ejemplo con identidad visual propia (anti-plantilla, anti-estética IA; ver spec de RUIDO como referencia de nivel).

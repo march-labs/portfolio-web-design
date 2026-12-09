@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const base = '/portfolio-web-design/'
+const base = '/'
 const examples = [
   ['RUIDO', 'ruido'],
   ['Bar Caribe', 'bar-caribe'],

@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 
-const base = '/portfolio-web-design/los-almendros/'
+const base = '/los-almendros/'
 
 const dateFields = (page: Page) => [
   page.getByLabel('Año', { exact: true }),

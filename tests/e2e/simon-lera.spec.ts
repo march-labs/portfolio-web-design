@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const home = '/portfolio-web-design/simon-lera/'
+const home = '/simon-lera/'
 const wall = `${home}obra/`
 const first = `${wall}linea-de-retirada/`
 

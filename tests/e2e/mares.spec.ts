@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-const base = '/portfolio-web-design/mares/'
+const base = '/mares/'
 const detail = base + 'propiedades/patio-de-sant-jaume/'
 
 test('los filtros guardan la URL y actualizan listado y mapa', async ({ page }) => {
