@@ -1,0 +1,68 @@
+# CI para marchrovira.com (Dokploy). En main, si todo pasa, crea el tag release-<sha>:
+# Dokploy (trigger «On Tag») despliega con él. Los e2e de Playwright se ejecutan en local (npm run e2e).
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ASTRO_TELEMETRY_DISABLED: 1
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  build:
+    name: Tests y compilación
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - name: Compilar para marchrovira.com
+        run: npm run build
+        env:
+          SITE_URL: https://marchrovira.com
+          BASE_PATH: /
+
+  image:
+    name: Probar la imagen Docker
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - run: sh scripts/deploy/test-image.sh
+
+  release:
+    name: Marcar para desplegar
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: image
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Crear y subir el tag release-<sha>
+        run: |
+          set -eu
+          tag="release-${GITHUB_SHA}"
+          if git ls-remote --exit-code --tags origin "refs/tags/${tag}" >/dev/null; then
+            echo "El tag ${tag} ya existe; no se repite el despliegue."
+            exit 0
+          fi
+          git tag "${tag}" "${GITHUB_SHA}"
+          git push origin "refs/tags/${tag}"

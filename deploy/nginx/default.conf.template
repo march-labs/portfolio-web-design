@@ -1,0 +1,43 @@
+# La imagen oficial de nginx sustituye ${X_ROBOTS_TAG} al arrancar (envsubst solo con variables definidas).
+# Si X_ROBOTS_TAG está vacío, nginx no envía la cabecera.
+# Web estática de Astro (build.format = directory): /ruta → /ruta/index.html. Sin fallback de SPA.
+server {
+    listen 80;
+    server_name _;
+    root /usr/share/nginx/html;
+    server_tokens off;
+    # Detrás del túnel/Traefik nginx ve http y :80: nunca generar redirecciones absolutas.
+    absolute_redirect off;
+    gzip on;
+    gzip_types text/css application/javascript application/json image/svg+xml text/plain application/xml;
+
+    error_page 404 /404.html;
+
+    # Ficheros ocultos (.git, .env...) → 404.
+    location ~ (^|/)\. {
+        return 404;
+    }
+
+    location = /404.html {
+        internal;
+        include /etc/nginx/snippets/security-headers.conf;
+        add_header X-Robots-Tag "${X_ROBOTS_TAG}" always;
+        add_header Cache-Control "no-cache" always;
+    }
+
+    # Recursos de Astro con hash en el nombre: caché larga.
+    location /_astro/ {
+        include /etc/nginx/snippets/security-headers.conf;
+        add_header X-Robots-Tag "${X_ROBOTS_TAG}" always;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+        try_files $uri =404;
+    }
+
+    # Páginas: el fichero, o la carpeta con index.html (sin redirigir), o 404.
+    location / {
+        include /etc/nginx/snippets/security-headers.conf;
+        add_header X-Robots-Tag "${X_ROBOTS_TAG}" always;
+        add_header Cache-Control "no-cache" always;
+        try_files $uri $uri/index.html $uri.html =404;
+    }
+}
