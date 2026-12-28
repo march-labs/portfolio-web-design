@@ -2,6 +2,8 @@
 
 Lee `AGENTS.md` (mapa del código, reglas y comandos). Este archivo solo describe **cómo trabaja Claude**.
 
+Para diseñar o revisar una web, usa la skill `diseno-web` (`.claude/skills/diseno-web/SKILL.md`).
+
 ## Reparto de trabajo (decisión del dueño, no negociable)
 - **Claude = cabeza pensante**: dirección de diseño, specs, briefs, elección de fotos, revisión visual, commits y deploy.
 - **Codex = mano de obra**: escribe TODO el código. Claude no escribe código salvo arreglos de 1–3 líneas.
