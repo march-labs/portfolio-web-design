@@ -228,6 +228,17 @@ main > .wrap:first-child {
 .turn.spine img:first-child {
   transform: translateX(-3%);
 }
+@media (prefers-reduced-motion: reduce) {
+  .volume img + img,
+  .spine img:first-child,
+  .grid a:hover img:first-child {
+    visibility: hidden;
+  }
+  .spine img + img,
+  .grid a:hover img + img {
+    visibility: visible;
+  }
+}
 @media (hover: hover) and (pointer: fine) {
   .grid a:hover img:first-child {
     opacity: 0;
