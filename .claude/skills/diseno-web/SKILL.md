@@ -7,10 +7,13 @@ description: Criterio propio para diseñar, rediseñar o revisar las webs de est
 
 Complementa a `frontend-design` (dirección visual general). Aquí está lo que hemos decidido para estas webs. Las reglas técnicas están en `AGENTS.md`.
 
+## Norma principal
+Pocas cosas y bien hechas: buenas prácticas, transiciones suaves y animaciones cuidadas, con un acabado al nivel de Apple (claridad, espacio, foto grande, tipografía precisa). Cada web defiende su propia marca y se distingue de las demás. No se acumulan efectos ni estilos: si la web ya funciona, se limpia y se afina, no se rediseña.
+
 ## 1. Antes de diseñar
 - **Cliente:** qué vende, a quién y qué debe hacer el visitante. Los materiales, los datos y el vocabulario de su oficio dan la forma de la web.
 - **Referencias:** mira `agent-hub/ideas/reels/`. De cada una apunta qué se toma (composición, ritmo, tiempo de una animación) y qué no (textos, fotos, marca, código). Combina varias; no calques una.
-- **Patrones:** los mecanismos ya analizados y la web a la que van están en `references/patrones-reels.md`.
+- **Patrones:** si hace falta un mecanismo concreto, hay ejemplos en `references/patrones-reels.md`. Es una consulta, no una lista de tareas.
 - **Un gesto protagonista:** una sola idea memorable, que salga del oficio. Consulta el registro del final para no repetirla. Todo lo demás la acompaña.
 - **Prueba de intercambio:** cambia el nombre del cliente por el de otro sector. Si la web sigue funcionando igual, falta idea.
 

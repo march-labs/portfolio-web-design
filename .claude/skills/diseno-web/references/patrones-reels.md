@@ -1,33 +1,33 @@
 # Patrones vistos en los reels
 
-Fuente: `agent-hub/ideas/reels/assets/` (hojas de contacto y avances animados a 2×). Se toma el mecanismo, nunca la marca, los textos ni las fotos. Cada web usa uno o dos, y dos webs no comparten el mismo como gesto principal.
+Fuente: `agent-hub/ideas/reels/assets/` (hojas de contacto y avances animados a 2×). Se toma el mecanismo, nunca la marca, los textos ni las fotos. Es material de consulta: una web usa uno o dos como mucho, y muchas no necesitan ninguno.
 
 ## Entre secciones
-| Patrón | Qué se ve | Encaja con | Web propuesta |
-|---|---|---|---|
-| Hoja que sube | La sección nueva entra algo girada, tapa la anterior y se endereza | Marcas con carácter, papel, carteles | Bar Caribe |
-| Píxeles | El borde se deshace en cuadrados de los colores de la marca | Tecnología, datos | HALDA |
-| Arco de luz | Un arco con degradado sube y cambia la página de clara a oscura | Tiempo, luz, noche | Marès |
+| Patrón | Qué se ve | Encaja con |
+|---|---|---|
+| Hoja que sube | La sección nueva entra algo girada, tapa la anterior y se endereza | Marcas con carácter, papel, carteles |
+| Píxeles | El borde se deshace en cuadrados de los colores de la marca | Tecnología, datos |
+| Arco de luz | Un arco con degradado sube y cambia la página de clara a oscura | Tiempo, luz, noche |
 
 ## Entre páginas
-| Patrón | Qué se ve | Encaja con | Web propuesta |
-|---|---|---|---|
-| Cortina | La página nueva sube desde abajo, la vieja se aleja y oscurece, y el titular aparece por líneas | Fotos a sangre | Las Moreras |
-| Continuidad | Lo pulsado crece hasta ser la cabecera siguiente | Catálogos y fichas | Marès, índice |
+| Patrón | Qué se ve | Encaja con |
+|---|---|---|
+| Cortina | La página nueva sube desde abajo, la vieja se aleja y oscurece, y el titular aparece por líneas | Fotos a sangre |
+| Continuidad | Lo pulsado crece hasta ser la cabecera siguiente | Catálogos y fichas |
 
 ## Con el scroll
-| Patrón | Qué se ve | Encaja con | Web propuesta |
-|---|---|---|---|
-| Foto fija y ficha encima | La foto a sangre se queda, una ficha pasa por delante y sus datos se completan | Servicio con datos | Los Almendros |
-| Foto que se oscurece | Se queda de fondo y el texto sube sobre ella; una miniatura la recuerda | Personas y perfiles | Pinar Alto |
-| Título fijo y pasos | Izquierda quieta; a la derecha cada paso tapa al anterior | Procesos de verdad | RAMAL |
-| Mosaico que se acerca | Se amplía hasta que una foto llena la pantalla | Muchas fotos buenas | Lía Ferro |
+| Patrón | Qué se ve | Encaja con |
+|---|---|---|
+| Foto fija y ficha encima | La foto a sangre se queda, una ficha pasa por delante y sus datos se completan | Servicio con datos |
+| Foto que se oscurece | Se queda de fondo y el texto sube sobre ella; una miniatura la recuerda | Personas y perfiles |
+| Título fijo y pasos | Izquierda quieta; a la derecha cada paso tapa al anterior | Procesos de verdad |
+| Mosaico que se acerca | Se amplía hasta que una foto llena la pantalla | Muchas fotos buenas |
 
 ## Fotos
-| Patrón | Qué se ve | Encaja con | Web propuesta |
-|---|---|---|---|
-| Columna de fotos | Tamaños distintos que corren junto a un texto fijo | Oficio, proceso | Simón Lera |
-| Fotos en órbita | Salen del centro y rodean una frase | Marca tranquila | Inés Arranz |
+| Patrón | Qué se ve | Encaja con |
+|---|---|---|
+| Columna de fotos | Tamaños distintos que corren junto a un texto fijo | Oficio, proceso |
+| Fotos en órbita | Salen del centro y rodean una frase | Marca tranquila |
 
 ## Cursor y respuesta
 - **Lista gigante:** el nombre bajo el cursor se enciende, los demás quedan grises y la foto cambia. Marès y el índice.
