@@ -13,7 +13,7 @@ function render() {
   const totalQty = String(lines.reduce((sum, line) => sum + line.qty, 0))
   if (count.textContent !== totalQty) {
     count.textContent = totalQty
-    if (!prefersReducedMotion()) animate(count, { opacity: [.35, 1], y: [-4, 0] }, { duration: .22 })
+    if (!prefersReducedMotion()) animate(count, { opacity: [.35, 1], y: [-4, 0] }, { duration: .22, ease: [.23, 1, .32, 1] })
   }
 
   const list = drawer.querySelector('[data-cart-lines]')!
@@ -32,7 +32,7 @@ function render() {
     image.srcset = srcset
     image.src = src
     row.querySelector('[data-name]')!.textContent = product.name
-    row.querySelector('[data-variant]')!.textContent = `${line.color} / ${product.sizes.length ? line.size : 'Única'}`
+    row.querySelector('[data-variant]')!.textContent = `${line.color}, ${product.sizes.length ? line.size : 'Única'}`
     row.querySelector('[data-price]')!.textContent = euros.format(product.price * line.qty)
     row.querySelector('[data-qty]')!.textContent = String(line.qty)
     row.querySelectorAll<HTMLButtonElement>('[data-delta]').forEach(button => {

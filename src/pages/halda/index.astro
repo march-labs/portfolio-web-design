@@ -10,14 +10,12 @@ import { route } from '../../examples/halda/lib/paths'
 <Layout>
   <section class="hero wrap">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="cross" aria-hidden="true"></span> Ingeniería de visión · Bilbao</p>
       <h1>Vemos lo que<br /> tu línea <em>no ve.</em></h1>
-      <p>Diseñamos sistemas de visión artificial y hardware a medida para inspeccionar, medir y guiar en planta.</p>
+      <p>Diseñamos en Bilbao sistemas de visión artificial y hardware a medida para inspeccionar, medir y guiar en planta.</p>
       <div class="actions"><a class="button primary" href={route('contacto/')}>Cuéntanos tu reto</a><a class="inline-link" href={route('casos/')}>Explorar casos</a></div>
     </div>
     <figure class="hero-figure">
       <Scene scene="hero" label="Estación óptica con cámara, cinta de inspección y réplica en nube de puntos" eager />
-      <figcaption><span>FIG. 01 / ESTACIÓN DE INSPECCIÓN</span><span>HALDA · I+D</span></figcaption>
     </figure>
   </section>
   <div class="telemetry">
@@ -29,11 +27,10 @@ import { route } from '../../examples/halda/lib/paths'
     </dl>
   </div>
   <section class="wrap section" data-selector>
-    <p class="eyebrow"><span class="cross" aria-hidden="true"></span> Aplicaciones</p>
     <h2>Casos de uso</h2>
     <div class="selector">
       <div class="case-list" role="group" aria-label="Elegir caso de uso">
-        {cases.map((item, index) => <button type="button" data-case={item.scene} aria-pressed={index === 0}><span class="mono">{String(index + 1).padStart(2, '0')}</span><span>{item.title}</span></button>)}
+        {cases.map((item, index) => <button type="button" data-case={item.scene} aria-pressed={index === 0}><span>{item.title}</span></button>)}
       </div>
       <div class="case-display">
         <Scene scene="surface" label={cases[0].intro} />
@@ -42,7 +39,6 @@ import { route } from '../../examples/halda/lib/paths'
     </div>
   </section>
   <section class="wrap section">
-    <p class="eyebrow"><span class="cross" aria-hidden="true"></span> Capacidades</p>
     <h2>Del sensor al PLC.</h2>
     <div class="feature-grid">
       {[
@@ -56,15 +52,15 @@ import { route } from '../../examples/halda/lib/paths'
     <a class="inline-link" href={route('servicios/')}>Ver servicios</a>
   </section>
   <section class="wrap section pinned">
-    <div><p class="eyebrow"><span class="cross" aria-hidden="true"></span> Método</p><h2>De la muestra a la planta.</h2></div>
-    <ol class="method">{method.map(([name, description], index) => <li><span class="mono">0{index + 1}</span><div><h3>{name}</h3><p>{description}</p></div></li>)}</ol>
+    <div><h2>De la muestra a la planta.</h2></div>
+    <ol class="method">{method.map(([name, description], index) => <li><span class="mono">{index + 1}</span><div><h3>{name}</h3><p>{description}</p></div></li>)}</ol>
   </section>
   <section class="wrap section lab-split">
-    <div><p class="eyebrow"><span class="cross" aria-hidden="true"></span> Laboratorio · Bilbao</p><h2>La prueba empieza con tu pieza.</h2><p>Replicamos la geometría del puesto y ensayamos con lotes buenos, defectos límite y condiciones reales de iluminación.</p><a class="inline-link" href={route('laboratorio/')}>Conocer el laboratorio</a></div>
+    <div><h2>La prueba empieza con tu pieza.</h2><p>En el laboratorio de Bilbao replicamos la geometría del puesto y ensayamos con lotes buenos, defectos límite y condiciones reales de iluminación.</p><a class="inline-link" href={route('laboratorio/')}>Conocer el laboratorio</a></div>
     <Photo name="banco-pruebas" alt="Técnico en un banco de pruebas" />
   </section>
   <section class="wrap section">
-    <p class="eyebrow"><span class="cross" aria-hidden="true"></span> Sectores</p><h2>Ingeniería para fábrica.</h2>
+    <h2>Visión en fábrica.</h2>
     <Photo name="linea-robots" alt="Robots en una línea de automoción" width={1600} height={900} sizes="92vw" class="photo-banner" />
     <ul class="word-list">{sectors.map(sector => <li>{sector}</li>)}</ul>
     <dl class="stats">

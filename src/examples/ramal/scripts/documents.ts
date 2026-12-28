@@ -35,11 +35,11 @@ li{margin-bottom:.4rem}li,dl div{break-inside:avoid}
 export function downloadDossier() {
   const sections = [
     ['Datos de empresa', documentRows([['Actividad', 'Montaje, legalización, puesta en marcha y mantenimiento de instalaciones MEP'], ['Base operativa', 'Zaragoza'], ['Fundación', '2003'], ['Equipo', '85 técnicos propios']])],
-    ['Capacidades', '<ul>' + disciplines.map(({ name, scope }) => `<li><strong>${escape(name)}</strong> · ${escape(scope)}</li>`).join('') + '</ul>'],
+    ['Capacidades', '<ul>' + disciplines.map(({ name, scope }) => `<li><strong>${escape(name)}</strong>, ${escape(scope)}</li>`).join('') + '</ul>'],
     ['Certificaciones y homologaciones', '<p>Documentación simulada.</p><ul>' + certifications.map(item => `<li>${escape(item)}</li>`).join('') + '</ul>'],
-    ['Obras seleccionadas', documentRows(projects.slice(0, 3).map(project => [project.name, `${project.place} · ${number(project.area)} m² · ${project.power} · ${project.duration} semanas`]))],
+    ['Obras seleccionadas', documentRows(projects.slice(0, 3).map(project => [project.name, `${project.place}, ${number(project.area)} m², ${project.power}, ${project.duration} semanas`]))],
     ['Contacto', documentRows([['Oficina de estudios', contact], ['Localización', 'Zaragoza']])],
   ]
-  downloadDocument('RAMAL-dossier', 'Dossier de empresa · RAMAL', `<header class="cover"><small>DOSSIER DE EMPRESA / 2026</small><h1>RAMAL<br>Instalaciones Técnicas</h1><p>Instalaciones MEP para ingenierías y constructoras.</p><p>Empresa ficticia · Zaragoza</p></header>` +
+  downloadDocument('RAMAL-dossier', 'Dossier de empresa, RAMAL', `<header class="cover"><small>DOSSIER DE EMPRESA / 2026</small><h1>RAMAL<br>Instalaciones Técnicas</h1><p>Instalaciones MEP para ingenierías y constructoras.</p><p>Empresa ficticia, Zaragoza</p></header>` +
     sections.map(([title, content]) => `<section><h2>${title}</h2>${content}</section>`).join(''))
 }

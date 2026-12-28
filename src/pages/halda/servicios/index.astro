@@ -5,7 +5,7 @@ import Closing from '../../../examples/halda/components/Closing.astro'
 import { services } from '../../../examples/halda/data/company'
 ---
 <Layout title="Servicios" section="servicios/">
-  <section class="wrap page-head"><p class="eyebrow"><span class="cross" aria-hidden="true"></span> Ingeniería industrial</p><h1>Del ensayo al <em>despliegue.</em></h1><p>Un equipo de visión, electrónica, mecánica, software embebido y datos para diseñar y mantener sistemas de planta.</p></section>
+  <section class="wrap page-head"><h1>Del ensayo al <em>despliegue.</em></h1><p>Un equipo de visión, electrónica, mecánica, software embebido y datos para diseñar y mantener sistemas de planta.</p></section>
   <section class="wrap section" aria-label="Servicios">
     <Photo name="brazo-silueta" width={1600} height={900} sizes="92vw" class="photo-banner" />
     <div class="feature-grid">{services.map(([name, description]) => <article><h2>{name}</h2><p>{description}</p></article>)}</div>

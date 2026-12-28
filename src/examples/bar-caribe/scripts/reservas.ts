@@ -27,12 +27,12 @@ form.addEventListener('submit', event => {
   const day = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'Europe/Madrid' }).format(date)
   ticket.querySelector('[data-confirmation-name]')!.textContent = reservation.name
   ticket.querySelector('[data-confirmation-details]')!.textContent =
-    `${day} · ${reservation.time} · ${reservation.guests} ${reservation.guests === 1 ? 'comensal' : 'comensales'}`
+    `${day}, ${reservation.time}, ${reservation.guests} ${reservation.guests === 1 ? 'comensal' : 'comensales'}`
   form.hidden = true
   ticket.hidden = false
   ticket.focus()
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    animate(ticket, { opacity: [0, 1], y: [-20, 0] }, { duration: .35 })
+    animate(ticket, { opacity: [0, 1], y: [-20, 0] }, { duration: .3, ease: [.23, 1, .32, 1] })
   }
 })
 

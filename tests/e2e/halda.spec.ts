@@ -33,7 +33,7 @@ test('HALDA validates, previews local images, restores metadata and downloads a 
   await page.getByLabel('Correo profesional').fill('ane@example.com')
   await page.getByRole('button', { name: 'Ver resumen' }).click()
   await expect(page.getByRole('heading', { name: /Resumen y estimación/ })).toBeVisible()
-  await expect(page.getByText('Inspección · 6 semanas')).toBeVisible()
+  await expect(page.getByText('Inspección, 6 semanas')).toBeVisible()
   await expect(page.getByText('115 × 80,5 mm')).toBeVisible()
   const code = await page.locator('[data-reference]').textContent()
   expect(code).toMatch(/^HLD-26-[0-9A-Z]{4}$/)

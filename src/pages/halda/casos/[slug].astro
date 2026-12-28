@@ -13,9 +13,9 @@ const { item } = Astro.props
 <Layout title={item.title} section="casos/">
   <section class="wrap page-head">
     <a class="inline-link" href={route('casos/')}>Todos los casos</a>
-    <p class="eyebrow">{item.sector} · {item.tech}</p><h1>{item.title}.</h1><p>{item.intro}</p>
+    <h1>{item.title}.</h1><p>{item.sector}, {item.tech}</p><p>{item.intro}</p>
   </section>
-  <figure class="wrap detail-scene"><Scene scene={item.scene} label={item.intro} eager /><figcaption>Modelo de la estación · {item.tech}</figcaption></figure>
+  <figure class="wrap detail-scene"><Scene scene={item.scene} label={item.intro} eager /><figcaption>Modelo de la estación, {item.tech}</figcaption></figure>
   <section class="wrap section">
     <div class="feature-grid">
       <article><h2>Reto</h2><p>{item.challenge}</p></article>
@@ -26,7 +26,7 @@ const { item } = Astro.props
     )}</div>}
     <h2>Resultado</h2>
     <ul class="word-list">{item.metrics.map(metric => <li>{metric}</li>)}</ul>
-    <p class="mono">{item.weeks} semanas · {item.stack}</p>
+    <p class="mono">{item.weeks} semanas, {item.stack}</p>
     <blockquote><p>«{item.quote}»</p><footer>{item.person}</footer></blockquote>
   </section>
   <Closing />

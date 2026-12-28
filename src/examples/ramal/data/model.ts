@@ -9,12 +9,12 @@ const pipe = (x: number, y: number, z: number, length: number, diameter: number,
 }
 
 export const layers = [
-  { id: 'estructura', code: 'A-00', name: 'Estructura', size: '12.000 × 9.000 mm', color: '#C9CCC9', lift: 0,
+  { id: 'estructura', name: 'Estructura', size: '12.000 × 9.000 mm', color: '#C9CCC9', lift: 0,
     parts: [
       box(0, -.17, 0, 12, .34, 9),
       ...[-5.55, 5.55].flatMap(x => [-4.05, 4.05].map(z => box(x, 1.5, z, .36, 3, .36))),
     ] },
-  { id: 'fontaneria', code: 'F-04', name: 'Fontanería', size: 'DN 50 / DN 110', color: '#3F8C7A', lift: .72,
+  { id: 'fontaneria', name: 'Fontanería', size: 'DN 50 / DN 110', color: '#3F8C7A', lift: .72,
     parts: [
       ...[-3.28, -2.95].flatMap((z, i) => [
         pipe(-1.1, .22, z, 7.8, .12 + i * .06, 0),
@@ -23,7 +23,7 @@ export const layers = [
       ]),
       pipe(2.76, .22, 1.6, .78, .25, 2, .8),
     ] },
-  { id: 'pci', code: 'PCI-03', name: 'Incendios', size: 'DN 80 / DN 25', color: '#B5473A', lift: 1.45,
+  { id: 'pci', name: 'Incendios', size: 'DN 80 / DN 25', color: '#B5473A', lift: 1.45,
     parts: [
       pipe(-3.6, 2.12, 0, 7, .14, 2),
       ...[-3.45, -.15, 3.45].flatMap(z => [
@@ -34,7 +34,7 @@ export const layers = [
         ]),
       ]),
     ] },
-  { id: 'clima', code: 'M-02', name: 'Climatización', size: '600 × 350 mm', color: '#4F8FB8', lift: 2.22,
+  { id: 'clima', name: 'Climatización', size: '600 × 350 mm', color: '#4F8FB8', lift: 2.22,
     parts: [
       box(.3, 2.72, -.95, 8.8, .35, .6),
       box(-4.6, 2.65, -.95, 1.15, .62, 1.2, .82),
@@ -44,7 +44,7 @@ export const layers = [
         ...[-.19, 0, .19].map(offset => box(x + offset, 2.37, 2.35, .035, .035, .55, .62)),
       ]),
     ] },
-  { id: 'electricidad', code: 'E-01', name: 'Electricidad', size: '300 × 60 mm', color: '#D9A441', lift: 3,
+  { id: 'electricidad', name: 'Electricidad', size: '300 × 60 mm', color: '#D9A441', lift: 3,
     parts: [
       box(-.3, 3.15, 2.98, 9, .06, .3),
       ...[2.82, 3.14].map(z => box(-.3, 3.23, z, 9, .16, .045)),
@@ -53,7 +53,7 @@ export const layers = [
       box(4.17, 1.27, 2.98, .88, 1.55, .53, .8),
       box(4.17, 1.65, 3.26, .44, .22, .04, .63),
     ] },
-  { id: 'fotovoltaica', code: 'FV-05', name: 'Fotovoltaica', size: '12 módulos · cubierta', color: '#7B6FB0', lift: 4,
+  { id: 'fotovoltaica', name: 'Fotovoltaica', size: '12 módulos, cubierta', color: '#7B6FB0', lift: 4,
     parts: [
       box(0, 3.72, -1.45, 11.6, .15, 5.05, .85),
       ...[-3, -1.45, .1].flatMap(z => [-3.6, -1.2, 1.2, 3.6].flatMap(x => [

@@ -6,6 +6,7 @@ import '@fontsource-variable/newsreader/opsz-italic.css'
 import '@fontsource/geist-sans/latin-400.css'
 import '@fontsource/geist-sans/latin-500.css'
 import '@fontsource/geist-sans/latin-600.css'
+import '../../lib/press.css'
 import './styles/base.css'
 
 const { title, description = 'Psicología en Ruzafa, Valencia, y online.' } = Astro.props
@@ -20,8 +21,8 @@ const links = [['', 'Inicio'], ['sobre-mi/', 'Sobre mí'], ['blog/', 'Cuaderno']
     <meta name="robots" content="noindex, nofollow" />
     <meta name="description" content={description} />
     <PortfolioIcons name="ines-arranz" />
-    <link rel="alternate" type="application/rss+xml" title="Inés Arranz · Cuaderno" href={url('ines-arranz/rss.xml')} />
-    <title>{title ? title + ' · Inés Arranz' : 'Inés Arranz · Psicología'}</title>
+    <link rel="alternate" type="application/rss+xml" title="Inés Arranz, Cuaderno" href={url('ines-arranz/rss.xml')} />
+    <title>{title ? title + ', Inés Arranz' : 'Inés Arranz, Psicología'}</title>
   </head>
   <body style={`--grain: url("${url('examples/ines-arranz/img/grain.png')}")`}>
     <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -34,8 +35,8 @@ const links = [['', 'Inicio'], ['sobre-mi/', 'Sobre mí'], ['blog/', 'Cuaderno']
     <main id="contenido"><slot /></main>
     <footer class="footer-wrap">
       <div class="shell footer">
-        <div><p class="eyebrow">Consulta de psicología</p><p class="footer-name">Inés Arranz</p><p>Ruzafa, Valencia · Online<br />Col. CV-14872</p></div>
-        <div><p class="eyebrow">Contacto</p><a href="mailto:hola@ines-arranz.example">hola@ines-arranz.example</a><p>Si estás en crisis, llama al <a href="tel:024">024</a>.</p></div>
+        <div><p class="eyebrow">Consulta de psicología</p><p class="footer-name">Inés Arranz</p><p>Ruzafa, Valencia y online<br />Col. CV-14872</p></div>
+        <div><a href="mailto:hola@ines-arranz.example">hola@ines-arranz.example</a><p>Si estás en crisis, llama al <a href="tel:024">024</a>.</p></div>
         <div><a href={url('ines-arranz/privacidad/')}>Privacidad</a><br /><a href={url('')}>Volver al catálogo</a></div>
       </div>
     </footer>

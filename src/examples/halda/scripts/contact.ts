@@ -58,7 +58,7 @@ export function mountContact(form: HTMLFormElement, signal: AbortSignal) {
     get('[data-files]').replaceChildren(...attachments.map(({ name, size, preview }, index) => {
       const item = document.createElement('li')
       const label = document.createElement('span')
-      label.textContent = name + ' · ' + fmt.format(size / 1024) + ' kB' + (preview ? '' : ' · Metadatos guardados')
+      label.textContent = name + ', ' + fmt.format(size / 1024) + ' kB' + (preview ? '' : ', Metadatos guardados')
       if (preview) {
         const thumbnail = document.createElement('img')
         thumbnail.src = preview
@@ -85,14 +85,14 @@ export function mountContact(form: HTMLFormElement, signal: AbortSignal) {
     const rows = Object.entries(data).filter(([, value]) => value).map(([name, value]) => [labels[name], name === 'type' ? types[type] : value])
     rows.push(
       ['Imágenes', attachments.map(file => file.name).join(', ') || 'Sin adjuntos'],
-      ['Prueba de concepto', types[type] + ' · ' + plan.weeks + ' semanas'],
-      ['Plan de fases', plan.phases.map(phase => phase.label + ' (' + phase.weeks + ' sem.)').join(' · ')],
+      ['Prueba de concepto', types[type] + ', ' + plan.weeks + ' semanas'],
+      ['Plan de fases', plan.phases.map(phase => phase.label + ' (' + phase.weeks + ' sem.)').join(', ')],
       ['Resolución sugerida', result.sensor
-        ? fmt.format(result.sensor[0] * result.sensor[1] / 1e6) + ' MP · ' + result.sensor.join(' × ') + ' px'
-        : 'Sensor especial o captura en mosaico · mínimo ' + result.pixels.join(' × ') + ' px'],
+        ? fmt.format(result.sensor[0] * result.sensor[1] / 1e6) + ' MP, ' + result.sensor.join(' × ') + ' px'
+        : 'Sensor especial o captura en mosaico, mínimo ' + result.pixels.join(' × ') + ' px'],
       ['Campo de visión mínimo', result.fov.map(value => fmt.format(value)).join(' × ') + ' mm'],
       ...(result.sensor ? [['Campo de visión con el sensor sugerido', result.frame.map(value => fmt.format(value)).join(' × ') + ' mm']] : []),
-      ['Distancia de trabajo aproximada', result.distance.map(value => fmt.format(value)).join('–') + ' mm · sensor de 11 mm, ópticas de 16–35 mm'],
+      ['Distancia de trabajo aproximada', result.distance.map(value => fmt.format(value)).join('–') + ' mm, sensor de 11 mm, ópticas de 16–35 mm'],
       ['Criterio de muestreo', '3 píxeles por defecto mínimo y 15 % de margen de encuadre'],
     )
     return { rows, code: reference(JSON.stringify({ data, attachments: metadata() })) }
@@ -194,7 +194,7 @@ export function mountContact(form: HTMLFormElement, signal: AbortSignal) {
     documentCopy.documentElement.lang = 'es'
     documentCopy.head.innerHTML = '<meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Justificante ' + code + '</title><style>body{font:16px/1.5 system-ui;color:#181818;max-width:720px;margin:32px auto;padding:0 20px}dt{font-weight:650}dd{margin:0 0 9px}dl div{break-inside:avoid}dd{overflow-wrap:anywhere}@media print{body{margin:0;padding:0}}</style>'
     const heading = documentCopy.createElement('h1')
-    heading.textContent = 'HALDA · Justificante ' + code
+    heading.textContent = 'HALDA, Justificante ' + code
     const notice = documentCopy.createElement('p')
     notice.textContent = demo
     documentCopy.body.append(heading, notice, get('[data-summary]').cloneNode(true))

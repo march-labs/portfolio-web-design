@@ -28,20 +28,27 @@
 .halda .brand { display:inline-flex; align-items:center; gap:9px; width:max-content; font-weight:650; font-size:25px; letter-spacing:-.075em; line-height:1 }
 .halda .brand span { margin-left:-8px; color:var(--niebla) }
 .halda .mast nav { display:flex; gap:clamp(18px,3vw,48px); color:var(--niebla); font-size:14px }
-.halda nav a:hover,.halda nav [aria-current] { color:var(--blanco) }
+@media (hover: hover) and (pointer: fine) {
+.halda nav a:hover { color:var(--blanco) }
+}
+.halda nav [aria-current] { color:var(--blanco) }
 .halda .mast-contact,.halda .menu-toggle { justify-self:end }
 .halda .button,.halda .menu-toggle,.halda dialog button {
   display:inline-flex; align-items:center; justify-content:center; gap:13px; width:max-content; max-width:100%;
   min-height:44px; padding:9px 16px; border:1px solid #3b4248; background:transparent; color:var(--blanco); font-size:14px;
 }
-.halda .button:hover,.halda .menu-toggle:hover { background:var(--acero) }
+@media (hover: hover) and (pointer: fine) {
+.halda .button:hover, .halda .menu-toggle:hover { background:var(--acero) }
+}
 .halda .primary { background:var(--blanco); color:var(--negro); border-color:var(--blanco); font-weight:550 }
+@media (hover: hover) and (pointer: fine) {
 .halda .primary:hover { background:#cbd1d5 }
+}
 .halda .menu-toggle { display:none }
 .halda dialog { width:min(100% - 32px,440px); margin-top:16px; color:var(--blanco); background:var(--carbon); border:1px solid var(--line); padding:24px }
 .halda dialog::backdrop { background:#000b }
 .halda dialog nav { display:grid; gap:16px; padding-top:24px; font-size:24px }
-.halda .eyebrow,.halda .mono,.halda figcaption { font:12px/1.5 var(--mono); letter-spacing:.065em; text-transform:uppercase }
+.halda .eyebrow,.halda .mono,.halda figcaption { font:.875rem/1.5 'Geist Variable', sans-serif }
 .halda .eyebrow { display:flex; align-items:center; gap:10px; color:var(--niebla) }
 .halda .cross,.halda .reticle { display:inline-block; width:13px; height:13px; position:relative; flex:none; color:var(--niebla) }
 .halda .cross::before,.halda .cross::after { content:''; position:absolute; inset:6px 0 auto; height:1px; background:currentColor }
@@ -52,7 +59,9 @@
 .halda .hero-copy>p:not(.eyebrow),.halda .page-head>p:not(.eyebrow) { font-size:clamp(16px,1.5vw,21px); max-width:40ch }
 .halda .actions { display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-top:30px }
 .halda .inline-link { width:max-content; max-width:100%; border-bottom:1px solid #647078; padding:3px 0; font-size:14px }
+@media (hover: hover) and (pointer: fine) {
 .halda .inline-link:hover { border-color:var(--blanco) }
+}
 .halda figure.hero-figure { margin:0 }
 .halda .scene { aspect-ratio:1200/850; background:#060708; position:relative; isolation:isolate; overflow:hidden; width:100%; }
 .halda .hero .scene { aspect-ratio:1.45 }
@@ -63,7 +72,7 @@
 }
 .halda .scene canvas,.halda .scene img,.halda .scene-overlay { position:absolute; inset:0; width:100%; height:100%; }
 .halda .scene img { object-fit:contain }
-.halda .scene-overlay { pointer-events:none; font:11px/1.3 var(--mono) }
+.halda .scene-overlay { pointer-events:none; font:.875rem/1.3 var(--mono) }
 .halda .scene-tag { color:var(--deteccion); position:absolute; top:0; left:0; white-space:nowrap; border-left:1px solid currentColor; padding:0 5px; text-shadow:0 1px 3px #000,0 0 6px #000; }
 .halda .scene-tag.neutral { color:var(--blanco) }
 .halda .scene-tag.defect { color:var(--defecto) }
@@ -78,9 +87,9 @@
 .halda .telemetry dl { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) }
 .halda .telemetry dl>div { padding:19px clamp(12px,2.5vw,33px); border-left:1px solid var(--line) }
 .halda .telemetry dl>div:first-child { padding-left:0; border-left:0 }
-.halda .telemetry dt { color:var(--niebla); font:11px/1.5 var(--mono); letter-spacing:.06em; text-transform:uppercase }
+.halda .telemetry dt { color:var(--niebla); font:.875rem/1.5 var(--mono) }
 .halda .telemetry dd { font:clamp(16px,2vw,26px)/1.25 var(--mono); margin-top:5px }
-.halda .telemetry small,.halda .telemetry-title dd { color:var(--niebla); font:12px/1.5 var(--mono) }
+.halda .telemetry small,.halda .telemetry-title dd { color:var(--niebla); font:.875rem/1.5 var(--mono) }
 .halda .telemetry-title dt span { display:inline-block; width:6px; height:6px; margin-right:5px; background:var(--deteccion) }
 .halda .section { padding-block:clamp(50px,8vw,115px); }
 .halda .photo-strip { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-block:24px }
@@ -90,8 +99,11 @@
 .halda .section h2,.halda .page-head h1 { margin:12px 0 24px }
 .halda .selector { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(20px,4vw,70px); align-items:start; }
 .halda .case-list { border-top:1px solid var(--line) }
-.halda .case-list button { display:grid; grid-template-columns:26px 1fr; align-items:center; gap:10px; text-align:left; color:var(--niebla); background:none; border:0; border-bottom:1px solid var(--line); width:100%; min-height:65px; padding:12px 10px; font-size:clamp(16px,2.15vw,31px); letter-spacing:-.035em; line-height:1.15 }
-.halda .case-list button:hover,.halda .case-list button[aria-pressed=true] { background:var(--carbon); color:var(--blanco) }
+.halda .case-list button { display:grid; grid-template-columns:1fr; align-items:center; gap:10px; text-align:left; color:var(--niebla); background:none; border:0; border-bottom:1px solid var(--line); width:100%; min-height:65px; padding:12px 10px; font-size:clamp(16px,2.15vw,31px); letter-spacing:-.035em; line-height:1.15 }
+@media (hover: hover) and (pointer: fine) {
+.halda .case-list button:hover { background:var(--carbon); color:var(--blanco) }
+}
+.halda .case-list button[aria-pressed=true] { background:var(--carbon); color:var(--blanco) }
 .halda .case-display,.halda .case-grid article { border:1px solid var(--line); background:var(--carbon); min-width:0 }
 .halda .case-caption { display:flex; justify-content:space-between; gap:12px; align-items:baseline; padding:14px 17px; }
 .halda .case-caption a { flex:none }
@@ -121,16 +133,18 @@
 .halda .page-head .inline-link { display:inline-block; margin-bottom:20px }
 .halda .case-index { padding-bottom:50px }
 .halda .case-filters { display:flex; flex-wrap:wrap; align-items:end; gap:16px; padding:18px 0 24px; border-top:1px solid var(--line) }
-.halda .case-filters output { align-self:center; color:var(--niebla); font-family:var(--mono) }
+.halda .case-filters output { align-self:center; color:var(--niebla); font-family:'Geist Variable', sans-serif }
 .halda .case-grid article>div,.halda .case-grid article a>div { padding:18px }
+@media (hover: hover) and (pointer: fine) {
 .halda .case-grid a:hover h2 { text-decoration:underline; text-underline-offset:4px }
+}
 .halda .case-grid img { width:100%; object-fit:cover; }
 .halda figure.detail-scene { max-width:950px; margin-inline:auto; }
 .halda blockquote { margin:32px 0 0; padding:16px 22px; border-left:1px solid var(--niebla); }
 .halda blockquote p { font-size:clamp(20px,3vw,32px); color:var(--blanco) }
 .halda blockquote footer { color:var(--niebla); margin-top:8px }
 .halda .challenge { max-width:1000px; padding-bottom:85px }
-.halda .progress { display:grid; grid-template-columns:repeat(3,1fr); list-style:none; padding:0; margin:0 0 20px; gap:5px; font-size:13px; }
+.halda .progress { display:grid; grid-template-columns:repeat(3,1fr); list-style:none; padding:0; margin:0 0 20px; gap:5px; font-size:.875rem; }
 .halda .progress li { padding:10px 0; border-top:1px solid var(--line); color:var(--niebla); }
 .halda .progress [aria-current] { border-color:var(--blanco); color:var(--blanco) }
 .halda .form-panel { background:var(--carbon); border:1px solid var(--line); padding:clamp(17px,4vw,39px); }
@@ -141,7 +155,7 @@
 .halda textarea { resize:vertical }
 .halda .form-panel>label,.halda .form-panel>p { margin-top:16px }
 .halda [aria-invalid=true] { border-color:var(--blanco) }
-.halda .field-error { color:var(--blanco); font-size:13px }
+.halda .field-error { color:var(--blanco); font-size:.875rem }
 .halda .field-error:empty { display:none }
 .halda .form-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px }
 .halda .form-actions [data-reset] { margin-left:auto }
@@ -168,7 +182,7 @@
   .halda .telemetry dl { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .halda .telemetry dl>div:nth-child(3) { padding-left:0; border-left:0 }
   .halda .telemetry dl>div:nth-child(n+3) { border-top:1px solid var(--line) }
-  .halda .case-caption { font-size:13px; align-items:flex-start }
+  .halda .case-caption { font-size:.875rem; align-items:flex-start }
 }
 @media (max-width:500px) {
   .halda .case-grid,.halda .form-grid,.halda .feature-grid { grid-template-columns:minmax(0,1fr) }
@@ -179,3 +193,5 @@
   html:has(.halda) ::view-transition-new(*) { animation-duration:0s!important }
   .halda .pinned>div { position:static }
 }
+
+:is(.case-grid a, .case-list button):active { scale: .99; }

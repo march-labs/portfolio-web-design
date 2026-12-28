@@ -114,7 +114,7 @@ export function mountScan(root: HTMLElement, signal: AbortSignal, onZone?: (id: 
     state = next
     const { zone, src, size, aspect, rotation, x, y } = next
     hud.hidden = !zone
-    if (zone) hud.textContent = `${zone.name} · ${formatSize(size, aspect)}`
+    if (zone) hud.textContent = `${zone.name}, ${formatSize(size, aspect)}`
     const hotspot = [...fallback.querySelectorAll<HTMLButtonElement>('[data-zone]')].find(button => button.dataset.zone === zone?.id)
     fallback.querySelectorAll('[data-zone]').forEach(button => button.setAttribute('aria-pressed', String(button === hotspot)))
     if (hotspot && src) {
@@ -151,10 +151,10 @@ export function mountScan(root: HTMLElement, signal: AbortSignal, onZone?: (id: 
       fallback.hidden = true
       if (markerLayer) markerLayer.hidden = false
       if (zoom) zoom.hidden = false
-      mode.textContent = hero ? 'Escaneo tridimensional' : 'Arrastra para girar · Rueda para acercar'
+      mode.textContent = hero ? '' : 'Arrastra para girar, Rueda para acercar'
     }
   } catch (error) {
-    console.warn('Escáner corporal en modo 2D', error)
+    console.warn('Vista en modo 2D', error)
   }
   canvas.addEventListener('webglcontextlost', event => {
     event.preventDefault()
@@ -164,7 +164,7 @@ export function mountScan(root: HTMLElement, signal: AbortSignal, onZone?: (id: 
     fallback.hidden = false
     if (markerLayer) markerLayer.hidden = true
     if (zoom) zoom.hidden = true
-    mode.textContent = 'Vista frontal / dorsal'
+    mode.textContent = 'Vista frontal y dorsal'
     hud.style.removeProperty('--hud-x')
     hud.style.removeProperty('--hud-y')
     update(state)

@@ -55,7 +55,7 @@ document.addEventListener('astro:page-load', () => {
       const category = categoryForBirthDate(year.value + '-01-01')
       school.querySelector('output')!.textContent = category?.name ?? ''
       school.querySelector('[data-school-details]')!.textContent = category
-        ? `${schedules[0]} · ${category.time} · Desde ${money(category.fees[0] * 100)} al mes`
+        ? `${schedules[0]}, ${category.time}, Desde ${money(category.fees[0] * 100)} al mes`
         : 'Consulta el horario y la cuota según el año de nacimiento.'
     }
     year.addEventListener('change', update, { signal })

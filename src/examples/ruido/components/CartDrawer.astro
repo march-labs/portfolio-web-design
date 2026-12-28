@@ -38,12 +38,12 @@ import { freeShippingAt } from '../lib/cart'
   .ruido-cart-drawer::backdrop { background: rgb(0 0 0 / .6); }
   .ruido-cart-drawer header, .cart-subtotal { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
   .ruido-cart-drawer h2 { font-size: 2.5rem; letter-spacing: -.06em; margin: 0; }
-  .ruido-cart-drawer button { cursor: pointer !important; background: none; border: 0; padding: .5rem; font: .75rem var(--mono); }
+  .ruido-cart-drawer button { cursor: pointer !important; background: none; border: 0; padding: .5rem; font: .875rem var(--mono); }
   .ruido-cart-drawer ul { list-style: none; padding: 0; margin: 1rem 0; }
   .ruido-cart-drawer li { display: grid; grid-template-columns: 64px 1fr auto; align-items: start; gap: .65rem; padding: .8rem 0; border-top: 1px solid var(--hairline); }
   .ruido-cart-drawer li img { aspect-ratio: 4 / 5; object-fit: cover; }
   .ruido-cart-drawer li [data-variant] { display: block; }
-  .ruido-cart-drawer :is([data-variant], [data-price], [data-cart-shipping], .cart-stepper, .cart-subtotal) { font: .75rem/1.5 var(--mono); }
+  .ruido-cart-drawer :is([data-variant], [data-price], [data-cart-shipping], .cart-stepper, .cart-subtotal) { font: .875rem/1.5 var(--mono); }
   .ruido-cart-drawer .cart-stepper { display: flex; align-items: center; flex-wrap: wrap; }
   .ruido-cart-drawer footer { margin-top: auto; }
   .ruido-cart-drawer [data-cart-shipping] { text-transform: uppercase; margin-bottom: .5rem; }
@@ -51,7 +51,7 @@ import { freeShippingAt } from '../lib/cart'
   .ruido-cart-drawer progress::-webkit-progress-bar { background: var(--hairline); }
   .ruido-cart-drawer progress::-webkit-progress-value { background: var(--signal); }
   .ruido-cart-drawer progress::-moz-progress-bar { background: var(--signal); }
-  .ruido-cart-drawer footer a { display: block; padding: 1rem; background: var(--signal); color: var(--asphalt); text-align: center; font: .8rem var(--mono); text-transform: uppercase; cursor: pointer !important; }
+  .ruido-cart-drawer footer a { display: block; padding: 1rem; background: var(--signal); color: var(--asphalt); text-align: center; font: .875rem var(--mono); text-transform: uppercase; cursor: pointer !important; }
   @media (prefers-reduced-motion: no-preference) {
     .ruido-cart-drawer[open] { animation: ruido-cart-enter .3s var(--ease); }
     @keyframes ruido-cart-enter { from { transform: translateX(100%); } }

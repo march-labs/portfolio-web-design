@@ -2,7 +2,6 @@
 import Photo from '../../../examples/ramal/components/Photo.astro'
 import Layout from '../../../examples/ramal/Layout.astro'
 import PageHero from '../../../examples/ramal/components/PageHero.astro'
-import TitleBlock from '../../../examples/ramal/components/TitleBlock.astro'
 import { certifications, contact } from '../../../examples/ramal/data/company'
 
 const roles = [
@@ -15,20 +14,18 @@ const roles = [
 ]
 ---
 <Layout title="Empresa" section="empresa/">
-  <PageHero code="Zaragoza / Desde 2003" title="Una instaladora a pie de obra." intro="RAMAL Instalaciones Técnicas reúne a unos 85 técnicos propios para ejecutar instalaciones en edificios de uso intensivo.">
+  <PageHero title="Una instaladora a pie de obra." intro="Desde 2003, RAMAL Instalaciones Técnicas reúne en Zaragoza a unos 85 técnicos propios para ejecutar instalaciones en edificios de uso intensivo.">
     <button class="button primary" type="button" data-dossier>Descargar dossier</button>
   </PageHero>
   <section class="section">
     <div class="wrap">
       <div class="section-head"><h2>Desde 2003</h2><p>Empezamos con cuadros y redes eléctricas en Zaragoza. Incorporamos climatización, PCI y redes hidráulicas para asumir lotes completos. Hoy coordinamos modelos BIM de montaje e integramos el control de los edificios con la puesta en marcha.</p></div>
-      <TitleBlock sheet="Historia y actividad" />
     </div>
   </section>
   <section class="section dark">
     <div class="wrap">
       <h2>Equipo técnico</h2>
       <dl class="technical-grid">{roles.map(([role, description]) => <div><dt>{role}</dt><dd>{description}</dd></div>)}</dl>
-      <TitleBlock sheet="Organización de obra" />
     </div>
   </section>
   <section class="section grid-paper">
@@ -38,7 +35,6 @@ const roles = [
         <Photo name="tecnico-elevador" sizes="(max-width: 580px) 92vw, 46vw" />
         <Photo name="ferralla" sizes="(max-width: 580px) 92vw, 46vw" />
       </div>
-      <TitleBlock sheet="Medios y taller" />
     </div>
   </section>
   <section class="section dark">
@@ -49,7 +45,6 @@ const roles = [
         <div><dt>Calidad</dt><dd>Aplicamos planes de inspección por lote, registramos ensayos con equipos calibrados y cerramos pendientes antes de la entrega.</dd></div>
         <div><dt>Medio ambiente</dt><dd>Separamos residuos, registramos su retirada y controlamos fugas de refrigerante durante las pruebas y el mantenimiento.</dd></div>
       </dl>
-      <TitleBlock sheet="Control de obra" />
     </div>
   </section>
   <section class="section grid-paper">
@@ -58,7 +53,6 @@ const roles = [
       <p>Documentación simulada para esta empresa ficticia.</p>
       <ul class="line-list">{certifications.map(item => <li>{item}</li>)}</ul>
       <p><a class="text-link" href={'mailto:' + contact}>{contact}</a></p>
-      <TitleBlock sheet="Registro documental" />
     </div>
   </section>
 </Layout>

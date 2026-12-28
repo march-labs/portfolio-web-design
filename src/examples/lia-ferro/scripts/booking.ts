@@ -62,7 +62,7 @@ export function mountBooking(root: HTMLElement, signal: AbortSignal) {
   const price = () => estimate(state.size, state.style, selectedZone()?.difficulty ?? 1, state.detail, state.ink === 'color', selectedFlash()?.price, Math.min(state.aspect, 1 / state.aspect))
   const appointment = () => {
     const date = new Date(state.slot.slice(0, 10) + 'T12:00:00')
-    return Number.isNaN(+date) ? '' : `${appointmentDate.format(date)} · ${state.slot.endsWith('am') ? '10:30' : '16:30'}`
+    return Number.isNaN(+date) ? '' : `${appointmentDate.format(date)}, ${state.slot.endsWith('am') ? '10:30' : '16:30'}`
   }
 
   function persist() {
@@ -82,7 +82,7 @@ export function mountBooking(root: HTMLElement, signal: AbortSignal) {
     state.size = Math.max(2, Math.min(zone?.max ?? 28, state.size))
     if (input('size').value && Number(input('size').value) !== state.size) input('size').value = String(state.size)
     list.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.zone === state.zone)))
-    form.querySelector('[data-dimensions]')!.textContent = `${formatSize(state.size, state.aspect)} · máximo ${zone?.max ?? 28} cm`
+    form.querySelector('[data-dimensions]')!.textContent = `${formatSize(state.size, state.aspect)}, máximo ${zone?.max ?? 28} cm`
     scan({ ...state, zone, src: state.image || (design && flashSource(design)) })
     persist()
   }
@@ -154,7 +154,7 @@ export function mountBooking(root: HTMLElement, signal: AbortSignal) {
     message.textContent = ''
     if (state.step === 3) renderPrice()
     if (state.step === 4) renderSlots()
-    if (state.step === 5) form.querySelector('[data-deposit]')!.textContent = `${price().deposit} € · ${appointment()}`
+    if (state.step === 5) form.querySelector('[data-deposit]')!.textContent = `${price().deposit} €, ${appointment()}`
     if (state.step === 6) {
       form.querySelector('[data-code]')!.textContent = state.code
       form.querySelector('[data-appointment]')!.textContent = appointment()
@@ -180,9 +180,9 @@ export function mountBooking(root: HTMLElement, signal: AbortSignal) {
     }
     if ('summary' in clicked.dataset) {
       const value = price()
-      const text = ['Lía Ferro · Reserva de demostración', state.code, appointment(), state.customer, state.email,
-        `${selectedZone()?.name} · ${selectedFlash()?.name ?? 'Pieza a medida'} · ${formatSize(state.size, state.aspect)}`,
-        `${value.sessions} sesión(es) · Presupuesto ${value.low}–${value.high} €`, `Señal simulada: ${value.deposit} €. Sin cargo.`].join('\n')
+      const text = ['Lía Ferro, Reserva de demostración', state.code, appointment(), state.customer, state.email,
+        `${selectedZone()?.name}, ${selectedFlash()?.name ?? 'Pieza a medida'}, ${formatSize(state.size, state.aspect)}`,
+        `${value.sessions} sesión(es), Presupuesto ${value.low}–${value.high} €`, `Señal simulada: ${value.deposit} €. Sin cargo.`].join('\n')
       download(`${state.code}.txt`, text, 'text/plain;charset=utf-8')
     }
   }, { signal })

@@ -36,7 +36,7 @@ function reveal(elements: Iterable<HTMLElement>) {
   }
 }
 
-reveal(document.querySelectorAll<HTMLElement>('[data-reveal]'))
+reveal(Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]')).slice(0, 2))
 
 const hero = document.querySelector<HTMLElement>('[data-hero]')
 if (hero && !reduced.matches && innerHeight > 530) {

@@ -121,7 +121,7 @@ function move(target: number) {
   }
   panel.querySelector('h2')!.focus()
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    animate(panel, { opacity: [.25, 1], y: [8, 0] }, { duration: .45, ease: [.22, 1, .36, 1] })
+    animate(panel, { opacity: [.25, 1], y: [8, 0] }, { duration: .3, ease: [.23, 1, .32, 1] })
   }
 }
 

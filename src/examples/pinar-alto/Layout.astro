@@ -8,6 +8,7 @@ import '@fontsource/saira-extra-condensed/latin-800.css'
 import '@fontsource/saira-extra-condensed/latin-700.css'
 import '@fontsource-variable/inter-tight'
 import '@fontsource/jetbrains-mono/latin-400.css'
+import '../../lib/press.css'
 import './styles/site.css'
 import './styles/court.css'
 const { title, section = '' } = Astro.props
@@ -21,7 +22,7 @@ const links = [['', 'Inicio'], ['equipos', 'Equipos'], ['noticias', 'Noticias'],
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0B1420" />
   <meta name="description" content="CB Pinar Alto, club de baloncesto del barrio desde 1984. Equipos, partidos y preinscripción para la temporada 2026/27." />
-  <title>{title ? title + ' · CB Pinar Alto' : 'CB Pinar Alto · Baloncesto de barrio desde 1984'}</title>
+  <title>{title ? title + ', CB Pinar Alto' : 'CB Pinar Alto, Baloncesto de barrio desde 1984'}</title>
   <PortfolioIcons name="pinar-alto" />
   <ClientRouter />
 </head>
@@ -29,7 +30,7 @@ const links = [['', 'Inicio'], ['equipos', 'Equipos'], ['noticias', 'Noticias'],
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="mast">
     <div class="wrap mast-inner">
-      <a class="brand" href={route()}><img src={image('escudo.svg')} alt="" width="45" height="52" /><span>CB PINAR ALTO<small>BALONCESTO · DESDE 1984</small></span></a>
+      <a class="brand" href={route()}><img src={image('escudo.svg')} alt="" width="45" height="52" /><span>CB PINAR ALTO<small>Baloncesto desde 1984</small></span></a>
       <nav class="desktop-nav" aria-label="Principal">
         {links.map(([path, label]) => <a aria-current={section === path ? 'page' : undefined} href={route(path && path + '/')}>{label}</a>)}
       </nav>
@@ -51,8 +52,8 @@ const links = [['', 'Inicio'], ['equipos', 'Equipos'], ['noticias', 'Noticias'],
   <footer class="footer pabellon">
     <div class="wrap footer-inner">
       <div>
-        <a class="brand" href={route()}><img src={image('escudo.svg')} alt="" width="45" height="52" loading="lazy" /><span>CB PINAR ALTO<small>BALONCESTO · DESDE 1984</small></span></a>
-        <p>Club ficticio · Temporada 2026/27</p>
+        <a class="brand" href={route()}><img src={image('escudo.svg')} alt="" width="45" height="52" loading="lazy" /><span>CB PINAR ALTO<small>Baloncesto desde 1984</small></span></a>
+        <p>Club ficticio, Temporada 2026/27</p>
       </div>
       <nav aria-label="El club">{links.slice(1).map(([path, label]) => <a href={route(path + '/')}>{label}</a>)}</nav>
       <div><p>Pabellón Municipal Pinar Alto</p><a href={'mailto:' + contact}>{contact}</a><br /><a href={url('')}>Volver al catálogo</a></div>

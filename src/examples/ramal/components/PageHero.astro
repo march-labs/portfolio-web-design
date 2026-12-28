@@ -1,9 +1,8 @@
 ---
-const { code, title, intro } = Astro.props
+const { title, intro } = Astro.props
 ---
 <section class="page-hero grid-paper">
   <div class="wrap">
-    <p class="eyebrow">{code}</p>
     <h1>{title}</h1>
     <p class="lede">{intro}</p>
     <slot />

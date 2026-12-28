@@ -5,7 +5,7 @@ import { getPosts } from './posts'
 
 export async function GET({ site }: APIContext) {
   return rss({
-    title: 'Inés Arranz · Psicología',
+    title: 'Inés Arranz, Psicología',
     description: 'Ideas y preguntas para entender un poco mejor lo que sentimos.',
     site: new URL(url('ines-arranz/blog/'), site),
     customData: '<language>es</language>',

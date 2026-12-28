@@ -17,7 +17,7 @@ export function modelLeaders(root: HTMLElement) {
       if (!visibility) return
       const [x, y, z] = layer.parts[0].at
       const [px, py] = project([x, y + layer.lift * lift(i + 1), z])
-      const endX = width - 65
+      const endX = width - 112
       const endY = height * (.78 - i * .145)
       const elbowX = Math.min(endX - 12, Math.max(px + 14, endX - width * .09))
       const dx = elbowX - px

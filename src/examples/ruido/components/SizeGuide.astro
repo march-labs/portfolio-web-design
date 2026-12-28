@@ -17,7 +17,7 @@ const accessory = product.slug === 'darsena'
   ? { labels: ['Contorno', 'Visera'], values: ['54–62', '7'] }
   : { labels: ['Ancho', 'Alto', 'Fondo'], values: [42, 38, 12] }
 ---
-<button type="button" class="guide-trigger" data-guide-open aria-haspopup="dialog" aria-controls="size-guide">Guía de tallas <span aria-hidden="true">↗</span></button>
+<button type="button" class="guide-trigger" data-guide-open aria-haspopup="dialog" aria-controls="size-guide">Guía de tallas</button>
 <dialog id="size-guide" class="guide" data-size-guide aria-labelledby="guide-title" data-lenis-prevent>
   <header>
     <h2 id="guide-title">Guía de tallas</h2>
@@ -36,14 +36,14 @@ const accessory = product.slug === 'darsena'
   </table>
 </dialog>
 <style>
-  button { border: 0; background: none; font: .75rem var(--mono); }
+  button { border: 0; background: none; font: .875rem var(--mono); }
   .guide-trigger { padding: .7rem 0; text-transform: uppercase; text-decoration: underline; text-underline-offset: .25em; }
   .guide { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(460px, 100%); max-width: none; height: 100%; max-height: none; background: var(--chalk); color: var(--asphalt); border: 0; padding: 1.25rem; overscroll-behavior: contain; }
   .guide::backdrop { background: rgb(0 0 0 / .6); }
   header { display: flex; justify-content: space-between; align-items: center; gap: .65rem; }
   header button { padding: .5rem 0 .5rem .5rem; cursor: pointer !important; }
   h2 { margin: 0; font-size: clamp(1.5rem, 6vw, 2.4rem); letter-spacing: -.045em; }
-  table { width: 100%; border-collapse: collapse; text-align: left; font: .72rem/1.5 var(--mono); }
+  table { width: 100%; border-collapse: collapse; text-align: left; font: .875rem/1.5 var(--mono); }
   caption { text-align: left; padding: 1rem 0; }
   th, td { padding: .7rem .2rem; border-top: 1px solid var(--hairline); }
   @media (prefers-reduced-motion: no-preference) {

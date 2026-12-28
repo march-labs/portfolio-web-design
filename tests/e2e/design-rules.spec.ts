@@ -24,6 +24,19 @@ for (const { paths } of reviewed) {
         expect(labels, `Etiquetas decorativas: ${labels.join(', ')}`).toEqual([])
       })
 
+      test('ningún título arrastra una línea suelta debajo', async ({ page }) => {
+        const labels = await page.locator('h1, h2').evaluateAll(headings =>
+          headings.flatMap(heading => {
+            const label = heading.nextElementSibling
+            if (!label?.matches('p, span') || label.closest('[aria-live]') || label.querySelector('a, time')) return []
+            const text = label.textContent.trim()
+            return text && text.length < 60 && parseFloat(getComputedStyle(label).fontSize) < 14
+              ? [text] : []
+          }),
+        )
+        expect(labels, `Líneas sueltas: ${labels.join(', ')}`).toEqual([])
+      })
+
       test('sin numeración decorativa', async ({ page }) => {
         const numbers = await page.locator('p:visible, span:visible').evaluateAll(elements =>
           elements

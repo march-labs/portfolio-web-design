@@ -5,7 +5,6 @@ import '../styles/reservas.css'
 ---
 <div class="wrap reservation">
   <header class="page-title">
-    <p class="kicker">Bar Caribe · Lavapiés</p>
     <h1>Reserva mesa</h1>
   </header>
   <div class="reservation-grid">
@@ -18,7 +17,6 @@ import '../styles/reservas.css'
     </div>
     <div>
       <form class="reservation-form" data-reservation novalidate hidden>
-        <p class="kicker">Comanda · Reserva de mesa</p>
         <div class="form-fields">
           <label>Nombre <input name="name" autocomplete="name" required /></label>
           <label>Teléfono <input type="tel" name="phone" autocomplete="tel" required /></label>
@@ -41,8 +39,8 @@ import '../styles/reservas.css'
       </form>
       <noscript><p>Para reservar, llama al <a href={telephone}>{phone}</a>.</p></noscript>
       <section class="ticket confirmation" data-confirmation hidden tabindex="-1">
-        <p class="kicker">Bar Caribe · Reserva de prueba</p>
         <h2>Mesa apuntada</h2>
+        <p>Esta reserva es de prueba.</p>
         <p data-confirmation-name></p>
         <p data-confirmation-details></p>
         <p class="note">Hasta ahora.</p>

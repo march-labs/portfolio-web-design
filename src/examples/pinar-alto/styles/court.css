@@ -33,11 +33,11 @@
 .ball-shadow { position: absolute; width: 60%; height: 13%; left: 20%; bottom: 12%; background: radial-gradient(ellipse, #05070be8, transparent 70%); transform: scale(var(--shadow-scale, 1)); opacity: var(--shadow-opacity, .9) }
 .match-band { border-block: 1px solid var(--line); background: repeating-linear-gradient(0deg, #0b1420 0 3px, #0e1926 3px 4px) }
 .match { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(.65rem, 3vw, 3rem); align-items: center; padding-block: 1.1rem }
-.match-date { display: grid; gap: .14rem; font: .75rem/1.5 var(--mono); color: var(--niebla) }
+.match-date { display: grid; gap: .14rem; font: .875rem/1.5 var(--body); color: var(--niebla) }
 .match-date time { font-weight: 700; color: var(--tiza) }
 .scoreboard { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(.25rem, 2vw, 1.75rem); align-items: center; border-inline: 1px solid var(--line); padding-inline: clamp(.25rem, 2vw, 1.75rem) }
 .score-team { text-align: center }
-.score-team span, .score-clock span { display: block; font: .6875rem/1.4 var(--mono); text-transform: uppercase; color: var(--niebla) }
+.score-team span, .score-clock span { display: block; font: .875rem/1.4 var(--mono); color: var(--niebla) }
 .score-team strong { display: block; font: 800 clamp(1.4rem, 3.4vw, 3.2rem)/.9 var(--display); margin-top: .3rem }
 .score-clock { text-align: center }
 .segments { display: flex; justify-content: center; gap: 2px; color: var(--marcador); margin: .1rem 0 .2rem }
@@ -56,14 +56,14 @@
 .ticker:has(.ticker-toggle:not([hidden])):not(.is-paused) .ticker-window:not(:focus-within) { overflow: hidden }
 .ticker:has(.ticker-toggle:not([hidden])):not(.is-paused) .ticker-window:not(:focus-within) .ticker-track { animation: results-roll 30s linear infinite }
 .ticker:has(.ticker-toggle:not([hidden])):not(.is-paused) .ticker-window:not(:focus-within) .ticker-copy { display: flex !important }
-.ticker-toggle { font-size: .75rem }
+.ticker-toggle { font-size: .875rem }
 @keyframes results-roll { to { transform: translateX(-33.333333%) } }
 .ticker ul { display: flex; list-style: none; width: max-content; padding: .6rem 0 }
 .ticker li { display: flex; gap: .6rem; align-items: baseline; border-left: 1px solid var(--line); padding-inline: .8rem; font-size: .9rem }
-.ticker b { font: .8rem/1.4 var(--mono); color: var(--tiza) }
+.ticker b { font: .875rem/1.4 var(--body); color: var(--tiza) }
 .ticker li span { color: var(--niebla) }
 .kit-demo { display: grid; justify-items: center; perspective: 850px }
-.kit { display: grid; width: min(100%, 20rem); transform-style: preserve-3d; transform: rotateY(-14deg); transition: transform .95s cubic-bezier(.22,.65,.22,1) }
+.kit { display: grid; width: min(100%, 20rem); transform-style: preserve-3d; transform: rotateY(-14deg); transition: transform 300ms cubic-bezier(.23,1,.32,1) }
 .kit-side { grid-area: 1/1; width: 100%; backface-visibility: hidden }
 .kit-side:last-child { transform: rotateY(180deg) }
 .kit-demo.flipped .kit { transform: rotateY(166deg) }
@@ -79,7 +79,7 @@
   .hero h1 { font-size: clamp(5.5rem, 22vw, 8rem) }
   .match { grid-template-columns: minmax(0, 1fr) auto; gap: .65rem }
   .match-date { grid-column: 1; grid-row: 1 }
-  .match > a { grid-column: 2; grid-row: 1; font-size: .84rem }
+  .match > a { grid-column: 2; grid-row: 1; font-size: .875rem }
   .scoreboard { grid-column: 1 / -1; grid-row: 2; border: 1px solid var(--line); padding: .55rem .25rem }
   .ticker-inner { gap: .55rem }
 }

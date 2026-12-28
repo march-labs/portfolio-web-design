@@ -78,7 +78,9 @@
   border: 0;
   border-bottom: 2px solid var(--rotulo);
 }
-.reserve-call .action:hover { color: var(--laton); }
+@media (hover: hover) and (pointer: fine) {
+  .reserve-call .action:hover { color: var(--laton); }
+}
 @media (min-width: 900px) {
   .tapa { min-height: 62svh; }
   .tapa img { height: 52svh; }
@@ -92,7 +94,11 @@
   .lunch, .aperitivo { grid-template-columns: 1fr; }
   .tapa { flex-basis: clamp(10rem, 65vw, 20rem); }
 }
-@media (prefers-reduced-motion: no-preference) and (hover: hover) and (min-width: 900px) and (min-height: 600px) {
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 900px) and (min-height: 600px) {
   .vitrina[data-scroll-rail] { height: calc(var(--rail-distance, 0px) + var(--rail-height, 0px)); }
   [data-scroll-rail] .tapa-rail { scroll-snap-type: none; }
 }
+.lunch .service-hours { color: var(--laton); font-size: 1.125rem; margin: 1.5rem 0 .5rem; }
+.lunch a { display: inline-flex; min-height: 44px; align-items: center; font-size: 1.125rem; font-weight: 600; }
+.reserve-call.block { padding-block: clamp(2.5rem, 5vw, 5rem); }
+.vitrina-head { padding-bottom: .6rem; }

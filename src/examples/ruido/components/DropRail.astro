@@ -8,18 +8,19 @@ const drop = products.filter(product => product.drop === '04')
 <section data-section="drop" id="tienda" class="drop" aria-labelledby="rail-title">
   <div class="stage" data-rail-stage>
     <div class="heading">
-      <div class="section-line"><p>Serie 04 / 2026</p><a href={url('ruido/tienda/')}>Ver catálogo <span aria-hidden="true">↗</span></a></div>
       <h2 id="rail-title">La tirada.</h2>
+      <div class="section-line"><p>Serie 04, 2026</p><a href={url('ruido/tienda/')}>Ver catálogo</a></div>
     </div>
     <div class="window" data-rail-window>
       <ul data-rail-track>
-        {drop.map(product => <li><ProductCard product={product} index={products.indexOf(product) + 1} total={products.length} /></li>)}
+        {drop.map(product => <li><ProductCard product={product} index={products.indexOf(product) + 1} /></li>)}
       </ul>
     </div>
     <div class="progress" aria-hidden="true"><span></span></div>
   </div>
 </section>
 <style>
+  .section-line a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .25em; }
   .drop { background: var(--chalk); color: var(--asphalt); --hairline: #0e0e0e40; }
   .stage { padding: clamp(1.3rem, 3vh, 3rem) var(--gutter) 1.5rem; }
   h2 { margin: .2em 0; font: 880 clamp(3.6rem, 10vw, 9rem)/.83 var(--display); font-variation-settings: 'wdth' 72; letter-spacing: -.045em; }

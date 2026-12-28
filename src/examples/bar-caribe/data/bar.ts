@@ -1,4 +1,4 @@
-export const address = 'C/ de la Esperanza, 12 · Lavapiés, Madrid'
+export const address = 'C/ de la Esperanza, 12, Lavapiés, Madrid'
 export const phone = '910 00 19 74'
 export const telephone = 'tel:+34910001974'
 export const timeline = [

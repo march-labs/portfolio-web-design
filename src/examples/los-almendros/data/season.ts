@@ -28,8 +28,8 @@ export const categories = entries.map(([name, first, last, fee, format, days, ti
     days: index === 4 && suffix === 'femenino' ? 'Lunes y miércoles' : suffix === 'C' ? 'Lunes y viernes' : days,
     time: index === 4 && suffix === 'femenino' ? '17:00–18:15' : suffix === 'C' ? '21:00–22:00' : time,
     field: index >= 4 || (index === 3 && team === 0)
-      ? (team === 1 ? 'Fútbol 11 · mitad norte' : team === 2 ? 'Fútbol 11 · turno completo' : 'Fútbol 11 · mitad sur')
-      : (team === 1 ? 'Fútbol 7 · pista este' : 'Fútbol 7 · pista oeste'),
+      ? (team === 1 ? 'Fútbol 11, mitad norte' : team === 2 ? 'Fútbol 11, turno completo' : 'Fútbol 11, mitad sur')
+      : (team === 1 ? 'Fútbol 7, pista este' : 'Fútbol 7, pista oeste'),
   }))
   return { name, first, last, fee, format, female, teams }
 })
@@ -88,9 +88,9 @@ export const standings = ['Alevín A', 'Infantil A', 'Juvenil A'].map((team, gro
 })
 
 export const fixtures = [
-  { date: '28 nov · 10:30', team: 'Alevín A', home: 'UD Los Almendros', away: 'San Brezo', venue: 'Municipal Los Almendros', result: '' },
-  { date: '28 nov · 16:00', team: 'Infantil A', home: 'La Yesera', away: 'UD Los Almendros', venue: 'Municipal La Yesera', result: '' },
-  { date: '29 nov · 12:00', team: 'Juvenil A', home: 'UD Los Almendros', away: 'Unión del Soto', venue: 'Municipal Los Almendros', result: '' },
+  { date: '28 nov, 10:30', team: 'Alevín A', home: 'UD Los Almendros', away: 'San Brezo', venue: 'Municipal Los Almendros', result: '' },
+  { date: '28 nov, 16:00', team: 'Infantil A', home: 'La Yesera', away: 'UD Los Almendros', venue: 'Municipal La Yesera', result: '' },
+  { date: '29 nov, 12:00', team: 'Juvenil A', home: 'UD Los Almendros', away: 'Unión del Soto', venue: 'Municipal Los Almendros', result: '' },
   { date: '21 nov', team: 'Alevín A', home: 'UD Los Almendros', away: 'Olivar Alto', venue: 'Municipal Los Almendros', result: '2–1' },
   { date: '21 nov', team: 'Infantil A', home: 'UD Los Almendros', away: 'Peña Jaral', venue: 'Municipal Los Almendros', result: '1–1' },
   { date: '22 nov', team: 'Juvenil A', home: 'Valdeloma', away: 'UD Los Almendros', venue: 'Campo de Valdeloma', result: '0–2' },

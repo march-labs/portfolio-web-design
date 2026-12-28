@@ -18,14 +18,14 @@ export const news = [
   { slug: 'escuela-de-adultos', title: 'La escuela abre grupos para adultos', date: '2026-09-21', subject: 'Escuela', image: 'clase-exterior', width: 1200, height: 900, lead: 'Horarios de mañana y tarde para aprender o volver a jugar.', body: 'Los grupos de iniciación juegan los martes a las 10:00 y los jueves a las 20:00. Para perfeccionamiento, hay un grupo los miércoles a las 20:00. Secretaría orienta sobre el horario y el nivel.' },
 ]
 export const teams = [
-  { name: 'Alevín', league: 'Liga Comarcal · Grupo B', rival: 'CT Pinar del Mar', result: '3–2', points: 8, position: 3 },
-  { name: 'Infantil', league: 'Liga Comarcal · Grupo A', rival: 'CT La Encina', result: '2–3', points: 6, position: 4 },
-  { name: 'Cadete', league: 'Segunda Regional · Grupo A', rival: 'CT Mirador', result: '4–1', points: 10, position: 2 },
-  { name: 'Júnior', league: 'Segunda Regional · Grupo B', rival: 'CT La Dársena', result: '4–1', points: 12, position: 1 },
-  { name: 'Absoluto', league: 'Primera Regional · Grupo C', rival: 'CT La Salina', result: '3–2', points: 8, position: 3 },
+  { name: 'Alevín', league: 'Liga Comarcal, Grupo B', rival: 'CT Pinar del Mar', result: '3–2', points: 8, position: 3 },
+  { name: 'Infantil', league: 'Liga Comarcal, Grupo A', rival: 'CT La Encina', result: '2–3', points: 6, position: 4 },
+  { name: 'Cadete', league: 'Segunda Regional, Grupo A', rival: 'CT Mirador', result: '4–1', points: 10, position: 2 },
+  { name: 'Júnior', league: 'Segunda Regional, Grupo B', rival: 'CT La Dársena', result: '4–1', points: 12, position: 1 },
+  { name: 'Absoluto', league: 'Primera Regional, Grupo C', rival: 'CT La Salina', result: '3–2', points: 8, position: 3 },
 ]
 export const matches = [
-  { label: 'Júnior · Pista central', rival: 'CT La Dársena', home: [6, 3, 7], away: [4, 6, 5] },
-  { label: 'Cadete · Pista 2', rival: 'CT Mirador', home: [6, 6, '–'], away: [2, 4, '–'] },
-  { label: 'Absoluto · Pista 3', rival: 'CT La Salina', home: [4, 6, 6], away: [6, 2, 3] },
+  { label: 'Júnior, Pista central', rival: 'CT La Dársena', home: [6, 3, 7], away: [4, 6, 5] },
+  { label: 'Cadete, Pista 2', rival: 'CT Mirador', home: [6, 6, '–'], away: [2, 4, '–'] },
+  { label: 'Absoluto, Pista 3', rival: 'CT La Salina', home: [4, 6, 6], away: [6, 2, 3] },
 ]

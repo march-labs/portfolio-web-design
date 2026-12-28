@@ -14,7 +14,7 @@
 .form-fields input, .form-fields select { width: 100%; min-width: 0; min-height: 2.7rem; border: 1px solid var(--ceniza); padding: .4rem; background: var(--noche); }
 .reservation-error { color: var(--crema); font-weight: 600; margin-block: 1rem; }
 .reservation-error:empty { margin-bottom: 0; }
-.simulation { color: var(--ceniza); font-size: .82rem; margin-top: .6rem; }
+.simulation { color: var(--ceniza); font-size: .875rem; margin-top: .6rem; }
 .confirmation h2 { font-size: clamp(2rem, 5vw, 5rem); margin: .25em 0 .45em; }
 [data-confirmation-name] { overflow-wrap: anywhere; }
 .confirmation .note { margin-block: 1rem; }

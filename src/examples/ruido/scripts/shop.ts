@@ -44,8 +44,8 @@ document.addEventListener('astro:page-load', () => {
       return { card, first, last }
     })
     animations = moves.map(({ card, first, last }) => first
-      ? animate(card, { x: [first.left - last.left, 0], y: [first.top - last.top, 0] }, { duration: .35, ease: [.2, .7, 0, 1] })
-      : animate(card, { opacity: [.4, 1] }, { duration: .25 }))
+      ? animate(card, { x: [first.left - last.left, 0], y: [first.top - last.top, 0] }, { duration: .3, ease: [.23, 1, .32, 1] })
+      : animate(card, { opacity: [.4, 1] }, { duration: .25, ease: [.23, 1, .32, 1] }))
   }
 
   categoryButtons.forEach(button => {

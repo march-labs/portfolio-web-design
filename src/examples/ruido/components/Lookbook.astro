@@ -2,21 +2,21 @@
 import { responsiveImage } from '../../../lib/responsive-image'
 const wideSizes = ['58vw', '33vw', '83vw', '33vw', '50vw', '83vw']
 const looks = [
-  ['01', 'Chaqueta Taller / Pantalón Sants', 22],
-  ['02', 'Camiseta Entrevías / Gorra Dársena', -16],
-  ['03', 'Sudadera Bloc 380 / Cargo Zona Franca', 30],
-  ['04', 'Sudadera Ronda / Bolsa Mercat', -24],
-  ['05', 'Camiseta Moll / Chaqueta Llindar', 17],
-  ['06', 'Sudadera Meridiana / Pantalón Sants', -20],
+  ['01', 'Chaqueta Taller y Pantalón Sants', 22],
+  ['02', 'Camiseta Entrevías y Gorra Dársena', -16],
+  ['03', 'Sudadera Bloc 380 y Cargo Zona Franca', 30],
+  ['04', 'Sudadera Ronda y Bolsa Mercat', -24],
+  ['05', 'Camiseta Moll y Chaqueta Llindar', 17],
+  ['06', 'Sudadera Meridiana y Pantalón Sants', -20],
 ] as const
 ---
 <section data-section="lookbook" id="lookbook" aria-labelledby="lookbook-title">
-  <div class="heading"><div class="section-line"><p>Serie 04</p><p>Barcelona / 2026</p></div><h2 id="lookbook-title">Lookbook.</h2></div>
+  <div class="heading"><h2 id="lookbook-title">Lookbook.</h2></div>
   <div class="looks">
     {looks.map(([number, pieces, speed], index) => (
       <figure>
         <div class="frame"><img data-parallax={speed} {...responsiveImage(`examples/ruido/img/look-${number}.webp`, `(max-width: 600px) 92vw, ${wideSizes[index]}`)} alt={pieces} loading="lazy" decoding="async" /></div>
-        <figcaption>Look {number} — {pieces}</figcaption>
+        <figcaption>{pieces}</figcaption>
       </figure>
     ))}
   </div>
@@ -37,7 +37,7 @@ const looks = [
   @media (prefers-reduced-motion: no-preference) {
     img { height: calc(100% + 30px); margin-top: -15px; }
   }
-  figcaption { padding: .6rem clamp(1rem, 4vw, 4.5rem) 0; font: .6875rem/1.5 var(--mono); text-transform: uppercase; }
+  figcaption { padding: .6rem clamp(1rem, 4vw, 4.5rem) 0; font: .875rem/1.5 var(--mono); text-transform: uppercase; }
   @media (max-width: 600px) {
     figure { grid-column: 1 / 12; }
     figure:nth-child(even) { grid-column: 3 / 13; margin-top: 0; }

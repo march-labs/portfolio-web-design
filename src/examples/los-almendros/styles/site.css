@@ -10,7 +10,6 @@
   --line: rgb(245 241 232 / .30);
   --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
   --body: 'Hanken Grotesk', sans-serif;
-  --mono: 'JetBrains Mono', monospace;
   color-scheme: dark;
 }
 * { box-sizing: border-box }
@@ -29,30 +28,35 @@ h2 { font-size: clamp(2.5rem, 6vw, 6rem); letter-spacing: -.018em }
 h3 { font-size: clamp(1.7rem, 3vw, 2.65rem) }
 :focus-visible { outline: 2px solid var(--cal); outline-offset: 4px }
 .wrap { width: min(100% - 2 * var(--gutter), 1320px); margin-inline: auto }
-.eyebrow { color: var(--tiza); font: .76rem/1.55 var(--mono); letter-spacing: .06em; text-transform: uppercase }
+.eyebrow { color: var(--tiza); font: .875rem/1.55 var(--body) }
 .eyebrow + :is(h1,h2,h3) { margin-top: .55rem }
 .skip { position: absolute; top: .6rem; left: 1rem; z-index: 4; padding: .5rem; background: var(--grada); transform: translateY(-200%) }
 .skip:focus { transform: none }
 .mast { border-bottom: 1px solid var(--line) }
 .mast-inner, .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem 2rem; padding-block: 1rem }
 .brand { display: inline-flex; align-items: center; gap: .65rem; text-decoration: none; font: 800 1.55rem/1.05 var(--display) }
-.brand small { display: block; font: 11px/1.5 var(--mono); color: var(--tiza); letter-spacing: .04em; margin-top: .3rem }
+.brand small { display: block; font: .875rem/1.5 var(--body); color: var(--tiza); letter-spacing: .04em; margin-top: .3rem }
 nav { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem clamp(.7rem, 2vw, 1.75rem); font-size: .96rem }
 nav a { text-decoration: none; padding: .2rem 0; border-bottom: 1px solid transparent }
-nav a:hover, nav a[aria-current] { border-color: var(--crema) }
+@media (hover: hover) and (pointer: fine) {
+nav a:hover { border-color: var(--crema) }
+}
+nav a[aria-current] { border-color: var(--crema) }
 nav a:last-child { color: var(--crema); font-weight: 700 }
 .footer { border-top: 1px solid var(--line) }
 .footer-inner { padding-block: 1.9rem; flex-wrap: wrap; color: var(--tiza); font-size: .9rem }
 .button, .text-link { border: 0; background: transparent; text-decoration: none; font-weight: 700 }
 .button { display: inline-flex; width: fit-content; align-items: center; padding: .72rem 1.1rem; border: 1px solid var(--line); min-height: 45px }
+@media (hover: hover) and (pointer: fine) {
 .button:hover { border-color: var(--cal) }
+}
 .primary { background: var(--almagre); color: #fff; border-color: var(--almagre) }
 .text-link { padding: 0; border-bottom: 1px solid currentColor; width: fit-content; max-width: 100%; overflow-wrap: anywhere }
 .mobile-nav { display: none }
 .menu-overlay { border: 0; padding: 0; margin: 0; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; background: var(--grada); color: var(--cal) }
 html:has(.menu-overlay[open]) { overflow: hidden }
 .menu-inner { display: grid; gap: clamp(1.5rem, 6svh, 4rem); padding-block: 1.25rem 2rem }
-.menu-overlay[open] .menu-inner { animation: menu-enter .65s ease-out both }
+.menu-overlay[open] .menu-inner { animation: menu-enter 250ms cubic-bezier(.23,1,.32,1) both }
 @keyframes menu-enter { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
 @keyframes menu-fade { from { opacity: 0 } to { opacity: 1 } }
 .menu-inner nav { display: grid; gap: 0; border-top: 1px solid var(--line) }
@@ -70,9 +74,10 @@ html:has(.menu-overlay[open]) { overflow: hidden }
 .ball-stage :is(img,canvas) { display: block; width: 100%; max-width: 100%; height: 100%; max-height: 100%; aspect-ratio: 1 }
 .ball-stage img { width: 88%; height: auto }
 .match-band, .stats-band { background: var(--grada); border-block: 1px solid var(--line) }
-.match { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem clamp(1rem, 4vw, 4rem); align-items: center; font: clamp(.8rem, 1.2vw, 1rem)/1.5 var(--mono) }
+.match { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem clamp(1rem, 4vw, 4rem); align-items: center; font: clamp(.875rem, 1.2vw, 1rem)/1.5 var(--body) }
+.match-act p { font-size: 1rem; margin-block: .75rem }
 .match > a { position: relative; z-index: 1 }
-.match-round { display: grid; gap: .1rem; text-transform: uppercase; padding: 1.5rem clamp(1rem, 4vw, 4rem) 1.5rem 0; border-right: 1px solid var(--line) }
+.match-round { display: grid; gap: .1rem; padding: 1.5rem clamp(1rem, 4vw, 4rem) 1.5rem 0; border-right: 1px solid var(--line) }
 .match-act { padding-block: 1.2rem }
 .match h2 { font-size: clamp(1.95rem, 4.2vw, 4.25rem); margin-block: .4rem }
 .match h2 span, .fixture h3 span { color: var(--tiza); font-size: .68em }
@@ -90,7 +95,7 @@ html:has(.menu-overlay[open]) { overflow: hidden }
 .signup { position: relative; align-items: center; padding-inline: clamp(1.25rem, 5vw, 5rem); border-inline: 1px solid var(--line); border-bottom: 1px solid var(--line) }
 .signup::after { content: ''; position: absolute; inset: auto 36% -1px; height: 1.25rem; border: 1px solid var(--line); pointer-events: none }
 .quick { display: grid; gap: .85rem; align-content: start }
-.quick-act { border-block: 1px solid var(--line); padding-block: 1rem; font: clamp(.85rem, 1.2vw, 1rem)/1.55 var(--mono) }
+.quick-act { border-block: 1px solid var(--line); padding-block: 1rem; font: clamp(.875rem, 1.2vw, 1rem)/1.55 var(--body) }
 .quick output { display: block; font: 800 clamp(2rem, 4vw, 4rem)/1 var(--display); margin-bottom: .5rem }
 .quick output:empty { display: none }
 select, input:not([type=checkbox]), textarea { width: 100%; min-width: 0; padding: .65rem .7rem; border-radius: 0; border: 1px solid var(--line); background: var(--grada) }
@@ -100,8 +105,11 @@ select { padding-right: 1.25rem }
 .news-grid, .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 2rem) }
 .news-grid { row-gap: 2rem }
 .story { display: block; text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 1.25rem }
+@media (hover: hover) and (pointer: fine) {
 .story:hover :is(h2,h3) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em }
+}
 .story h2 { font-size: clamp(1.7rem, 3vw, 2.65rem) }
+.story :is(h2,h3) { margin-top: .85rem }
 .story .eyebrow { margin-top: .8rem }
 .story :is(h2,h3) + p { color: var(--tiza); margin-top: .55rem }
 .photo { display: block; width: 100%; height: auto; background: var(--cesped); object-fit: cover }
@@ -136,7 +144,7 @@ select { padding-right: 1.25rem }
 .table-frame::before { content: ''; position: absolute; inset: 0 0 auto; border-top: 1px solid var(--cal); transform-origin: left }
 .in-view .table-frame::before { animation: draw-line .85s ease-out both }
 @keyframes draw-line { from { transform: scaleX(0) } to { transform: scaleX(1) } }
-table { width: 100%; border-collapse: collapse; text-align: right; font: clamp(.69rem, 1.2vw, .93rem)/1.35 var(--mono) }
+table { width: 100%; border-collapse: collapse; text-align: right; font: clamp(.875rem, 1.2vw, .93rem)/1.35 var(--body) }
 caption { text-align: left; padding: .8rem .2rem }
 th, td { padding: .6rem clamp(.1rem, 1vw, .85rem); border-bottom: 1px solid var(--line) }
 th:nth-child(2), th[scope=row] { text-align: left }
@@ -146,18 +154,18 @@ thead th { color: var(--tiza); font-weight: 400 }
 .table-frame thead th { color: var(--grada) }
 .table-frame :is(td, th) { border-color: var(--cal) }
 .table-key { margin-top: 1rem }
-.fixture > p:last-child { font: clamp(.82rem, 1.2vw, 1rem)/1.5 var(--mono) }
+.fixture > p:last-child { font: clamp(.875rem, 1.2vw, 1rem)/1.5 var(--body) }
 .fixture { display: grid; gap: .4rem; border-top: 1px solid var(--line); padding-block: 1rem }
 .section > h2 + .fixture { margin-top: 1.3rem }
 .pitch-view { margin-top: 1.3rem; perspective: 900px; max-width: 850px; overflow: clip }
 .pitch-board { position: relative; margin-inline: 8%; background: var(--cesped); color: var(--crema); transform: rotateX(var(--tilt, 0deg)); transform-style: preserve-3d; border: 1px solid var(--line) }
 .pitch-board svg { width: 100%; height: auto }
 .pitch-board :is(path,circle) { vector-effect: non-scaling-stroke }
-.pitch-board span { position: absolute; top: var(--y); left: var(--x); transform: translate(-50%, -50%) translateZ(12px); background: var(--campo); padding: .05rem .28rem; font: .8rem var(--mono) }
+.pitch-board span { position: absolute; top: var(--y); left: var(--x); transform: translate(-50%, -50%) translateZ(12px); background: var(--campo); padding: .05rem .28rem; font: .875rem var(--body) }
 .pitch-view ol { display: flex; flex-wrap: wrap; column-gap: 2rem; padding: .8rem 0 0 1.35rem }
 .map { border: 1px solid var(--line); background: var(--grada); color: var(--tiza); align-self: start }
 .map svg { width: 100% }
-.crest { flex: none; width: clamp(3.1rem, 12vw, 8rem); aspect-ratio: 100 / 116; position: relative; transform: perspective(500px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .42s ease-out }
+.crest { flex: none; width: clamp(3.1rem, 12vw, 8rem); aspect-ratio: 100 / 116; position: relative; transform: perspective(500px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform 300ms cubic-bezier(.23,1,.32,1) }
 .crest img { position: absolute; inset: 0; width: 100%; height: auto; transform: translateZ(calc(var(--layer) * 2px)) }
 .crest img:not(:last-child) { filter: brightness(.72) }
 [data-registration] { grid-template-rows: auto 1fr auto }
@@ -182,7 +190,7 @@ thead th { color: var(--tiza); font-weight: 400 }
 .ficha .live strong { display: block; margin-bottom: .4rem; font: 800 clamp(1.5rem, 2.7vw, 2.5rem)/1 var(--display) }
 .demo { width: fit-content; font-weight: 700; border-left: 2px solid var(--almagre); padding-left: .85rem; margin-bottom: 1.1rem }
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0; margin: 0; list-style: none }
-.steps li { border-top: 1px solid var(--line); display: grid; gap: .15rem; align-content: start; padding: .5rem .4rem .5rem 0; font-size: .86rem; color: var(--tiza) }
+.steps li { border-top: 1px solid var(--line); display: grid; gap: .15rem; align-content: start; padding: .5rem .4rem .5rem 0; font-size: .875rem; color: var(--tiza) }
 .steps span { font: 800 clamp(2.25rem, 5vw, 4.75rem)/1 var(--display) }
 .steps .complete, .steps [aria-current] { border-color: var(--cal) }
 .steps [aria-current] { color: var(--cal); font-weight: 700 }
@@ -196,15 +204,15 @@ thead th { color: var(--tiza); font-weight: 400 }
 .error { color: #ffd0bd; font-size: .9rem }
 .error:empty { display: none }
 [aria-invalid=true] { outline: 1px solid #ffd0bd }
-.live { border-block: 1px solid var(--line); padding: .8rem 0; margin-block: 1rem; font: .92rem/1.6 var(--mono) }
+.live { border-block: 1px solid var(--line); padding: .8rem 0; margin-block: 1rem; font: .92rem/1.6 var(--body) }
 .form-actions { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem }
 .form-actions [data-reset] { margin-right: auto }
 .receipt-head { display: flex; justify-content: space-between; align-items: center }
 .receipt-head .crest { width: 4.1rem }
-.code { font: 1.02rem var(--mono) }
+.code { font: 1.02rem var(--body) }
 .fee-breakdown { margin-block: 1rem; border-top: 1px solid var(--line) }
 .fee-breakdown div { display: flex; justify-content: space-between; gap: .5rem; padding-block: .5rem; border-bottom: 1px solid var(--line) }
-.fee-breakdown dd, .instalments { font: .9rem/1.6 var(--mono) }
+.fee-breakdown dd, .instalments { font: .9rem/1.6 var(--body) }
 .fee-breakdown div:last-child { font-weight: 700 }
 .instalments { margin-block: .85rem; padding-left: 1.4rem }
 @media (max-width: 850px) {
@@ -240,3 +248,5 @@ thead th { color: var(--tiza); font-weight: 400 }
   .in-view .table-frame::before { animation: none }
   .menu-overlay[open] .menu-inner { animation-name: menu-fade }
 }
+
+:is(.story, .dorsal-rail a):active { scale: .99; }

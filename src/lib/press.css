@@ -1,0 +1,21 @@
+/* Independent scale keeps positioning transforms intact. */
+:where(a[href], button:enabled, summary, [role="button"], label:has(input:is([type="checkbox"], [type="radio"]))) {
+  transition: scale 160ms cubic-bezier(.23,1,.32,1), opacity 160ms cubic-bezier(.23,1,.32,1);
+}
+:where(a[href], button:enabled, summary, [role="button"], label:has(input:is([type="checkbox"], [type="radio"]))):active {
+  scale: .97;
+}
+@media (hover: hover) and (pointer: fine) {
+  :where(a[href], button:enabled, summary, [role="button"], label:has(input:is([type="checkbox"], [type="radio"]))):hover {
+    opacity: .8;
+  }
+}
+:is(a, button, summary, [tabindex], input, textarea, select):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(a, button, summary, [role="button"], label):active { scale: none !important; }
+  :is(a, button, summary, [role="button"], label) { transition: none !important; }
+}
+

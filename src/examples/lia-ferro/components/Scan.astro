@@ -10,12 +10,11 @@ const outline = 'M100 9C91 9 88 17 89 25Q89 34 95 38L95 44Q92 49 80 50Q71 52 69 
 ---
 <div class:list={['scan', hero && 'scan-hero']} data-scan data-hero={hero ? 'true' : undefined}>
   <div class="scan-grid"></div>
-  <div class="scan-heading mono"><span class="indicator"></span> Escáner corporal<span class="scan-scale">ESC 1:1</span></div>
   <div class="scan-stage">
     <canvas aria-label="Maniquí tridimensional" hidden></canvas>
     {hero && callouts.map(([zone, design, size, rotation, name, style]) =>
       <div class="scan-callout mono" data-callout={zone} data-design={design} data-size={size} data-rotation={rotation} hidden>
-        <i aria-hidden="true"></i><span>{name} · {size} cm · {style}</span>
+        <i aria-hidden="true"></i><span>{name}, {size} cm, {style}</span>
       </div>)}
     {!hero && <div class="scan-markers" data-markers hidden>
       {zones.map(zone => <button type="button" class="hotspot" data-zone={zone.id} aria-label={zone.name} title={zone.name} hidden></button>)}
@@ -39,8 +38,8 @@ const outline = 'M100 9C91 9 88 17 89 25Q89 34 95 38L95 44Q92 49 80 50Q71 52 69 
     <div class="scan-sweep" aria-hidden="true"></div>
     <output class="scan-label mono" hidden></output>
   </div>
-  <div class="scan-foot mono"><span data-scan-mode>Vista frontal / dorsal</span>{!hero && <span class="zoom" data-zoom hidden>
+  <div class="scan-foot mono"><span data-scan-mode>Vista frontal y dorsal</span>{!hero && <span class="zoom" data-zoom hidden>
       <button type="button" data-delta="-1" aria-label="Acercar">+</button>
       <button type="button" data-delta="1" aria-label="Alejar">−</button>
-    </span>}<span>170 cm</span></div>
+    </span>}</div>
 </div>

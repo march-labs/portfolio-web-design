@@ -9,12 +9,16 @@
 .menu-section li:not([hidden]) { display: grid; grid-template-columns: minmax(0, auto) minmax(.5rem, 1fr) auto auto; gap: clamp(.4rem, 1.1vw, 1rem); align-items: center; padding: .75rem 0; border-bottom: 1px solid var(--humo); }
 .menu-section li::before { content: ""; grid-column: 2; grid-row: 1; border-bottom: 1px dotted var(--laton); }
 .menu-section li > div { grid-column: 1; grid-row: 1; }
-.menu-section small { display: block; color: var(--ceniza); font-size: .78rem; }
-.house { display: inline-block; margin-inline: .35rem; color: var(--laton); font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.menu-section small { display: block; color: var(--ceniza); font-size: .875rem; }
+.house { display: inline-block; margin-inline: .35rem; color: var(--laton); font-size: .875rem; font-weight: 600; }
 .menu-section button, .order-ticket li button, .order-close { min-width: 2.1rem; min-height: 2.1rem; background: transparent; border: 1px solid; }
 .menu-section button { color: var(--laton); }
-.menu-section button:hover { background: var(--humo); }
-.order-ticket li button:hover { background: color-mix(in srgb, var(--laton) 22%, var(--crema)); }
+@media (hover: hover) and (pointer: fine) {
+  .menu-section button:hover { background: var(--humo); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .order-ticket li button:hover { background: color-mix(in srgb, var(--laton) 22%, var(--crema)); }
+}
 .order { position: sticky; top: 1.5rem; align-self: start; }
 .order-ticket { border-top: 1px solid var(--laton); max-height: calc(100dvh - 3rem); display: flex; flex-direction: column; align-items: stretch; }
 .order-ticket h2 { font-size: clamp(2rem, 3.2vw, 3.8rem); margin: .15em 0 .55em; }

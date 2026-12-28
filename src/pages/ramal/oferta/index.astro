@@ -1,21 +1,20 @@
 ---
 import Layout from '../../../examples/ramal/Layout.astro'
 import PageHero from '../../../examples/ramal/components/PageHero.astro'
-import TitleBlock from '../../../examples/ramal/components/TitleBlock.astro'
 import OfferField from '../../../examples/ramal/components/OfferField.astro'
 import { demo, disciplines, sectors } from '../../../examples/ramal/data/company'
 import { deadlines, maxArea, phases } from '../../../examples/ramal/lib/offer'
 const options = (values: string[]): [string, string][] => values.map(value => [value, value])
 ---
 <Layout title="Solicitud de oferta" section="oferta/">
-  <PageHero code="Oficina de estudios" title="Solicitud de oferta" intro="Prepara el alcance, añade la relación de documentos y descarga un justificante para tu expediente." />
+  <PageHero title="Solicitud de oferta" intro="Prepara el alcance, añade la relación de documentos y descarga un justificante para tu expediente." />
   <section class="section offer-section">
     <div class="wrap">
       <p id="demo" class="demo-note">{demo}</p>
       <noscript><p>Activa JavaScript para preparar y descargar la solicitud en este dispositivo.</p></noscript>
       <form data-offer novalidate hidden aria-describedby="demo">
         <ol class="step-list">
-          {['Proyecto', 'Documentación', 'Contacto'].map((name, i) => <li data-progress={i + 1}><span>0{i + 1}</span> {name}</li>)}
+          {['Proyecto', 'Documentación', 'Contacto'].map((name, i) => <li data-progress={i + 1}><span>{i + 1}</span> {name}</li>)}
         </ol>
         <div class="offer-grid">
           <div>
@@ -65,7 +64,6 @@ const options = (values: string[]): [string, string][] => values.map(value => [v
             </div>
           </div>
           <aside class="estimate dark grid-paper">
-            <p class="eyebrow">Planificación preliminar</p>
             <h3>Estimador orientativo</h3>
             <output data-estimate aria-live="polite">Indica el tipo de obra, la superficie y las disciplinas para estimar el plazo y el equipo.</output>
             <p>Estimación orientativa, sujeta a la revisión de mediciones, accesos, suministros y fases de montaje.</p>
@@ -73,11 +71,9 @@ const options = (values: string[]): [string, string][] => values.map(value => [v
               <div class="schedule-weeks mono"><span>SEM. 01</span><span data-min-week></span><span data-max-week></span></div>
               <div class="schedule-track"><i></i></div>
             </div>
-            <TitleBlock sheet="Plazos y equipo" />
           </aside>
         </div>
       </form>
-      <TitleBlock sheet="Solicitud de oferta" />
     </div>
   </section>
 </Layout>

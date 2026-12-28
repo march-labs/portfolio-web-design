@@ -80,12 +80,12 @@ export function mountRegistration(form: HTMLFormElement, signal: AbortSignal) {
     label.textContent = category ? category.label + ' ' : ''
     const schedule = get('[data-ficha-schedule]')
     const details = category
-      ? `${category.team.days}, ${category.team.time} · ${category.team.field} · ${money(category.fee * 100)} al año${category.team.name.endsWith(' A') ? ' (horario de referencia del equipo A)' : ''}.`
+      ? `${category.team.days}, ${category.team.time}, ${category.team.field}, ${money(category.fee * 100)} al año${category.team.name.endsWith(' A') ? ' (horario de referencia del equipo A)' : ''}.`
       : birth() ? 'No hay categoría para esa fecha. Consulta con secretaría.' : 'Introduce la fecha para consultar la categoría.'
     if (schedule.textContent !== details) schedule.textContent = details
     const data = values()
     const player = [data.name.trim(), data.surname.trim()].filter(Boolean).join(' ')
-    const identity = [data.birth.split('-').reverse().join('/'), data.school.trim(), data.size && `Talla ${data.size}`].filter(Boolean).join(' · ')
+    const identity = [data.birth.split('-').reverse().join('/'), data.school.trim(), data.size && `Talla ${data.size}`].filter(Boolean).join(', ')
     get('[data-ficha-player]').textContent = player
     get('[data-ficha-player]').hidden = !player
     get('[data-ficha-identity]').textContent = identity
@@ -106,13 +106,13 @@ export function mountRegistration(form: HTMLFormElement, signal: AbortSignal) {
     const category = categoryForBirthDate(data.birth, data.female === 'si')!
     const fee = calculateFee(category.fee, data.member === 'no', data.sibling === 'si', data.instalments === '3' ? 3 : 1)
     const code = registrationCode([data.name, data.surname, data.birth, data.email].map(value => value.trim()).join('|'))
-    const player = `${data.name.trim()} ${data.surname.trim()} · ${category.label}`
-    const details = `${category.team.days}, ${category.team.time} · ${category.team.field} · Talla ${data.size}`
+    const player = `${data.name.trim()} ${data.surname.trim()}, ${category.label}`
+    const details = `${category.team.days}, ${category.team.time}, ${category.team.field}, Talla ${data.size}`
     const breakdown = [
       ['Cuota anual', money(fee.base)], ['Matrícula', money(fee.enrollment)],
       ['Descuento por hermanos', money(-fee.discount || 0)], ['Total', money(fee.total)],
     ]
-    const payments = fee.instalments.map((payment, index) => `Plazo ${index + 1} · ${money(payment)}`)
+    const payments = fee.instalments.map((payment, index) => `Plazo ${index + 1}, ${money(payment)}`)
     return { code, player, details, breakdown, payments }
   }
 
@@ -192,7 +192,7 @@ export function mountRegistration(form: HTMLFormElement, signal: AbortSignal) {
     const { code, player, details, breakdown, payments } = summary()
     const html = `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>Justificante ${code}</title><style>body{font:16px system-ui;color:#0B1420;max-width:42rem;margin:2rem auto;padding:0 1rem}header,dl div{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid #8FA0B3;padding:.5rem 0}dd{margin:0}.crest{width:85px;flex:none}.crest svg{display:block;width:100%}@media print{body{margin:0}button{display:none}}</style>
-<header><div><p>CB Pinar Alto · Temporada 2026/27</p><h1>Justificante de preinscripción</h1></div><div class="crest" aria-hidden="true">${crest}</div></header>
+<header><div><p>CB Pinar Alto, Temporada 2026/27</p><h1>Justificante de preinscripción</h1></div><div class="crest" aria-hidden="true">${crest}</div></header>
 <p>Demostración: no se envía ningún dato</p><p><strong>${code}</strong></p><p>${escape(player)}</p><p>${escape(details)}</p>
 <dl>${breakdown.map(([label, amount]) => `<div><dt>${label}</dt><dd>${amount}</dd></div>`).join('')}</dl>
 <ol>${payments.map(payment => `<li>${payment}</li>`).join('')}</ol></html>`

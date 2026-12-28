@@ -52,7 +52,7 @@ export function mountClubMotion(signal: AbortSignal) {
       board.querySelectorAll<HTMLElement>('.plate').forEach((plate, i) => {
         plate.textContent = String([...match.home, ...match.away][i])
         plate.getAnimations().forEach(animation => animation.cancel())
-        if (!reduced.matches) plate.animate([{ transform: 'rotateX(-88deg)' }, { transform: 'rotateX(0deg)' }], { duration: 480, delay: (i % 3) * 65, easing: 'ease-out', fill: 'backwards' })
+        if (!reduced.matches) plate.animate([{ transform: 'rotateX(-88deg)' }, { transform: 'rotateX(0deg)' }], { duration: 300, delay: (i % 3) * 65, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' })
       })
     }, { signal })
   }

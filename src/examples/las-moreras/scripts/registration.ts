@@ -53,12 +53,12 @@ export function mountRegistration(form: HTMLFormElement, signal: AbortSignal) {
     const fee = calculateFee(category, days, /^\d{3,6}$/.test(data.member?.trim()), data.sibling === 'si', quarterly ? 'quarterly' : 'monthly')
     const rows: Row[] = [
       [quarterly ? 'Cuota de tres meses' : 'Cuota mensual', money(fee.base)],
-      ['Familia socia · 15 %', fee.memberDiscount ? money(-fee.memberDiscount) : '—'],
-      ['Segundo hermano · 10 %', fee.siblingDiscount ? money(-fee.siblingDiscount) : '—'],
-      ['Pago trimestral · 5 %', fee.quarterlyDiscount ? money(-fee.quarterlyDiscount) : '—'],
+      ['Familia socia, 15 %', fee.memberDiscount ? money(-fee.memberDiscount) : '—'],
+      ['Segundo hermano, 10 %', fee.siblingDiscount ? money(-fee.siblingDiscount) : '—'],
+      ['Pago trimestral, 5 %', fee.quarterlyDiscount ? money(-fee.quarterlyDiscount) : '—'],
       ['Cuota con descuentos', money(fee.tuition)], ['Matrícula', money(fee.enrollment)],
     ]
-    return { category, days, quarterly, fee, rows, schedule: `${schedules[days - 1]} · ${category.time}` }
+    return { category, days, quarterly, fee, rows, schedule: `${schedules[days - 1]}, ${category.time}` }
   }
 
   function summary(data: Fields) {
@@ -66,9 +66,9 @@ export function mountRegistration(form: HTMLFormElement, signal: AbortSignal) {
     const code = registrationCode([data.birth, data.name, data.surname, data.guardianId].join('/'))
     const rows: Row[] = [
       ['Alumno o alumna', data.name + ' ' + data.surname], ['Fecha de nacimiento', data.birth.split('-').reverse().join('/')],
-      ['Grupo', details.category.name + ' · ' + data.level], ['Horario', details.schedule],
-      ['Mano · experiencia · polo', [data.hand, data.experience, data.size].join(' · ')],
-      ['Tutor o tutora', data.guardian], ['Contacto', data.phone + ' · ' + data.email],
+      ['Grupo', details.category.name + ', ' + data.level], ['Horario', details.schedule],
+      ['Mano, experiencia, polo', [data.hand, data.experience, data.size].join(', ')],
+      ['Tutor o tutora', data.guardian], ['Contacto', data.phone + ', ' + data.email],
       ['Autorización de imagen', data.image], ...details.rows, ['Primer pago', money(details.fee.total)],
     ]
     if (data.level === 'Competición') rows.splice(3, 0, ['Acceso', 'Pendiente de prueba de nivel'])
@@ -89,10 +89,10 @@ export function mountRegistration(form: HTMLFormElement, signal: AbortSignal) {
     get('[data-trial]').hidden = data.level !== 'Competición'
     get('[data-adults]').hidden = !isDate(data.birth) || Boolean(details)
     get('[data-group-preview]').textContent = details
-      ? `${details.category.name} · ${details.schedule} · ${money(details.category.fees[details.days - 1] * 100)} al mes antes de descuentos`
+      ? `${details.category.name}, ${details.schedule}, ${money(details.category.fees[details.days - 1] * 100)} al mes antes de descuentos`
       : 'Indica una fecha de la escuela infantil para consultar el grupo.'
     get('[data-ficha-player]').textContent = [data.name, data.surname].filter(Boolean).join(' ') || 'Temporada 2026/27'
-    get('[data-ficha-category]').textContent = details ? details.category.name + ' · ' + details.schedule : 'Grupo por determinar'
+    get('[data-ficha-category]').textContent = details ? details.category.name + ', ' + details.schedule : 'Grupo por determinar'
     get('[data-ficha-fees]').innerHTML = details ? ledger(details.rows) : ''
     get('[data-ficha-period]').textContent = details?.quarterly ? 'Primer trimestre' : 'Primer mes'
     get('[data-ficha-total]').textContent = details ? money(details.fee.total) : '—'
@@ -142,9 +142,9 @@ export function mountRegistration(form: HTMLFormElement, signal: AbortSignal) {
   }, { signal })
   get('[data-receipt]').addEventListener('click', () => {
     const { code, rows } = summary(values())
-    downloadFile(code + '.html', 'text/html;charset=utf-8', `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>${code} · Justificante</title>
+    downloadFile(code + '.html', 'text/html;charset=utf-8', `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>${code}, Justificante</title>
       <style>body{font:16px/1.5 system-ui;color:#17233a;max-width:44rem;margin:2rem auto;padding:1rem}svg{width:72px}dl div{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #aaa;padding:.35rem}dd{margin:0;overflow-wrap:anywhere}@media print{button{display:none}}</style>
-      ${crest}<h1>Justificante de preinscripción</h1><p>CT Las Moreras · Temporada 2026/27</p><p>${code}</p><dl>${ledger(rows)}</dl><p>Demostración: no se envía ningún dato</p><button onclick="window.print()">Imprimir justificante</button></html>`)
+      ${crest}<h1>Justificante de preinscripción</h1><p>CT Las Moreras, Temporada 2026/27</p><p>${code}</p><dl>${ledger(rows)}</dl><p>Demostración: no se envía ningún dato</p><button onclick="window.print()">Imprimir justificante</button></html>`)
   }, { signal })
   render()
   get<HTMLButtonElement>('[data-next]').disabled = false

@@ -8,13 +8,12 @@ const steps = [
 ]
 ---
 <section class="wrap intro studio-intro">
-  <p class="eyebrow">El Cabanyal, Valencia</p>
   <h1>Estudio</h1>
   <p>El lino llega en rollos y la madera en listones. Entre eso y un cuadro pasan semanas de capas, raspados y espera.</p>
 </section>
 <div class="wrap studio-steps">
   {steps.map(({ title, image, text }, index) => <section class="editorial step" data-reveal>
     <Photo {image} alt={`Una vista del proceso de ${title.toLowerCase()}`} eager={index === 0} />
-    <div><p class="eyebrow">0{index + 1}</p><h2>{title}</h2><p>{text}</p></div>
+    <div><h2>{title}</h2><p>{text}</p></div>
   </section>)}
 </div>

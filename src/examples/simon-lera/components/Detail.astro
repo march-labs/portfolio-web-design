@@ -12,8 +12,8 @@ const detail = 'detalle-0' + (Object.keys(series).indexOf(work.series) + 1)
 <article class="wrap detail" data-detail data-source={url(imagePath(work.image))}>
   <header class="intro">
     <a class="text-link" href={url('simon-lera/obra/')}>Volver a la sala</a>
-    <p class="eyebrow"><span class="work-number">Obra {String(index + 1).padStart(2, '0')}</span> · {work.series}</p>
     <h1><i>{work.title}</i></h1>
+    <p>Serie {work.series}, {work.year}</p>
   </header>
   <div class="detail-grid">
     <div>
@@ -45,7 +45,7 @@ const detail = 'detalle-0' + (Object.keys(series).indexOf(work.series) + 1)
               </g>
             </g>
           </svg>
-          <figcaption>Referencia a escala · Persona de 175 cm · Sofá de 202 cm</figcaption>
+          <figcaption>Referencia a escala, Persona de 175 cm, Sofá de 202 cm</figcaption>
         </figure>
       </div>
     </div>
@@ -75,7 +75,7 @@ const detail = 'detalle-0' + (Object.keys(series).indexOf(work.series) + 1)
   </div>
   <section class="editorial section detail-material" data-reveal>
     <Photo image={detail} alt={`Estudio de superficie de la serie ${work.series}`} />
-    <div><p class="eyebrow">La materia</p><h2>{work.series}</h2><p>{series[work.series]}</p></div>
+    <div><h2>{work.series}</h2><p>{series[work.series]}</p></div>
   </section>
   <nav class="work-navigation" aria-label="Obras contiguas">
     {previous && <a href={url(workPath(previous))}><span>Obra anterior</span><i>{previous.title}</i></a>}

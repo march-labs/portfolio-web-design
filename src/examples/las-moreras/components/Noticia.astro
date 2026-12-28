@@ -9,7 +9,7 @@ const { item } = Astro.props
 const date = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(item.date))
 ---
 <Layout title={item.title} section="noticias/">
-  <PageHero label={item.subject + ' · ' + date} title={item.title} lead={item.lead}/>
+  <PageHero label={item.subject + ', ' + date} title={item.title} lead={item.lead}/>
   <article class="wrap section compact story-body">
     <Photo name={item.image} width={item.width} height={item.height} caption={item.subject} eager/>
     <p>{item.body}</p>

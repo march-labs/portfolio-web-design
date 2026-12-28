@@ -5,7 +5,6 @@ import '../styles/carta.css'
 ---
 <div class="wrap">
   <header class="page-title">
-    <p class="kicker">Bar Caribe · Cocina</p>
     <h1>La carta</h1>
   </header>
   <div class="carta-layout">
@@ -29,7 +28,7 @@ import '../styles/carta.css'
                 <div>
                   <strong>{dish.name}</strong>
                   {dish.house && <span class="house">De la casa</span>}
-                  {dish.allergens.length > 0 && <small>{dish.allergens.join(' · ')}</small>}
+                  {dish.allergens.length > 0 && <small>{dish.allergens.join(', ')}</small>}
                 </div>
                 <span class="price">{price(dish.price)}</span>
                 <button type="button" data-add={dish.id} aria-label={`Añadir ${dish.name}`} hidden>+</button>
@@ -43,7 +42,6 @@ import '../styles/carta.css'
       <button class="action order-toggle" type="button" data-order-toggle aria-controls="comanda" aria-expanded="false">Comanda <span class="price" data-order-summary>{price(0)}</span></button>
       <div class="ticket order-ticket" id="comanda">
         <button class="order-close" type="button" data-order-close aria-label="Cerrar comanda">×</button>
-        <p class="kicker">Bar Caribe · La cuenta</p>
         <h2>Comanda</h2>
         <p data-order-empty>De momento, nada en la mesa.</p>
         <ul data-order-lines></ul>

@@ -5,7 +5,7 @@ import { downloadFile } from './download'
 const storageKey = 'las-moreras-reservas-v1'
 const dayFormat = new Intl.DateTimeFormat('es-ES', { weekday: 'short', day: 'numeric', month: 'short' })
 const labelDate = (date: string) => dayFormat.format(new Date(date + 'T12:00:00'))
-const describe = (slot: Slot) => `Pista ${slot.court} · ${courts.find(court => court.id === slot.court)?.name} · ${labelDate(slot.date)} · ${clock(slot.hour)}–${clock(slot.hour + 1)}`
+const describe = (slot: Slot) => `Pista ${slot.court}, ${courts.find(court => court.id === slot.court)?.name}, ${labelDate(slot.date)}, ${clock(slot.hour)}–${clock(slot.hour + 1)}`
 type State = { bookings: Booking[], date: string, draft?: Slot, surface: string, member: boolean, players: number }
 
 export function mountBooking(root: HTMLElement, signal: AbortSignal) {
@@ -83,7 +83,7 @@ export function mountBooking(root: HTMLElement, signal: AbortSignal) {
       const price = bookingPrice(item.court, item.hour, item.member)!
       return `<article class="booking-ticket">
         <div><h3 class="locator">${item.code}</h3><p>${describe(item)}</p>
-        <p>${item.players} ${item.players === 1 ? 'jugador' : 'jugadores'} · ${item.member ? 'Socio' : 'No socio'} · Pista ${money(price.base)} + luz ${money(price.lights)} · Total ${money(price.total)}</p></div>
+        <p>${item.players} ${item.players === 1 ? 'jugador' : 'jugadores'}, ${item.member ? 'Socio' : 'No socio'}, Pista ${money(price.base)} + luz ${money(price.lights)}, Total ${money(price.total)}</p></div>
         <div class="actions"><button type="button" data-calendar="${item.code}">Descargar .ics</button><button type="button" class="plain" data-cancel="${item.code}">Cancelar reserva</button></div>
       </article>`
     }).join('') : '<p>No tienes reservas activas.</p>'

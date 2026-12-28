@@ -80,12 +80,12 @@ export function mountRegistration(form: HTMLFormElement, signal: AbortSignal) {
     label.textContent = category ? category.label + ' ' : ''
     const schedule = get('[data-ficha-schedule]')
     const details = category
-      ? `${category.team.days}, ${category.team.time} · ${category.team.field} · ${money(category.fee * 100)} al año${category.label === category.name ? ' (horario de referencia del equipo A)' : ''}.`
+      ? `${category.team.days}, ${category.team.time}, ${category.team.field}, ${money(category.fee * 100)} al año${category.label === category.name ? ' (horario de referencia del equipo A)' : ''}.`
       : birth() ? 'No hay categoría para esa fecha. Consulta con secretaría.' : 'Introduce la fecha para consultar la categoría.'
     if (schedule.textContent !== details) schedule.textContent = details
     const data = values()
     const player = [data.name.trim(), data.surname.trim()].filter(Boolean).join(' ')
-    const identity = [data.birth.split('-').reverse().join('/'), data.school.trim(), data.size && `Talla ${data.size}`].filter(Boolean).join(' · ')
+    const identity = [data.birth.split('-').reverse().join('/'), data.school.trim(), data.size && `Talla ${data.size}`].filter(Boolean).join(', ')
     get('[data-ficha-player]').textContent = player
     get('[data-ficha-player]').hidden = !player
     get('[data-ficha-identity]').textContent = identity
@@ -106,12 +106,12 @@ export function mountRegistration(form: HTMLFormElement, signal: AbortSignal) {
     const category = categoryForBirthDate(data.birth, data.female === 'si')!
     const fee = calculateFee(category.fee, data.member === 'no', data.sibling === 'si', data.instalments === '3' ? 3 : 1)
     const code = registrationCode([data.name, data.surname, data.birth, data.email].map(value => value.trim()).join('|'))
-    const player = `${data.name.trim()} ${data.surname.trim()} · ${category.label}`
+    const player = `${data.name.trim()} ${data.surname.trim()}, ${category.label}`
     const breakdown = [
       ['Cuota anual', money(fee.base)], ['Matrícula', money(fee.enrollment)],
       ['Descuento por hermanos', money(-fee.discount || 0)], ['Total', money(fee.total)],
     ]
-    const payments = fee.instalments.map((payment, index) => `Plazo ${index + 1} · ${money(payment)}`)
+    const payments = fee.instalments.map((payment, index) => `Plazo ${index + 1}, ${money(payment)}`)
     return { code, player, breakdown, payments }
   }
 
@@ -190,8 +190,8 @@ export function mountRegistration(form: HTMLFormElement, signal: AbortSignal) {
     const { code, player, breakdown, payments } = summary()
     const layers = Array.from({ length: 4 }, (_, index) => `<div style="transform:translateZ(${index}px)">${crest}</div>`).join('')
     const html = `<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow">
-<title>Justificante ${code}</title><style>body{font:16px system-ui;color:#0f3a2b;max-width:42rem;margin:2rem auto;padding:0 1rem}header{border-bottom:1px solid;display:flex;align-items:center;justify-content:space-between;gap:1rem}dl div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #bfc8c2;padding:.5rem 0}dd{margin:0}.crest{width:85px;height:100px;position:relative;transform-style:preserve-3d}.crest div{position:absolute;inset:0}.crest svg{width:100%;height:100%}@media(hover:hover) and (prefers-reduced-motion:no-preference){.crest{transition:transform .45s}.crest:hover{transform:perspective(400px) rotateY(-12deg) rotateX(6deg)}}</style>
-<header><div><p>UD Los Almendros · Temporada 2026/27</p><h1>Justificante de preinscripción</h1></div><div class="crest" aria-hidden="true">${layers}</div></header>
+<title>Justificante ${code}</title><style>body{font:16px system-ui;color:#0f3a2b;max-width:42rem;margin:2rem auto;padding:0 1rem}header{border-bottom:1px solid;display:flex;align-items:center;justify-content:space-between;gap:1rem}dl div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #bfc8c2;padding:.5rem 0}dd{margin:0}.crest{width:85px;height:100px;position:relative;transform-style:preserve-3d}.crest div{position:absolute;inset:0}.crest svg{width:100%;height:100%}@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.crest{transition:transform 300ms cubic-bezier(.23,1,.32,1)}.crest:hover{transform:perspective(400px) rotateY(-12deg) rotateX(6deg)}}</style>
+<header><div><p>UD Los Almendros, Temporada 2026/27</p><h1>Justificante de preinscripción</h1></div><div class="crest" aria-hidden="true">${layers}</div></header>
 <p>Demostración: no se envía ningún dato</p><p><strong>${code}</strong></p><p>${escape(player)}</p>
 <dl>${breakdown.map(([label, amount]) => `<div><dt>${label}</dt><dd>${amount}</dd></div>`).join('')}</dl>
 <ol>${payments.map(payment => `<li>${payment}</li>`).join('')}</ol></html>`

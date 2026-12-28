@@ -14,21 +14,21 @@ test('valida y restaura la solicitud y descarga un justificante local', async ({
   await page.getByLabel('Fase', { exact: true }).selectOption('Licitación')
   await page.getByLabel('Electricidad', { exact: true }).check()
   await page.getByLabel('Protección contra incendios').check()
-  await expect(page.locator('[data-estimate]')).toHaveText(/\d+–\d+ semanas · \d+ técnicos/)
+  await expect(page.locator('[data-estimate]')).toHaveText(/\d+–\d+ semanas, \d+ técnicos/)
   await page.getByRole('button', { name: 'Continuar' }).click()
   await page.getByLabel('Mediciones o pliego (opcional)').setInputFiles({
     name: 'mediciones.csv',
     mimeType: 'text/csv',
     buffer: Buffer.from('CONTENIDO-PRIVADO'),
   })
-  await expect(page.getByText('mediciones.csv · 17 B')).toBeVisible()
+  await expect(page.getByText('mediciones.csv, 17 B')).toBeVisible()
   const draft = await page.evaluate(() => JSON.parse(localStorage.getItem('ramal-oferta-v1')!))
   expect(draft.files).toEqual([{ name: 'mediciones.csv', size: 17 }])
   expect(JSON.stringify(draft)).not.toContain('CONTENIDO-PRIVADO')
 
   await page.reload()
   await expect(page.getByRole('heading', { name: 'Documentación' })).toBeVisible()
-  await expect(page.getByText('mediciones.csv · 17 B')).toBeVisible()
+  await expect(page.getByText('mediciones.csv, 17 B')).toBeVisible()
   await expect(page.getByLabel('Mediciones o pliego (opcional)')).toHaveValue('')
   await page.getByRole('button', { name: 'Continuar' }).click()
   await page.getByLabel('Empresa', { exact: true }).fill('Contratas de Prueba')
@@ -89,7 +89,7 @@ test('aísla las capas del modelo y muestra sus cotas', async ({ page, reducedMo
   }
   await model.getByRole('button', { name: 'Incendios' }).click()
   await expect(model.getByRole('button', { name: 'Incendios' })).toHaveAttribute('aria-pressed', 'true')
-  await expect(model.locator('[data-dimension]')).toHaveText('PCI-03 · DN 80 / DN 25')
+  await expect(model.locator('[data-dimension]')).toHaveText('Incendios, DN 80 / DN 25')
   await expect(model.locator('[data-layer="clima"]')).toHaveClass('isolated-out')
 })
 

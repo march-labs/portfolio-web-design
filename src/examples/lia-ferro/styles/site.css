@@ -1,6 +1,6 @@
 .ferro {
   --tinta:#0C0D0F; --grafito:#17191D; --acero:#8D939B; --piel:#E8E0D5; --hueso:#F4EFE8; --frio:#7FD6D2;
-  --rule:#34373c; --mono:"IBM Plex Mono",monospace; --display:Syne,sans-serif;
+  --rule:#34373c; --display:Syne,sans-serif;
   margin:0; background:var(--tinta); color:var(--piel); color-scheme:dark;
   font: 400 16px/1.55 "IBM Plex Sans",sans-serif;
 }
@@ -16,15 +16,18 @@
 .ferro h3 { font-size:1.25rem }
 .ferro p + p { margin-top:.8rem }
 .ferro .wrap { width:min(100% - clamp(2rem,9vw,10rem),1344px); margin-inline:auto }
-.ferro .mono,.ferro .eyebrow { font:400 .75rem/1.5 var(--mono) }
-.ferro .eyebrow { text-transform:uppercase; letter-spacing:.14em; color:var(--acero); margin-bottom:1.15rem }
+.ferro .mono,.ferro .eyebrow { font:400 .875rem/1.5 "IBM Plex Sans", sans-serif }
+.ferro .eyebrow { color:var(--acero); margin-bottom:1.15rem }
 .ferro .mast { display:flex; justify-content:space-between; align-items:center; gap:1rem; min-height:76px; border-bottom:1px solid var(--rule) }
 .ferro .wordmark { color:var(--hueso); font:700 1.26rem/1 var(--display); text-decoration:none; letter-spacing:.06em; white-space:nowrap }
-.ferro .wordmark span { display:block; margin-top:.35rem; font: .69rem/1 var(--mono); color:var(--acero); letter-spacing:.14em }
+.ferro .wordmark span { display:block; margin-top:.35rem; font: .875rem/1 "IBM Plex Sans", sans-serif; color:var(--acero); letter-spacing:.14em }
 .ferro nav,.ferro .actions,.ferro .filters { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1.5rem }
-.ferro nav a { font-size:.86rem; text-decoration:none }
-.ferro nav [aria-current],.ferro nav a:hover { text-decoration:underline; text-underline-offset:.35em }
-.ferro .nav-book { border:1px solid var(--rule); padding:.45em .8em }
+.ferro nav a { font-size:.875rem; text-decoration:none }
+@media (hover: hover) and (pointer: fine) {
+.ferro nav a:hover { text-decoration:underline; text-underline-offset:.35em }
+}
+.ferro nav [aria-current] { text-decoration:underline; text-underline-offset:.35em }
+.ferro .nav-book { display:inline-flex; align-items:center; min-height:44px; border:1px solid var(--rule); padding:.45em .8em }
 .ferro .hero,.ferro .studio,.ferro .care-grid,.ferro .booking-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(1.5rem,5vw,5rem); align-items:start }
 .ferro .hero { min-height:min(760px,calc(100svh - 76px)); align-items:center; padding-block:clamp(2.5rem,5vw,6rem) }
 .ferro .hero h1 { font-size:clamp(3rem,7.3vw,7.3rem) }
@@ -32,8 +35,10 @@
 .ferro .intro { max-width:37ch; margin-block:1.25rem 1.75rem; color:#b6b1aa; font-size:clamp(1rem,1.5vw,1.2rem) }
 .ferro .button,.ferro button { cursor:pointer; font:inherit }
 .ferro .button { display:inline-block; border:1px solid var(--piel); background:var(--piel); color:var(--tinta); text-decoration:none; padding:.65rem 1rem; font-weight:600 }
+@media (hover: hover) and (pointer: fine) {
 .ferro .button:hover { background:var(--tinta); color:var(--piel) }
-.ferro .text-link { background:none; color:inherit; padding:0; border:0; text-decoration:underline; text-underline-offset:.27em }
+}
+.ferro .text-link { display:inline-flex; align-items:center; min-height:44px; background:none; color:inherit; padding:0; border:0; text-decoration:underline; text-underline-offset:.27em }
 .ferro .section { border-top:1px solid var(--rule); padding-block:clamp(2.5rem,6vw,6rem) }
 .ferro .section-heading,.ferro figcaption { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.5rem 1rem }
 .ferro .work-grid,.ferro .flash-grid,.ferro .process { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; margin-top:2rem }
@@ -45,7 +50,7 @@
 .ferro .process h3,.ferro .studio p,.ferro .care-phase p { margin-block:.65rem }
 .ferro .studio { align-items:center }
 .ferro .studio img { aspect-ratio:1.5 }
-.ferro .footer { border-top:1px solid var(--rule); border-bottom:0; padding-block:1rem; color:var(--acero); font-size:.85rem; flex-wrap:wrap }
+.ferro .footer { border-top:1px solid var(--rule); border-bottom:0; padding-block:1rem; color:var(--acero); font-size:.875rem; flex-wrap:wrap }
 .ferro .page { padding-block:clamp(2.5rem,6vw,6rem) }
 .ferro .filters { border-bottom:1px solid var(--rule); padding-block:.5rem }
 .ferro .filters button,.ferro dialog button { background:none; color:var(--piel); border:1px solid transparent; padding:.4rem }
@@ -65,14 +70,14 @@
 .ferro form label { display:grid; gap:.3rem; margin-block:.85rem; font-size:.9rem }
 .ferro input,.ferro select { width:100%; min-width:0; border:1px solid var(--rule); border-radius:0; background:var(--grafito); color:var(--piel); padding:.55rem; font:inherit }
 .ferro input[type=range] { accent-color:var(--acero); padding:0 }
-.ferro .booking-steps { display:flex; list-style:none; padding:0; flex-wrap:wrap; gap:0 1.3rem; border-block:1px solid var(--rule); margin-block:1.5rem; color:var(--acero); font: .75rem/1.4 var(--mono) }
+.ferro .booking-steps { display:flex; list-style:none; padding:0; flex-wrap:wrap; gap:0 1.3rem; border-block:1px solid var(--rule); margin-block:1.5rem; color:var(--acero); font: .875rem/1.4 "IBM Plex Sans", sans-serif }
 .ferro .booking-steps li { padding:.6rem 0 }
 .ferro .booking-steps [aria-current] { color:var(--hueso); box-shadow:inset 0 -1px var(--hueso) }
 .ferro .booking-grid { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(1rem,3.5vw,4rem) }
 .ferro .zone-list,.ferro .slots { margin-top:.75rem; border-top:1px solid var(--rule) }
 .ferro .zone-list button,.ferro .slot-day { display:flex; align-items:center; justify-content:space-between; gap:.4rem; border:0; border-bottom:1px solid var(--rule); background:none; color:inherit; padding:.38rem .45rem; width:100%; text-align:left }
 .ferro .zone-list button[aria-pressed=true] { background:var(--grafito); box-shadow:inset 2px 0 var(--acero) }
-.ferro .zone-list button span:last-child,.ferro .slot-day { font: .75rem/1.5 var(--mono) }
+.ferro .zone-list button span:last-child,.ferro .slot-day { font: .875rem/1.5 "IBM Plex Sans", sans-serif }
 .ferro .slot-day label { display:flex; align-items:center; margin:0; font:inherit; gap:.25rem }
 .ferro .slot-day input { width:auto; margin:0; accent-color:var(--acero) }
 .ferro .slot-day label:has(:disabled) { color:var(--acero) }
@@ -84,9 +89,7 @@
 .ferro [data-appointment] { margin-bottom:1rem }
 .ferro .scan { position:relative; border:1px solid var(--rule); background:#101216; isolation:isolate }
 .ferro .scan-grid { position:absolute; inset:0; z-index:-1; background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px, transparent 1px); background-size:32px 32px; background-position:center }
-.ferro .scan-heading,.ferro .scan-foot { display:flex; align-items:center; justify-content:space-between; padding:.75rem; color:var(--acero); text-transform:uppercase }
-.ferro .scan-heading { justify-content:start; border-bottom:1px solid var(--rule) }
-.ferro .scan-scale { margin-left:auto }
+.ferro .scan-foot { display:flex; align-items:center; justify-content:space-between; padding:.75rem; color:var(--acero) }
 .ferro .scan-foot { border-top:1px solid var(--rule); gap:.65rem }
 .ferro .indicator { width:5px; height:5px; margin-right:.5rem; background:var(--frio) }
 .ferro .scan-stage { height:clamp(320px,41vw,560px); position:relative; overflow:hidden }
@@ -124,24 +127,18 @@
 }
 .ferro .scan-markers { position:absolute; inset:0; pointer-events:none }
 .ferro .scan-markers .hotspot { left:0; top:0; border-color:var(--acero); background:#0c0d0f9e; pointer-events:auto }
-.ferro .scan-markers .hotspot:hover,.ferro .scan-markers .hotspot[aria-pressed=true] { border-color:var(--frio); background:var(--frio) }
+@media (hover: hover) and (pointer: fine) {
+.ferro .scan-markers .hotspot:hover { border-color:var(--frio); background:var(--frio) }
+}
+.ferro .scan-markers .hotspot[aria-pressed=true] { border-color:var(--frio); background:var(--frio) }
 .ferro .zoom { display:flex; gap:.25rem; margin-left:auto }
 .ferro .zoom button { border:1px solid var(--rule); background:var(--tinta); color:var(--piel); width:1.6rem; height:1.6rem; padding:0 }
 
 .ferro .scan-hero { border:0; background:transparent }
 .ferro .scan-hero .scan-grid { display:none }
 .ferro .scan-hero .scan-stage { height:clamp(390px,70svh,660px) }
-.ferro .scan-hero .scan-heading,.ferro .scan-hero .scan-foot { border:0; padding:.55rem 0; font-size:.7rem; letter-spacing:.08em }
-.ferro .scan-hero .scan-stage::before {
-  content:""; position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.75;
-  background:
-    linear-gradient(90deg,var(--acero) 12px,transparent 12px,transparent calc(100% - 12px),var(--acero) calc(100% - 12px)) top / 100% 1px,
-    linear-gradient(90deg,var(--acero) 12px,transparent 12px,transparent calc(100% - 12px),var(--acero) calc(100% - 12px)) bottom / 100% 1px,
-    linear-gradient(var(--acero) 12px,transparent 12px,transparent calc(100% - 12px),var(--acero) calc(100% - 12px)) left / 1px 100%,
-    linear-gradient(var(--acero) 12px,transparent 12px,transparent calc(100% - 12px),var(--acero) calc(100% - 12px)) right / 1px 100%;
-  background-repeat:no-repeat;
-}
-.ferro .scan-callout { position:absolute; inset:0; pointer-events:none; color:var(--frio); text-transform:uppercase; font-size:.7rem }
+.ferro .scan-hero .scan-foot { display:none }
+.ferro .scan-callout { position:absolute; inset:0; pointer-events:none; color:var(--frio); font-size:.875rem }
 .ferro .scan-callout span,.ferro .scan-callout i { position:absolute; left:0; top:0 }
 .ferro .scan-callout span { max-width:34%; padding:.2rem .32rem; background:var(--tinta) }
 .ferro .scan-callout[data-callout="antebrazo-interior"] span { max-width:28%; background:transparent }
@@ -157,3 +154,5 @@
   .ferro [data-booking] h1 { font-size:clamp(3.5rem,6.2vw,6rem) }
   .ferro [data-booking] .scan-stage { height:clamp(340px,48svh,540px) }
 }
+
+.image-button:active { scale: .99; }

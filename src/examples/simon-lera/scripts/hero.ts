@@ -106,7 +106,7 @@ function backTexture(linen: HTMLImageElement, { title, year, technique }: DOMStr
   ctx.font = '42px Caveat, cursive'
   ctx.fillText(title ?? '', 0, 0, 300)
   ctx.font = '30px Caveat, cursive'
-  ctx.fillText(`${year} · ${technique?.toLowerCase()}`, 7, 45, 300)
+  ctx.fillText(`${year}, ${technique?.toLowerCase()}`, 7, 45, 300)
   ctx.font = '54px Caveat, cursive'
   ctx.fillText('Simón Lera', 77, 117, 220)
   ctx.restore()

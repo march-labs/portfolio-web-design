@@ -12,8 +12,8 @@ const { limit = news.length, heading: Heading = 'h3', carousel = false } = Astro
   {news.slice(0, limit).map(item => <article>
     <a class="story" href={route('noticias/' + item.slug + '/')}>
       <div class="story-image"><img class="photo" {...photo(item.photo, '(max-width: 630px) 85vw, 34vw')} alt="" loading="lazy" draggable="false" /></div>
-      <p class="eyebrow"><time datetime={item.date}>{item.label}</time><span>{item.section}</span></p>
       <Heading>{item.title}</Heading>
+      <p class="eyebrow"><time datetime={item.date}>{item.label}</time><span>{item.section}</span></p>
       <p>{item.intro}</p>
     </a>
   </article>)}

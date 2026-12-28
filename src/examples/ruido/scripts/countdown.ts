@@ -45,7 +45,7 @@ function start() {
       digit.replaceChildren(next)
       if (!previous || prefersReducedMotion()) return
       digit.prepend(old)
-      const options = { duration: 340, easing: 'cubic-bezier(.2,.7,0,1)' }
+      const options = { duration: 300, easing: 'cubic-bezier(.23,1,.32,1)' }
       old.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-105%)' }], { ...options, fill: 'forwards' }).onfinish = () => old.remove()
       next.animate([{ transform: 'translateY(105%)' }, { transform: 'translateY(0)' }], options)
     })

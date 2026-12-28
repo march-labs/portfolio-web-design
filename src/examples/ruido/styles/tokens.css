@@ -6,7 +6,7 @@
   --signal: #FF4F00;
   --display: 'Archivo Variable', sans-serif;
   --mono: 'JetBrains Mono', monospace;
-  --ease: cubic-bezier(.2,.7,0,1);
+  --ease: cubic-bezier(.23,1,.32,1);
   --gutter: clamp(1rem, 4vw, 4.5rem);
   --hairline: color-mix(in srgb, var(--concrete) 30%, transparent);
 }

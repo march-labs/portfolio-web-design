@@ -32,8 +32,9 @@ function overlay(container: HTMLElement, marks: Mark[], camera: Camera) {
     return [(vector.x + 1) * width / 2, (1 - vector.y) * height / 2]
   }
   return (width: number, height: number) => {
+    const placed: { x: number; y: number; w: number; h: number }[] = []
     for (const { mark, tag, path } of entries) {
-      const visible = mark.visible?.() ?? true
+      const visible = (width >= 500 || placed.length < 2) && (mark.visible?.() ?? true)
       tag.hidden = !visible
       path?.toggleAttribute('hidden', !visible)
       if (!visible) continue
@@ -46,7 +47,20 @@ function overlay(container: HTMLElement, marks: Mark[], camera: Camera) {
         y = Math.min(...points.map(point => point[1])) - 16
       }
       x = Math.max(5, Math.min(width - tag.offsetWidth - 5, x))
-      y = Math.max(5, Math.min(height - 17, y))
+      const w = tag.offsetWidth
+      const h = tag.offsetHeight
+      const target = Math.max(5, Math.min(height - h - 5, y))
+      const candidates = [target, ...placed.flatMap(box => [box.y - h - 6, box.y + box.h + 6])]
+      const row = candidates.sort((a, b) => Math.abs(a - target) - Math.abs(b - target))
+        .find(top => top >= 5 && top + h <= height - 5 && placed.every(box =>
+          x + w + 6 <= box.x || box.x + box.w + 6 <= x || top + h + 6 <= box.y || box.y + box.h + 6 <= top))
+      if (row === undefined || w > width - 10) {
+        tag.hidden = true
+        path?.toggleAttribute('hidden', true)
+        continue
+      }
+      y = row
+      placed.push({ x, y, w, h })
       if (path && mark.leader) {
         const [tx,ty] = project(mark.leader(),width,height)
         path.setAttribute('d', 'M' + tx + ' ' + ty + 'L' + x + ' ' + (y + 7))
@@ -186,7 +200,7 @@ function mountScene(stage: HTMLElement, signal: AbortSignal, getRenderer: () => 
         stage.setAttribute('data-rendered','')
         if (transition < 1 && !reduced.matches) {
           reveal?.cancel()
-          reveal = canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease-out' })
+          reveal = canvas.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.23,1,.32,1)' })
         }
       }
       const moving = id === 'hero' || id === 'edge'

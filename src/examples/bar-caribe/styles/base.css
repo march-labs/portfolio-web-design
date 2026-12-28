@@ -13,16 +13,17 @@ h3 { font-size: clamp(1.5rem, 3vw, 3rem); }
 .masthead { display: flex; align-items: center; justify-content: space-between; gap: .7rem 2rem; flex-wrap: wrap; padding: 1rem var(--gutter); border-bottom: 1px solid var(--laton); background: var(--madera); }
 .brand { font-size: 1.55rem; text-decoration: none; color: var(--laton); }
 nav { display: flex; flex-wrap: wrap; gap: .45rem clamp(.8rem, 3vw, 2.5rem); font-weight: 600; }
-nav a:not([aria-current]):not(:hover) { text-decoration: none; }
+nav a:not([aria-current]) { text-decoration: none; }
 nav a[aria-current] { color: var(--laton); }
 .wrap { width: min(100%, 100rem); margin-inline: auto; padding-inline: var(--gutter); }
 .block { padding-block: clamp(4rem, 10vw, 10rem); }
-.kicker { color: var(--laton); font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; }
 .page-title { padding-block: clamp(2.5rem, 7vw, 7rem) clamp(1.8rem, 4vw, 4rem); }
 .page-title h1 { margin-top: .18em; }
 .price { color: var(--laton); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.action { display: inline-block; padding: .75rem 1.1rem; border: 1px solid var(--laton); background: var(--madera); color: var(--crema); font-weight: 600; text-decoration: none; }
-.action:hover { background: var(--humo); }
+.action { min-height: 44px; display: inline-block; padding: .75rem 1.1rem; border: 1px solid var(--laton); background: var(--madera); color: var(--crema); font-weight: 600; text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
+  .action:hover { background: var(--humo); }
+}
 .frieze {
   height: 12px;
   background:
@@ -46,7 +47,7 @@ nav a[aria-current] { color: var(--laton); }
 }
 .napkin p { font-size: clamp(2rem, 5vw, 4.2rem); margin-bottom: .8rem; }
 .ticket { position: relative; background: var(--crema); color: var(--noche); color-scheme: light; padding: clamp(1rem, 3vw, 2.5rem); }
-.ticket :is(.kicker, .price) { color: color-mix(in srgb, var(--laton) 50%, var(--noche)); }
+.ticket .price { color: color-mix(in srgb, var(--laton) 50%, var(--noche)); }
 :is(.ticket, .napkin-paper) :focus-visible, .ticket:focus-visible {
   outline-color: color-mix(in srgb, var(--laton) 50%, var(--noche));
 }
@@ -57,4 +58,15 @@ nav a[aria-current] { color: var(--laton); }
 .note { font: 600 1.65rem/1.05 var(--hand); }
 @media print {
   body:has(.confirmation:not([hidden])) :is(.masthead, .napkin, .page-title, form) { display: none; }
+}
+
+.action:active { scale: .97; }
+
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: 250ms;
+  animation-timing-function: cubic-bezier(.23,1,.32,1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
 }

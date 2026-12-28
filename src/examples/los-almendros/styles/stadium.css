@@ -56,12 +56,12 @@ body.almendros, .night {
   background: rgb(7 26 18 / .86);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(14px);
-  transition: opacity .45s ease;
+  transition: opacity 300ms cubic-bezier(.23,1,.32,1);
 }
 .has-stadium .mast::before { opacity: 0 }
 .has-stadium .mast.is-scrolled::before,
 .has-stadium .mast:focus-within::before { opacity: 1 }
-.desktop-nav a:last-child, .mobile-signup { background: var(--almagre); color: #fff; padding: .58rem .8rem; text-decoration: none }
+.desktop-nav a:last-child, .mobile-signup { display: inline-flex; align-items: center; min-height: 44px; background: var(--almagre); color: #fff; padding: .58rem .8rem; text-decoration: none }
 .skip { z-index: 6 }
 .hero {
   --centre-x: 72%;
@@ -135,13 +135,16 @@ body.almendros, .night {
   background: var(--crema);
   color: var(--campo);
   border-block: 1px solid var(--crema);
-  font: .76rem/1.5 var(--mono);
+  font: .875rem/1.5 var(--body);
 }
-.ticker-label { padding: .8rem max(1rem, var(--gutter)); text-decoration: none; border-right: 1px solid #0f3a2b40; text-transform: uppercase; font-weight: 700 }
+.ticker-label { padding: .8rem max(1rem, var(--gutter)); text-decoration: none; border-right: 1px solid #0f3a2b40; font-weight: 700 }
 .ticker-label:focus-visible { outline-color: var(--campo); outline-offset: -4px }
 .ticker-window { overflow: auto hidden; scrollbar-width: none }
 .ticker-track { display: flex; width: max-content; animation: marquee 58s linear infinite }
+@media (hover: hover) and (pointer: fine) {
 .ticker:is(:hover, :focus-within, .is-paused) .ticker-track { animation-play-state: paused }
+}
+.ticker:is(:focus-within, .is-paused) .ticker-track { animation-play-state: paused }
 .ticker ul { display: flex; list-style: none; padding: 0 }
 .ticker li { padding: .8rem 1.5rem; border-right: 1px solid #0f3a2b40 }
 .ticker li span { color: #42584c; margin-inline-end: .6rem }
@@ -170,21 +173,21 @@ body.almendros, .night {
 .news-carousel.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none }
 .news-carousel.is-dragging a { cursor: inherit }
 .story-image { overflow: clip; aspect-ratio: 16 / 9 }
-.story-image .photo { height: 100%; transition: transform .8s cubic-bezier(.2,.65,.3,1) }
+.story-image .photo { height: 100%; transition: transform 300ms cubic-bezier(.23,1,.32,1) }
 .story .eyebrow { display: flex; align-items: baseline; gap: 1rem }
-.story .eyebrow span { font: 700 .95rem var(--body); font-variant: small-caps; text-transform: none }
+.story .eyebrow span { font: 700 .95rem var(--body); text-transform: none }
 .news-carousel :is(h2,h3) { font-size: clamp(2.05rem, 4.3vw, 4.75rem) }
 .kits { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 2rem; border-top: 1px solid var(--line) }
 .kit-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.5rem, 3vw, 3rem) }
 .kit { text-align: center; perspective: 650px }
-.kit-shirt { margin: auto; overflow: visible; transition: transform 1s cubic-bezier(.2,.65,.3,1) }
+.kit-shirt { margin: auto; overflow: visible; transition: transform 300ms cubic-bezier(.23,1,.32,1) }
 .kit-fabric { fill: var(--kit-color); stroke: var(--campo); stroke-width: 1 }
 .kit-trim { fill: var(--kit-trim) }
 .kit-seam { stroke: var(--kit-trim); opacity: .37; fill: none }
 .kit.home { --kit-color: var(--campo); --kit-trim: var(--cal) }
 .kit.away { --kit-color: var(--cal); --kit-trim: var(--campo) }
 .kit figcaption { margin-top: .6rem; font-size: .9rem }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .story:is(:hover, :focus-visible) img { transform: scale(1.065) }
   .kit:hover .kit-shirt { transform: rotateY(-24deg) rotateX(9deg) }
 }
@@ -195,7 +198,10 @@ body.almendros, .night {
 .dorsal-rail { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-block: 1px solid var(--line) }
 .dorsal-rail a { padding: .9rem .4rem; text-align: center; text-decoration: none }
 .dorsal-rail a + a { border-left: 1px solid var(--line) }
+@media (hover: hover) and (pointer: fine) {
 .dorsal-rail a:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: .2em }
+}
+.dorsal-rail a:is(:focus-visible) span { text-decoration: underline; text-underline-offset: .2em }
 .dorsal-rail strong { display: block; font: 800 clamp(2.3rem, 5vw, 5rem)/1 var(--display) }
 .dorsal-rail span { color: var(--tiza); font-size: .88rem }
 .ground-photos .photo { aspect-ratio: 4 / 3 }

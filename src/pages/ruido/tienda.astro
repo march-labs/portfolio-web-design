@@ -5,7 +5,7 @@ import ProductCard from '../../examples/ruido/components/ProductCard.astro'
 import { products } from '../../examples/ruido/data/products'
 import { sortProducts } from '../../examples/ruido/lib/filter'
 ---
-<Layout title="Tienda · RUIDO">
+<Layout title="Tienda, RUIDO">
   <main data-shop>
     <div class="title">
       <h1>Tienda</h1>
@@ -26,7 +26,7 @@ import { sortProducts } from '../../examples/ruido/lib/filter'
 <style>
   main { padding: clamp(2rem, 5vw, 5rem) var(--gutter) 5rem; background: var(--chalk); color: var(--asphalt); color-scheme: light; --hairline: #0e0e0e40; }
   .title { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; }
-  p { font: .75rem/1.4 var(--mono); text-transform: uppercase; }
+  p { font: .875rem/1.4 var(--mono); text-transform: uppercase; }
   h1 { margin: 0 0 .2em; font: 900 clamp(4.2rem, 14vw, 13rem)/.85 var(--display); font-variation-settings: 'wdth' 78; letter-spacing: -.075em; }
   ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.25rem clamp(.6rem, 1.4vw, 1.5rem); list-style: none; margin: 1.2rem 0 0; padding: 0; }
   ul[data-view="dense"] { grid-template-columns: repeat(5, minmax(0, 1fr)); }

@@ -10,7 +10,6 @@ const currentSeries = 'Salitre'
 <section class="hero" data-hero data-source={url(imagePath(featured.image))} data-linen={url(imagePath('lino'))} data-title={featured.title} data-year={featured.year} data-technique={featured.technique}>
   <div class="hero-stage wrap">
     <div class="hero-copy">
-      <p class="eyebrow">Pintura al óleo · Valencia</p>
       <h1>Simón<br />Lera</h1>
       <p class="hero-name">El reverso</p>
       <p class="hero-note">La tela, la madera y lo que queda al otro lado de la pintura.</p>
@@ -22,14 +21,14 @@ const currentSeries = 'Salitre'
       <div class="hero-static stretcher" data-hero-static>
         <Photo image={featured.image} alt={featured.title} {...imageSize(featured)} eager />
       </div>
-      <figcaption><i>{featured.title}</i> · {featured.year} · {featured.technique}</figcaption>
+      <figcaption><i>{featured.title}</i>, {featured.year}, {featured.technique}</figcaption>
     </figure>
   </div>
 </section>
 
 <section class="wrap section series-section">
   <div class="split-heading" data-reveal>
-    <div><p class="eyebrow">Serie actual</p><h2>{currentSeries}</h2></div>
+    <div><h2>{currentSeries}</h2></div>
     <p>{series[currentSeries]}</p>
   </div>
   <div class="series-grid">
@@ -45,17 +44,17 @@ const currentSeries = 'Salitre'
 
 <section class="wrap section editorial" data-reveal>
   <Photo image="estudio-01" alt="Vista del taller de pintura" />
-  <div><p class="eyebrow">El Cabanyal</p><h2>Estudio</h2><p>Trabajo con luz de patio. Tenso y preparo la tela aquí, en la misma mesa donde mezclo los pigmentos y dejo reposar las espátulas.</p>
+  <div><h2>Estudio</h2><p>En El Cabanyal trabajo con luz de patio. Tenso y preparo la tela aquí, en la misma mesa donde mezclo los pigmentos y dejo reposar las espátulas.</p>
     <a class="text-link" href={url('simon-lera/estudio/')}>Ver el proceso</a></div>
 </section>
 
 <section class="wrap section editorial exhibition" data-reveal>
-  <div><p class="eyebrow">Próxima exposición</p><h2>Salitre</h2><p>Galería Mar de Cal, Valencia</p><p class="date">14 ene–28 feb 2027</p></div>
+  <div><h2>Salitre</h2><p>Galería Mar de Cal, Valencia</p><p class="date">14 ene–28 feb 2027</p></div>
   <Photo image="sala-01" alt="Vista de sala" />
 </section>
 
 <section class="wrap section contact" id="contacto">
-  <p class="eyebrow">Contacto</p><h2>Escríbeme</h2>
+  <h2>Escríbeme</h2>
   <p>Para consultas de obra, visitas al taller y propuestas de exposición.</p>
   <a class="text-link" href="mailto:estudio@simon-lera.example">estudio@simon-lera.example</a>
 </section>

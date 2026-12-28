@@ -190,9 +190,9 @@ export function makeModel(gl: OGLRenderingContext, id: Scene, dpr: number) {
     defect.rotation.y = -.37
     let flagged = true
     marks.push(
-      { label:'Óptica · 35 mm', point:() => [-1.22,1.94,.55], neutral:true },
+      { label:'Óptica, 35 mm', point:() => [-1.22,1.94,.55], neutral:true },
       { label:'Gemelo 3D', point:() => [2.57,-.24,.82], leader:() => twinOrigin },
-      { label:'DEF-03 · rayado · 0,97', point:() => [2.73,-.01,.36], bounds:[.67,.4,.58], defect:true,
+      { label:'DEF-03, rayado, 0,97', point:() => [2.73,-.01,.36], bounds:[.67,.4,.58], defect:true,
         visible:() => flagged },
     )
     updates.push(time => {
@@ -219,13 +219,13 @@ export function makeModel(gl: OGLRenderingContext, id: Scene, dpr: number) {
       patch(1.8,.83,[1.0,.451,.49],shadowMaterial(gl,[.94,.25,.08],true))
       patch(1.16,.44,[1.04,.455,.49],shadowMaterial(gl,[.98,.48,.12],true))
       lines([[.58,.46,.69],[.87,.46,.55],[.94,.46,.57],[1.37,.46,.35]],ink(gl,[1,.36,.24],.93))
-      marks.push({ label:'DEF-03 · rayado · 0,97', point:() => [1.02,.48,.52], bounds:[.97,.15,.42], defect:true })
+      marks.push({ label:'DEF-03, rayado, 0,97', point:() => [1.02,.48,.52], bounds:[.97,.15,.42], defect:true })
     } else {
       const trace: XYZ[] = [[-2.55,.092,.24],[-1.73,.11,.24],[-1.7,.45,.24],[-1.13,.45,.24],[-1.08,.87,.24],[-.67,.87,.24],[-.62,.48,.24],[.62,.48,.24],[.68,.87,.24],[1.08,.87,.24],[1.13,.45,.24],[1.65,.45,.24],[1.73,.092,.24],[2.54,.092,.24]]
       lines(trace)
       lines([[1.95,.1,1.23],[2.26,.1,1.23],[2.26,.87,1.23],[1.95,.87,1.23]])
       box([4.8,1.05,.017],[0,.62,.24],faint,.004)
-      marks.push({ label:'24,80 ±0,10 mm', point:() => [2.13,.99,1.15] },{ label:'Perfil Z · 35 µm', point:() => [-2,.19,.24] })
+      marks.push({ label:'24,80 ±0,10 mm', point:() => [2.13,.99,1.15] },{ label:'Perfil Z, 35 µm', point:() => [-2,.19,.24] })
     }
   }
 
@@ -260,8 +260,8 @@ export function makeModel(gl: OGLRenderingContext, id: Scene, dpr: number) {
     stage(6.8,4.4,-.41)
     board([0,-.02,0])
     box([.062,.033,.11],[.08,.092,.64],m.defect,.012)
-    marks.push({ label:'J14 · soldadura fría · 0,98', point:() => [.08,.22,.64], bounds:[.31,.19,.28], defect:true },
-      { label:'AOI · 12 µm/px', point:() => [-1.72,.22,-.76] })
+    marks.push({ label:'J14, soldadura fría, 0,98', point:() => [.08,.22,.64], bounds:[.31,.19,.28], defect:true },
+      { label:'AOI, 12 µm/px', point:() => [-1.72,.22,-.76] })
   }
 
   if (id === 'bin') {
@@ -287,7 +287,7 @@ export function makeModel(gl: OGLRenderingContext, id: Scene, dpr: number) {
     const gripper = group([1.95,1.86,-.65])
     box([.85,.2,.44],[0,0,0],m.anodized,.055,gripper)
     for (const x of [-.31,.31]) box([.14,.47,.21],[x,-.22,.02],m.bright,.035,gripper)
-    marks.push({ label:'Pose 6D · 0,96', point:() => [-.3,.71,.30], bounds:[1,.48,.64] })
+    marks.push({ label:'Pose 6D, 0,96', point:() => [-.3,.71,.30], bounds:[1,.48,.64] })
   }
 
   if (id === 'dpm') {
@@ -306,7 +306,7 @@ export function makeModel(gl: OGLRenderingContext, id: Scene, dpr: number) {
       if (pattern[row][col] === '1') cylinder(.042,.012,[(col-5.5)*.113,.101,(row-5.5)*.113],m.dark,root,10)
     }
     lines([[-.76,.118,-.76],[.76,.118,-.76],[.76,.118,.76],[-.76,.118,.76],[-.76,.118,-.76]],signal)
-    marks.push({ label:'DPM · ECC 200 · lectura válida', point:() => [-.66,.68,-.68], leader:() => [-.76,.12,-.76] })
+    marks.push({ label:'DPM, ECC 200, lectura válida', point:() => [-.66,.68,-.68], leader:() => [-.76,.12,-.76] })
   }
 
   if (id === 'edge') {

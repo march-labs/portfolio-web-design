@@ -6,6 +6,7 @@ import { route, image } from './lib/paths'
 import { contact } from './data/company'
 import '@fontsource-variable/geist'
 import '@fontsource/geist-mono/latin-400.css'
+import '../../lib/press.css'
 import './styles/site.css'
 
 const { title, section = '' } = Astro.props
@@ -19,7 +20,7 @@ const links = [['disciplinas/', 'Disciplinas'], ['obras/', 'Obras'], ['empresa/'
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#F2F1EC" />
   <meta name="description" content="Instalaciones técnicas para ingenierías y constructoras. Ejecución MEP, legalización y puesta en marcha desde Zaragoza." />
-  <title>{title ? title + ' · RAMAL Instalaciones Técnicas' : 'RAMAL Instalaciones Técnicas · Zaragoza'}</title>
+  <title>{title ? title + ', RAMAL Instalaciones Técnicas' : 'RAMAL Instalaciones Técnicas, Zaragoza'}</title>
   <PortfolioIcons name="ramal" />
   <ClientRouter />
 </head>
@@ -48,7 +49,7 @@ const links = [['disciplinas/', 'Disciplinas'], ['obras/', 'Obras'], ['empresa/'
   <main id="contenido" tabindex="-1"><slot /></main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div><strong>RAMAL Instalaciones Técnicas</strong><p>Zaragoza · Desde 2003</p></div>
+      <div><strong>RAMAL Instalaciones Técnicas</strong><p>Zaragoza desde 2003</p></div>
       <div><a href={'mailto:' + contact}>{contact}</a><p>Empresa y obras ficticias</p></div>
       <a href={url('')}>Volver al catálogo</a>
     </div>

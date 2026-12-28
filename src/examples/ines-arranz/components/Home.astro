@@ -28,7 +28,6 @@ const quotes = [
 
 <section class="session shell" data-session aria-labelledby="primera-sesion">
   <div class="session-sticky">
-    <p class="eyebrow">Una sesión de 50 minutos</p>
     <h2 id="primera-sesion">La primera sesión,<br /><em>minuto a minuto</em></h2>
     <div class="dial" aria-hidden="true">
       <div class="dial-plane">
@@ -43,7 +42,7 @@ const quotes = [
       <span class="dial-pointer"></span>
     </div>
     <ol class="moments">
-      {moments.map(([minute, title, body], index) => <li data-minute={minute} class:list={{ active: index === 0 }}><p class="eyebrow">{minute}′</p><h3>{title}</h3><p>{body}</p></li>)}
+      {moments.map(([minute, title, body], index) => <li data-minute={minute} class:list={{ active: index === 0 }}><h3>{title}</h3><p class="eyebrow">{minute}′</p><p>{body}</p></li>)}
     </ol>
   </div>
 </section>
@@ -54,7 +53,7 @@ const quotes = [
   </div>
   <figure class="portrait">
     <Photo name="retrato" alt="Retrato de Inés Arranz" sizes="(max-width: 720px) 90vw, 40vw" layered />
-    <figcaption class="eyebrow"><strong>Inés Arranz</strong><span>Psicóloga General Sanitaria · Col. CV-14872</span></figcaption>
+    <figcaption class="eyebrow"><strong>Inés Arranz</strong><span>Psicóloga General Sanitaria, Col. CV-14872</span></figcaption>
   </figure>
 </section>
 

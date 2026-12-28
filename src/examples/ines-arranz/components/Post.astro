@@ -17,8 +17,8 @@ const date = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'UT
 <article class="shell" data-reading>
   <header class="intro post-intro">
     <a class="text-link" href={url('ines-arranz/blog/')}>Volver al Cuaderno</a>
-    <p class="eyebrow">{data.category} · <time datetime={data.date.toISOString()}>{date}</time> · {readingTime(post.body ?? '')} min</p>
     <h1>{data.title}</h1>
+    <p>{data.category}, <time datetime={data.date.toISOString()}>{date}</time>, {readingTime(post.body ?? '')} min</p>
     <p>{data.excerpt}</p>
   </header>
   <Photo name={data.cover} width={1600} height={1000} sizes="(max-width: 1360px) 100vw, 1312px" eager />

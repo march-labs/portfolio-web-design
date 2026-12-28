@@ -55,7 +55,7 @@ export function mountOffer(form: HTMLFormElement, signal: AbortSignal) {
     const { area, sector } = values()
     const result = estimate(Number(area), sector, selected())
     const text = result
-      ? `${result.minWeeks}–${result.maxWeeks} semanas · ${result.crew} técnicos`
+      ? `${result.minWeeks}–${result.maxWeeks} semanas, ${result.crew} técnicos`
       : 'Indica el tipo de obra, la superficie y las disciplinas para estimar el plazo y el equipo.'
     const output = get('[data-estimate]')
     if (output.textContent !== text) output.textContent = text
@@ -73,7 +73,7 @@ export function mountOffer(form: HTMLFormElement, signal: AbortSignal) {
     get('[data-file-list]').replaceChildren(...files.map(({ name, size }, index) => {
       const item = document.createElement('li')
       const label = document.createElement('span')
-      label.textContent = `${name} · ${fileSize(size)}`
+      label.textContent = `${name}, ${fileSize(size)}`
       const button = document.createElement('button')
       button.type = 'button'
       button.className = 'text-button'

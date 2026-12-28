@@ -7,7 +7,7 @@ import { url } from '../../lib/url'
 import '@fontsource/big-shoulders-display/latin-800'
 import '@fontsource/hanken-grotesk/latin-400.css'
 import '@fontsource/hanken-grotesk/latin-700.css'
-import '@fontsource/jetbrains-mono/latin-400.css'
+import '../../lib/press.css'
 import './styles/site.css'
 import './styles/stadium.css'
 const { title, section = '' } = Astro.props
@@ -21,7 +21,7 @@ const links = [['', 'Inicio'], ['equipos', 'Equipos'], ['noticias', 'Noticias'],
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#071a12" />
   <meta name="description" content="UD Los Almendros, club de fútbol base del barrio desde 1972. Equipos, partidos y preinscripción para la temporada 2026/27." />
-  <title>{title ? title + ' · UD Los Almendros' : 'UD Los Almendros · Fútbol base desde 1972'}</title>
+  <title>{title ? title + ', UD Los Almendros' : 'UD Los Almendros, Fútbol base desde 1972'}</title>
   <PortfolioIcons name="los-almendros" />
   <ClientRouter />
 </head>
@@ -34,7 +34,7 @@ const links = [['', 'Inicio'], ['equipos', 'Equipos'], ['noticias', 'Noticias'],
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="mast">
     <div class="wrap mast-inner">
-      <a class="brand" href={route()}><img src={image('escudo.svg')} alt="" width="45" height="52" /><span>UD LOS ALMENDROS<small>FÚTBOL BASE · DESDE 1972</small></span></a>
+      <a class="brand" href={route()}><img src={image('escudo.svg')} alt="" width="45" height="52" /><span>UD LOS ALMENDROS<small>Fútbol base desde 1972</small></span></a>
       <nav class="desktop-nav" aria-label="Principal">
         {links.map(([path, label]) => <a aria-current={section === path ? 'page' : undefined} href={route(path && path + '/')}>{label}</a>)}
       </nav>
@@ -57,8 +57,8 @@ const links = [['', 'Inicio'], ['equipos', 'Equipos'], ['noticias', 'Noticias'],
     <img class="footer-crest" src={image('escudo.svg')} alt="" width="100" height="116" loading="lazy" />
     <div class="wrap footer-inner">
       <div>
-        <a class="brand" href={route()}><img src={image('escudo.svg')} alt="" width="45" height="52" loading="lazy" /><span>UD LOS ALMENDROS<small>FÚTBOL BASE · DESDE 1972</small></span></a>
-        <p>Club ficticio · Temporada 2026/27</p>
+        <a class="brand" href={route()}><img src={image('escudo.svg')} alt="" width="45" height="52" loading="lazy" /><span>UD LOS ALMENDROS<small>Fútbol base desde 1972</small></span></a>
+        <p>Club ficticio, Temporada 2026/27</p>
       </div>
       <nav aria-label="El club">{links.slice(1).map(([path, label]) => <a href={route(path + '/')}>{label}</a>)}</nav>
       <div><p>Municipal Los Almendros</p><a href={'mailto:' + contact}>{contact}</a><br /><a href={url('')}>Volver al catálogo</a></div>

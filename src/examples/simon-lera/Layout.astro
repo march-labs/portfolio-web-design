@@ -7,6 +7,7 @@ import '@fontsource/caveat/latin-400.css'
 import '@fontsource/bodoni-moda/latin-500-italic.css'
 import '@fontsource/hanken-grotesk/latin-400.css'
 import '@fontsource/hanken-grotesk/latin-600.css'
+import '../../lib/press.css'
 import './styles/base.css'
 
 const { title, section, description = 'Obra al óleo sobre lino. Estudio en el Cabanyal, Valencia.' } = Astro.props
@@ -20,7 +21,7 @@ const { title, section, description = 'Obra al óleo sobre lino. Estudio en el C
     <meta name="theme-color" content="#FBF8F2" />
     <meta name="description" content={description} />
     <PortfolioIcons name="simon-lera" />
-    <title>{title ? `${title} · Simón Lera` : 'Simón Lera · Pintura'}</title>
+    <title>{title ? `${title}, Simón Lera` : 'Simón Lera, Pintura'}</title>
   </head>
   <body style={`--linen: url("${url(imagePath('lino'))}")`}>
     <a class="skip" href="#contenido">Saltar al contenido</a>

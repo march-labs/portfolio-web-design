@@ -8,16 +8,15 @@ import '../styles/home.css'
 <section class="hero">
   <Photo name="hero" alt="La barra del Caribe" width={1600} height={1000} sizes="100vw" eager />
   <div class="hero-content">
-    <p class="kicker">Calle de la Esperanza, 12</p>
     <h1 aria-label="Bar Caribe"><span aria-hidden="true">BAR</span> <span aria-hidden="true">C<span class="neon-letter">A</span>RIBE</span></h1>
-    <p>Desde 1974 · Lavapiés</p>
+    <p>Calle de la Esperanza, 12, Lavapiés</p>
   </div>
   <div class="frieze hero-frieze" aria-hidden="true"></div>
 </section>
 <section class="wrap block lunch" data-reveal>
   <div>
-    <p class="kicker">De 13:00 a 16:00</p>
     <h2>Menú<br />del día</h2>
+    <p class="service-hours">De 13:00 a 16:00</p>
     <a href={url('bar-caribe/carta/')}>Ver la carta</a>
   </div>
   <div class="chalkboard" data-chalkboard>
@@ -57,7 +56,6 @@ import '../styles/home.css'
 <section class="wrap block aperitivo" data-reveal>
   <Photo name="vermut" alt="Vermut de grifo del Caribe" />
   <div>
-    <p class="kicker">A la hora del aperitivo</p>
     <h2>De grifo</h2>
     <p>Vermut, hielo y una rodaja de naranja.</p>
     <p class="note price">{price(340)}</p>

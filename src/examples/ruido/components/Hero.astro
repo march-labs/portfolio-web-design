@@ -10,9 +10,9 @@ const portraitSrcset = [640, 1080, 1600].map(width =>
 <section data-section="hero" class="hero" aria-labelledby="hero-title">
   <div class="stage" data-hero-stage>
     <div class="plate">
-      <div class="meta top" data-hero-meta><span>Barcelona · L’Hospitalet</span><span>Serie 04 / 2026</span></div>
       <h1 id="hero-title"><span data-wordmark>RUIDO</span></h1>
-      <div class="meta bottom"><span data-hero-meta>41.36°N 2.10°E</span><span>Drop 04 — Viernes 18:00 →</span></div>
+      <div class="meta top" data-hero-meta><span>Barcelona, L’Hospitalet</span><span>Serie 04, 2026</span></div>
+      <div class="meta bottom"><span>Drop 04, viernes 18:00</span></div>
     </div>
     <figure data-hero-photo>
       <picture>
@@ -20,7 +20,7 @@ const portraitSrcset = [640, 1080, 1600].map(width =>
         <img data-campaign {...landscape} alt="Campaña de la serie 04 de RUIDO" width="1600" height="1000" fetchpriority="high" decoding="async" />
       </picture>
       <span class="photo-wordmark" aria-hidden="true">RUIDO</span>
-      <span class="photo-drop" aria-hidden="true">Drop 04 — Viernes 18:00 →</span>
+      <span class="photo-drop" aria-hidden="true">Drop 04, viernes 18:00</span>
     </figure>
   </div>
 </section>
@@ -37,18 +37,19 @@ const portraitSrcset = [640, 1080, 1600].map(width =>
   }
   h1 { min-width: 0; }
   [data-wordmark] { display: block; width: max-content; margin-inline: auto; transform-origin: bottom left; will-change: transform; }
-  .meta, .photo-drop { color: #fff; font: clamp(.6875rem, 1vw, .75rem)/1.4 var(--mono); text-transform: uppercase; }
+  .meta, .photo-drop { color: #fff; font: .875rem/1.4 var(--mono); text-transform: uppercase; }
   .meta { position: absolute; inset-inline: var(--gutter); display: flex; justify-content: space-between; gap: .6rem; }
   [data-hero-meta] { color: var(--concrete); will-change: opacity; }
   .top { top: 4.4rem; }
+  @media (max-width: 370px) { .top { top: 6rem; } }
   .bottom > span:last-child, .top > span:last-child { text-align: right; }
-  .bottom { bottom: 1rem; }
+  .bottom { justify-content: flex-end; bottom: 1rem; }
   figure { position: absolute; inset: 0; margin: 0; clip-path: inset(50%); will-change: clip-path; }
   figure::after { content: ''; position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / .56)); }
   figure img { width: 100%; height: 100%; object-fit: cover; will-change: transform; }
   .photo-wordmark, .photo-drop { display: none; }
 
-  @media (prefers-reduced-motion: reduce) {
+  @media (prefers-reduced-motion: reduce), (scripting: none) {
     .hero, .stage { height: auto; }
     .stage { position: relative; }
     .plate, figure { position: relative; height: 100svh; }

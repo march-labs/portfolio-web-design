@@ -55,7 +55,7 @@ document.addEventListener('astro:page-load', () => {
       const category = categoryForBirthDate(year.value + '-01-01')
       quick.querySelector('output')!.textContent = category?.label ?? ''
       quick.querySelector('[data-quick-details]')!.textContent = category
-        ? `${category.team.days} · ${category.team.time} · ${category.team.field} · ${money(category.fee * 100)} al año`
+        ? `${category.team.days}, ${category.team.time}, ${category.team.field}, ${money(category.fee * 100)} al año`
         : 'Elige el año para consultar el horario y la cuota.'
     }
     year.addEventListener('change', update, { signal })

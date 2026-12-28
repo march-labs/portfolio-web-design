@@ -71,7 +71,7 @@ document.addEventListener('astro:page-load', () => {
     function spread() {
       const pin = scene.querySelector<HTMLElement>('.hero-pin')!
       const offset = pin.getBoundingClientRect().top - scene.getBoundingClientRect().top
-      const distance = scene.offsetHeight - pin.offsetHeight
+      const distance = scene.getBoundingClientRect().height - pin.getBoundingClientRect().height
       const progress = distance > 0 ? Math.min(1, Math.max(0, offset / distance)) : 0
       const cycle = Math.min(1, progress / .64, (1 - progress) / .3)
       const value = reduced.matches || model!.dataset.selected || !distance ? 1 : cycle
@@ -100,9 +100,9 @@ document.addEventListener('astro:page-load', () => {
       for (const item of buttons) item.setAttribute('aria-pressed', String(item === button))
       for (const group of groups) group.classList.toggle('isolated-out', Boolean(selected) && group.dataset.layer !== selected)
       for (const note of notes) note.classList.toggle('selected-note', note.dataset.layerNote === selected)
-      dimension.textContent = layer.code + ' · ' + layer.size
+      dimension.textContent = layer.name + ', ' + layer.size
       if (!reduced.matches) model.querySelector('.dimension-line')?.animate(
-        [{ transform: 'scaleX(.02)' }, { transform: 'scaleX(1)' }], { duration: 460, easing: 'ease-out' },
+        [{ transform: 'scaleX(.02)' }, { transform: 'scaleX(1)' }], { duration: 300, easing: 'cubic-bezier(.23,1,.32,1)' },
       )
       spread()
     }, { signal })

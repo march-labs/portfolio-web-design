@@ -25,7 +25,7 @@ const buttons = vitrina.querySelector<HTMLElement>('.rail-buttons')!
 const back = buttons.querySelector<HTMLButtonElement>('[data-back]')!
 const next = buttons.querySelector<HTMLButtonElement>('[data-next]')!
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const pinned = matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (min-width: 900px) and (min-height: 600px)')
+const pinned = matchMedia('(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) and (min-width: 900px) and (min-height: 600px)')
 let distance = 0
 let frame = 0
 

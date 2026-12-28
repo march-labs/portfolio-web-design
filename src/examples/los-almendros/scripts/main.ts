@@ -55,7 +55,7 @@ document.addEventListener('astro:page-load', () => {
       const category = categoryForBirthDate(year.value + '-01-01')
       quick.querySelector('output')!.textContent = category?.label ?? ''
       quick.querySelector('[data-quick-details]')!.textContent = category
-        ? `${category.team.days} · ${category.team.time} · ${category.team.field} · ${money(category.fee * 100)} al año`
+        ? `${category.team.days}, ${category.team.time}, ${category.team.field}, ${money(category.fee * 100)} al año`
         : 'Elige el año para consultar el horario y la cuota.'
     }
     year.addEventListener('change', update, { signal })
@@ -77,12 +77,12 @@ document.addEventListener('astro:page-load', () => {
       entry.target.animate([
         { opacity: .55, transform: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'none' : 'translateY(10px)' },
         { opacity: 1, transform: 'none' },
-      ], { duration: 570, easing: 'ease-out' })
+      ], { duration: 300, easing: 'cubic-bezier(.23,1,.32,1)' })
       entry.target.classList.add('in-view')
       observer.unobserve(entry.target)
     }
   }, { threshold: .08 })
-  document.querySelectorAll('[data-reveal]').forEach(section => observer.observe(section))
+  Array.from(document.querySelectorAll('[data-reveal]')).slice(0, 2).forEach(section => observer.observe(section))
   signal.addEventListener('abort', () => observer.disconnect(), { once: true })
 
   const pitch = document.querySelector<HTMLElement>('[data-pitch]')

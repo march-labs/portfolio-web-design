@@ -32,7 +32,7 @@ document.addEventListener('astro:page-load', () => {
       const row = template.content.cloneNode(true) as DocumentFragment
       row.querySelector('[data-name]')!.textContent = product.name
       row.querySelector('[data-variant]')!.textContent =
-        `${line.color} / ${product.sizes.length ? line.size : 'Única'} × ${line.qty}`
+        `${line.color}, ${product.sizes.length ? line.size : 'Única'} × ${line.qty}`
       row.querySelector('[data-price]')!.textContent = euros.format(product.price * line.qty)
       list.append(row)
     }
@@ -56,7 +56,7 @@ document.addEventListener('astro:page-load', () => {
     saveCart([])
 
     if (!prefersReducedMotion()) {
-      const progress = animate(processing.querySelector('span')!, { scaleX: [0, 1] }, { duration: .55 })
+      const progress = animate(processing.querySelector('span')!, { scaleX: [0, 1] }, { duration: .3, ease: [.23, 1, .32, 1] })
       await progress
     }
     if (signal.aborted) return
@@ -65,7 +65,7 @@ document.addEventListener('astro:page-load', () => {
     number.textContent = order
     complete.hidden = false
     number.focus()
-    if (!prefersReducedMotion()) animate(complete, { opacity: [.45, 1], y: [8, 0] }, { duration: .25 })
+    if (!prefersReducedMotion()) animate(complete, { opacity: [.45, 1], y: [8, 0] }, { duration: .25, ease: [.23, 1, .32, 1] })
   }
 
   window.addEventListener('ruido:cart', render, { signal })

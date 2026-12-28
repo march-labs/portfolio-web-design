@@ -8,7 +8,7 @@ const { product } = Astro.props as { product: Product }
   <div class="track" data-gallery-track data-lenis-prevent data-cursor="ARRASTRA" tabindex="0" aria-label="Desliza para ver las fotos">
     {product.images.map((image, index) => (
       <figure transition:name={index === 0 ? `ruido-img-${product.slug}` : undefined}>
-        <img {...responsiveImage(image, '(max-width: 768px) 92vw, 58vw')} alt={`${product.name} · Vista ${index + 1}`} draggable="false" loading={index ? 'lazy' : undefined} decoding={index ? 'async' : undefined} fetchpriority={index ? undefined : 'high'} />
+        <img {...responsiveImage(image, '(max-width: 768px) 92vw, 58vw')} alt={`${product.name}, Vista ${index + 1}`} draggable="false" loading={index ? 'lazy' : undefined} decoding={index ? 'async' : undefined} fetchpriority={index ? undefined : 'high'} />
       </figure>
     ))}
   </div>
@@ -27,7 +27,7 @@ const { product } = Astro.props as { product: Product }
     .track { display: flex; gap: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
     .track[data-dragging] { scroll-snap-type: none; }
     figure { flex: 0 0 100%; scroll-snap-align: start; min-width: 0; }
-    .gallery-nav { display: flex; align-items: center; justify-content: space-between; font: .75rem var(--mono); border-bottom: 1px solid var(--hairline); }
+    .gallery-nav { display: flex; align-items: center; justify-content: space-between; font: .875rem var(--mono); border-bottom: 1px solid var(--hairline); }
     button { background: none; border: 0; padding: .65rem .15rem; }
     button:disabled { opacity: .45; cursor: default; }
   }

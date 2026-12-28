@@ -7,7 +7,7 @@ const sentences = [
 ]
 ---
 <section class="manifesto" data-section="manifesto" aria-labelledby="manifesto-title">
-  <div class="section-line"><h2 id="manifesto-title">Manifiesto</h2><p>Barcelona · L’Hospitalet</p></div>
+  <div class="section-line"><h2 id="manifesto-title">Manifiesto</h2></div>
   <div class="text">
     {sentences.map(sentence => <p>{sentence.split(' ').map(word => <><span data-word>{word}</span>{' '}</>)}</p>)}
   </div>

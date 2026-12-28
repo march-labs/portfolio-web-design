@@ -50,7 +50,9 @@ Resumen propio a partir de [emilkowalski/skills](https://github.com/emilkowalski
 
 ## 4. Señales de plantilla
 Se quitan salvo que den información que el visitante necesita:
-- Etiqueta pequeña encima de cada título.
+- Etiqueta pequeña encima de cada título, o la misma línea suelta debajo. Si el dato importa, va dentro del párrafo o a tamaño de texto; si no, se borra.
+- Rótulos técnicos sin uso para el visitante: códigos, escalas, coordenadas, marcos de escáner.
+- Contadores que animan un año u otra cifra que no es una cantidad.
 - Numeración 01/02/03 en contenido que no es una secuencia.
 - Letra mono fuera de código, cotas o instrumentos.
 - Datos unidos con puntos medios, barras o rayas como adorno.

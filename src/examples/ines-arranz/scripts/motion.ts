@@ -88,7 +88,7 @@ function startMotion() {
       observer.unobserve(entry.target)
     }
   }, { threshold: .2 })
-  document.querySelectorAll('[data-parallax] [data-reveal-image]').forEach(image => observer.observe(image))
+  Array.from(document.querySelectorAll('[data-parallax] [data-reveal-image]')).slice(0, 2).forEach(image => observer.observe(image))
   cleanups.push(() => observer.disconnect())
   return () => cleanups.forEach(cleanup => cleanup())
 }

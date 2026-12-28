@@ -9,11 +9,11 @@ const months = Array.from({ length: 12 }, (_, index) => new Intl.DateTimeFormat(
 const steps = ['Grupo y cuota', 'Alumno o alumna', 'Tutor y permisos', 'Resumen']
 ---
 <Layout title="Preinscripción" section="inscripcion/">
-  <PageHero label="Escuela · Temporada 2026/27" title="Preinscripción" lead="Elige un grupo y prepara la ficha de escuela 2026/27."/>
+  <PageHero title="Preinscripción" lead="Elige un grupo y prepara la ficha de escuela 2026/27."/>
   <div class="wrap section compact">
     <form data-registration novalidate class="flow-layout">
       <div class="flow-main">
-        <ol class="step-index" aria-label="Pasos">{steps.map((label, index) => <li data-step-index={index + 1} aria-current={index === 0 ? 'step' : undefined}><span>0{index + 1}</span> {label}</li>)}</ol>
+        <ol class="step-index" aria-label="Pasos">{steps.map((label, index) => <li data-step-index={index + 1} aria-current={index === 0 ? 'step' : undefined}><span>{index + 1}</span> {label}</li>)}</ol>
         <section data-step="1">
           <h2 tabindex="-1">Grupo y cuota</h2>
           <fieldset class="birth-fields" aria-describedby="error-birth">
@@ -67,7 +67,7 @@ const steps = ['Grupo y cuota', 'Alumno o alumna', 'Tutor y permisos', 'Resumen'
       </div>
       <aside class="ficha tinta" aria-label="Ficha de la escuela">
         <div class="ficha-top"><img src={image('escudo.svg')} alt="" width="52" height="63"/><div><p class="eyebrow">Ficha de escuela</p><p data-ficha-player>Temporada 2026/27</p></div></div>
-        <Photo name="clase-cesta" caption="Escuela · Iniciación" />
+        <Photo name="clase-cesta" caption="Escuela, Iniciación" />
         <p data-ficha-category>Grupo por determinar</p>
         <dl class="ledger ficha-details" data-ficha-fees></dl>
         <p class="ficha-total"><span data-ficha-period>Primer pago</span><strong data-ficha-total>—</strong></p>

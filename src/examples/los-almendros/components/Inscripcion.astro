@@ -10,7 +10,6 @@ const steps = ['Categoría', 'Jugador o jugadora', 'Tutor y autorizaciones', 'Re
 ---
 <Layout title="Preinscripción" section="inscripcion">
   <PageHero class="registration-intro">
-    <p class="eyebrow">TEMPORADA 2026/27</p>
     <h1>Preinscripción</h1>
     <p>Consulta el grupo, completa la ficha y descarga tu justificante.</p>
   </PageHero>
@@ -19,7 +18,7 @@ const steps = ['Categoría', 'Jugador o jugadora', 'Tutor y autorizaciones', 'Re
     <noscript><p>Activa JavaScript para completar la preinscripción.</p></noscript>
     <form data-registration novalidate hidden>
       <ol class="steps" aria-label="Pasos de la preinscripción">
-        {steps.map((label, index) => <li data-progress={index + 1}><span>{String(index + 1).padStart(2, '0')}</span>{label}</li>)}
+        {steps.map((label, index) => <li data-progress={index + 1}><span>{index + 1}</span>{label}</li>)}
       </ol>
       <section data-step="1" aria-labelledby="step-1">
         <h2 id="step-1" tabindex="-1">Categoría</h2>
@@ -72,7 +71,7 @@ const steps = ['Categoría', 'Jugador o jugadora', 'Tutor y autorizaciones', 'Re
         <Field name="privacy" label="He leído cómo se guardan los datos de esta demostración." type="checkbox" required />
       </section>
       <section data-step="4" aria-labelledby="step-4" hidden>
-        <div class="receipt-head"><div><h2 id="step-4" tabindex="-1">Resumen</h2><p class="eyebrow">CÓDIGO DE PREINSCRIPCIÓN</p><strong class="code" data-code></strong></div><Crest /></div>
+        <div class="receipt-head"><div><h2 id="step-4" tabindex="-1">Resumen</h2><p>Código de preinscripción</p><strong class="code" data-code></strong></div><Crest /></div>
         <p data-player></p>
         <dl class="fee-breakdown">
           <div><dt>Cuota anual</dt><dd data-base></dd></div>
@@ -86,7 +85,7 @@ const steps = ['Categoría', 'Jugador o jugadora', 'Tutor y autorizaciones', 'Re
       </section>
       <aside class="ficha turf" aria-label="Ficha del jugador">
         <div class="ficha-head">
-          <div><p class="eyebrow">UD LOS ALMENDROS · 2026/27</p><h2>Ficha de jugador</h2></div>
+          <div><h2>Ficha de jugador</h2></div>
           <Crest />
         </div>
         <p class="ficha-player" data-ficha-player hidden></p>

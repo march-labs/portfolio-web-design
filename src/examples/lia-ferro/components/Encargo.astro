@@ -7,10 +7,10 @@ const steps = ['Zona', 'Diseño', 'Tamaño', 'Presupuesto', 'Cita', 'Señal', 'C
 ---
 <Layout title="Encargo" section="encargo">
   <section class="wrap page" data-booking>
-    <p class="eyebrow">Consulta y reserva</p><h1>Tu encargo</h1>
+    <h1>Tu encargo</h1>
     <p class="intro">Prueba la colocación y calcula el presupuesto antes de elegir cita.</p>
     <ol class="booking-steps" aria-label="Pasos del encargo">
-      {steps.map((step, i) => <li data-progress={i}><span>0{i + 1}</span> {step}</li>)}
+      {steps.map((step, i) => <li data-progress={i}><span>{i + 1}</span> {step}</li>)}
     </ol>
     <div class="booking-grid">
       <Scan />
