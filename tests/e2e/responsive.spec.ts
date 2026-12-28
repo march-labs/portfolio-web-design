@@ -6,6 +6,7 @@ const viewports = [
   [1024, 768], [1280, 800], [1440, 900], [1920, 1080], [2560, 1440],
 ]
 const pages = {
+  candil:'candil/', libros:'candil/libros/', libro:'candil/libro/la-regenta/', cestaCandil:'candil/cesta/', libreria:'candil/libreria/', clubCandil:'candil/club/',
   index: '',
   encargo: 'encargo/',
   plataformas: 'plataformas/',

@@ -99,3 +99,4 @@ En formularios, reservas y pagos mandan la claridad y la velocidad.
 | Pinar Alto | Balón y pabellón |
 | RAMAL | Nave 3D por instalaciones |
 | Las Moreras | Pista en perspectiva |
+| Candil | Estantería: el libro sale de la balda y enseña la portada |

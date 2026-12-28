@@ -1,0 +1,7 @@
+---
+import {url} from '../../../lib/url'
+const {name,alt}=Astro.props
+const src=url('examples/candil/img/'+name)
+const portrait=['tienda','escaparate','estantes'].includes(name)
+---
+<img src={src+'.webp'} srcset={`${src}-640w.webp 640w, ${src}-1080w.webp 1080w, ${src}.webp ${portrait?1200:1600}w`} sizes="(max-width:700px) 100vw, 50vw" width={portrait?1200:1600} height={portrait?1500:1000} alt={alt}/>

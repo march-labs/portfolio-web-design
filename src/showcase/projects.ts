@@ -12,6 +12,7 @@ const entries = [
   ['los-almendros', 'UD Los Almendros', 'Club de fútbol base', 'Clubes y asociaciones'],
   ['pinar-alto', 'CB Pinar Alto', 'Club de baloncesto', 'Clubes y asociaciones'],
   ['ramal', 'RAMAL Instalaciones', 'Instaladora MEP', 'Industria y servicios'],
+  ['candil', 'Candil', 'Librería', 'Tienda online'],
   ['las-moreras', 'CT Las Moreras', 'Club de tenis', 'Clubes y asociaciones'],
 ] satisfies [string, string, string, typeof kinds[number]][]
 

@@ -1,0 +1,29 @@
+---
+import Layout from '../../examples/candil/Layout.astro'
+import Spine from '../../examples/candil/components/Spine.astro'
+import Cover from '../../examples/candil/components/Cover.astro'
+import Photo from '../../examples/candil/components/Photo.astro'
+import Hours from '../../examples/candil/components/Hours.astro'
+import {books} from '../../examples/candil/data/books'
+import {url} from '../../lib/url'
+const pick=books[3]
+---
+<Layout title="Candil" home>
+<section class="hero">
+<h1>Fuera llueve. Quédate a leer.</h1>
+<div class="shelf">{[0,3,14,11,9,10,7,12,6,17,5,22,21,2].map(i=><Spine book={books[i]}/>)}</div>
+<div class="board"></div>
+</section>
+<section class="spread pick">
+<a class="volume" href={url('candil/libro/'+pick.slug+'/')} aria-label={pick.title}><Cover book={pick}/></a>
+<div><h2>Inés recomienda <a href={url('candil/libro/'+pick.slug+'/')}>Peñas arriba</a></h2>
+<blockquote>«Lo abro cuando desde Santander ya no se ven las montañas. En cuanto Marcelo entra en la cocina de su tío, me parece oír la leña.»</blockquote>
+<a href={url('candil/libros/')}>Ver todos los libros</a></div>
+</section>
+<section class="moments">
+{[['lluvia','lluvia','Para una tarde de lluvia'],['tiron','manos','Para leer de un tirón'],['regalo','regalo','Para regalar']].map(([m,name,label])=><a href={url('candil/libros/?mood='+m)}><Photo name={name} alt=""/>{label}</a>)}
+</section>
+<section class="spread"><Photo name="tienda" alt="Dos butacas bajo la luz de la lámpara"/><div><h2><a href={url('candil/libreria/')}>La librería</a></h2><Hours/></div></section>
+<section class="club"><Photo name="club" alt="Lectura en el sofá verde"/><div><h2>Club de lectura</h2><p id="next"></p><a href={url('candil/club/')}>Ver los encuentros</a></div></section>
+</Layout>
+<script>import '../../examples/candil/scripts/shelf'</script>

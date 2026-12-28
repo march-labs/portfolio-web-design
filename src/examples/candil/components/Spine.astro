@@ -1,0 +1,21 @@
+---
+import type {Book} from '../data/books'
+import {euros} from '../data/books'
+import {url} from '../../../lib/url'
+import Actions from './Actions.astro'
+import Cover from './Cover.astro'
+interface Props{book:Book}
+const {book}=Astro.props
+const {design:i,paper,ink,accent}=book.cover
+---
+<div class="slot" style={`--paper:${paper};--ink:${ink};--accent:${accent};--width:${Math.min(96,45+book.pages*.056)}px;--height:${89+(i*7)%12}%;--type:${i%3?'var(--serif)':'var(--ui)'}`}>
+<button class="spine" aria-haspopup="dialog" aria-label={book.title} aria-expanded="false">
+<span class="binding"><strong>{book.title}</strong><span>{book.author}</span>
+<svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d={['M20 1Q20 20 39 20Q20 20 20 39Q20 20 1 20Q20 20 20 1','M3 8Q18 10 20 19Q22 10 37 8V27L20 34L3 27Z','M20 2A18 18 0 1 0 38 20Q15 28 20 2','M20 1L36 20L20 39L4 20ZM20 11L13 20L20 29L27 20Z'][i%4]} fill-rule="evenodd"/></svg></span>
+</button>
+<dialog class="reader" aria-label={book.title}>
+<button class="close">Cerrar</button>
+<div class="box"><div class="side"></div><div class="face" style={`view-transition-name:book-${book.slug}`}><Cover book={book}/></div><div class="edge"></div></div>
+<div class="description"><h2>{book.title}</h2>{book.author}<p>{euros(book.price)}</p><p>{book.synopsis.split('. ')[0]}.</p><Actions book={book}/><a href={url('candil/libro/'+book.slug+'/')}>Ver el libro</a></div>
+</dialog>
+</div>

@@ -1,0 +1,23 @@
+---
+import Layout from '../../examples/candil/Layout.astro'
+import {books,euros} from '../../examples/candil/data/books'
+import Cover from '../../examples/candil/components/Cover.astro'
+import {url} from '../../lib/url'
+---
+<Layout title="Cesta"><section class="wrap"><h1>Cesta</h1>
+<div id="empty">Tu cesta está vacía. <a href={url('candil/libros/')}>Buscar un libro</a></div>
+<div id="checkout" hidden>
+<div>{books.map(book=><article hidden data-line={book.slug} class="session">
+<a href={url('candil/libro/'+book.slug+'/')} aria-label={book.title}><Cover book={book}/></a>
+<div><strong>{book.title}</strong><p>{euros(book.price)}</p><button>Quitar</button></div>
+<select aria-label={'Cantidad de '+book.title}>{Array.from({length:book.stock},(_,i)=><option>{i+1}</option>)}</select></article>)}
+<label><input type="checkbox" id="gift"/> Envolver para regalo sin coste</label></div>
+<form novalidate>
+<label>Entrega<select name="delivery"><option value="pickup">Recogida en tienda</option><option value="home">Envío a casa</option></select></label>
+<small>Envío por 3,90 €, gratis desde 30 €.</small>
+<label>Nombre<input name="nombre" autocomplete="name" required/></label>
+<label>Correo electrónico<input type="email" name="email" autocomplete="email" required/></label>
+<label hidden>Dirección, código postal y localidad<input name="direccion" autocomplete="street-address" disabled required/></label>
+<div id="summary"></div><small>Demostración. No se realiza ningún cobro ni envío.</small>
+<button class="primary">Confirmar pedido</button>
+</form></div><div role="status" id="receipt"></div></section></Layout>

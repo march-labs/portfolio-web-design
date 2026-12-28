@@ -11,6 +11,7 @@ const examples = [
   ['UD Los Almendros', 'los-almendros'],
   ['CB Pinar Alto', 'pinar-alto'],
   ['RAMAL Instalaciones', 'ramal'],
+  ['Candil', 'candil'],
   ['CT Las Moreras', 'las-moreras'],
 ]
 
@@ -22,7 +23,7 @@ test.beforeEach(async ({ page }) => {
 test('filtra por tipo de web', async ({ page }) => {
   const projects = page.getByRole('list', { name: 'Proyectos' })
   const filters = page.getByRole('group', { name: 'Tipo de web' })
-  await expect(projects.getByRole('link')).toHaveCount(10)
+  await expect(projects.getByRole('link')).toHaveCount(11)
   await filters.getByRole('button', { name: 'Reservas y citas 2' }).click()
   await expect(projects.getByRole('link')).toHaveCount(2)
   await expect(projects.getByRole('link', { name: 'Inés Arranz' })).toBeAttached()
@@ -44,8 +45,8 @@ test('filtra por tipo de web', async ({ page }) => {
   await filters.getByRole('button', { name: 'Industria y servicios 1' }).click()
   await expect(projects.getByRole('link')).toHaveCount(1)
   await expect(projects.getByRole('link', { name: 'RAMAL Instalaciones' })).toBeAttached()
-  await filters.getByRole('button', { name: 'Todas 10' }).click()
-  await expect(projects.getByRole('link')).toHaveCount(10)
+  await filters.getByRole('button', { name: 'Todas 11' }).click()
+  await expect(projects.getByRole('link')).toHaveCount(11)
 })
 
 test('permite recorrer el carrusel con el teclado y abrir la web', async ({ page }) => {

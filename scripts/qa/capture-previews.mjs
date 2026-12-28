@@ -4,7 +4,7 @@ import sharp from 'sharp'
 
 const root = new URL(process.argv[2] ?? 'http://127.0.0.1:4399/')
 const output = new URL('../../public/showcase/img/screens/', import.meta.url)
-const examples = ['ruido', 'bar-caribe', 'ines-arranz', 'mares', 'simon-lera', 'lia-ferro', 'los-almendros', 'pinar-alto', 'ramal', 'las-moreras']
+const examples = ['ruido', 'bar-caribe', 'ines-arranz', 'mares', 'simon-lera', 'lia-ferro', 'los-almendros', 'pinar-alto', 'ramal', 'las-moreras', 'candil']
 const selected = process.argv.slice(3)
 for (const name of selected) {
   if (!examples.includes(name)) throw new Error(`Ejemplo desconocido: ${name}`)

@@ -1,0 +1,51 @@
+---
+import Layout from '../../examples/candil/Layout.astro'
+import Grid from '../../examples/candil/components/Grid.astro'
+import {books} from '../../examples/candil/data/books'
+---
+<Layout title="Libros">
+<section class="wrap"><h1>Libros</h1>
+<form id="catalog">
+<input type="search" name="q" aria-label="Buscar por título o autor" placeholder="Buscar por título o autor"/>
+<button type="button" class="mobile" id="filter">Filtros y orden</button>
+<div id="options">
+<select name="genre" aria-label="Género"><option value="">Todos los géneros</option>{['Novela','Poesía','Misterio','Aventura','Ensayo'].map(g=><option value={g.toLowerCase().replace('í','i')}>{g}</option>)}</select>
+<select name="mood" aria-label="Momento"><option value="">Cualquier momento</option><option value="lluvia">Una tarde de lluvia</option><option value="tiron">Leer de un tirón</option><option value="regalo">Para regalar</option></select>
+<select name="price" aria-label="Precio"><option value="">Cualquier precio</option><option value="1500">Hasta 15 €</option><option value="2000">Hasta 20 €</option></select>
+<select name="sort" aria-label="Orden"><option value="">Selección de Inés</option><option value="title">Por título</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option></select>
+<button type="button" class="mobile primary">Ver resultados</button></div>
+</form><dialog id="sheet" aria-label="Filtros y orden"></dialog>
+<p role="status" id="results">24 libros</p><button id="clear" hidden>Quitar filtros</button>
+<Grid list={books}/></section></Layout>
+<script>
+import {filterBooks,parseQuery,toParams} from '../../examples/candil/lib/catalog'
+import {books} from '../../examples/candil/data/books'
+const form=document.querySelector<HTMLFormElement>('#catalog')!
+const sheet=document.querySelector<HTMLDialogElement>('#sheet')!
+const options=document.querySelector('#options')!
+const clear=document.querySelector<HTMLButtonElement>('#clear')!
+const fields=[...form.querySelectorAll<HTMLInputElement|HTMLSelectElement>('input,select')]
+function render(){
+ const q=parseQuery(new URLSearchParams(fields.map(f=>[f.name,f.value])))
+ const result=filterBooks(books,q)
+ const params=toParams(q).toString()
+ history.replaceState(null,'',location.pathname+(params?'?'+params:''))
+ document.querySelector('#results')!.textContent=result.length?result.length+(result.length===1?' libro':' libros'):'No hay libros con esa combinación.'
+ clear.hidden=!params
+ const grid=document.querySelector('.grid')!
+ grid.querySelectorAll<HTMLElement>('a').forEach(a=>a.hidden=true)
+ result.forEach(book=>{
+ const a=grid.querySelector<HTMLElement>('[data-slug="'+book.slug+'"]')!
+ a.hidden=false
+ grid.append(a)
+ })
+}
+const initial=new URLSearchParams(location.search)
+for(const field of fields){field.value=initial.get(field.name)||'';field.oninput=render}
+form.onsubmit=e=>e.preventDefault()
+clear.onclick=()=>{form.reset();render();fields[0].focus()}
+document.querySelector<HTMLButtonElement>('#filter')!.onclick=()=>{sheet.append(options);sheet.showModal()}
+options.querySelector('button')!.onclick=()=>sheet.close()
+sheet.onclose=()=>form.append(options)
+render()
+</script>

@@ -16,14 +16,15 @@ const selection = JSON.parse(await readFile(mapFile, 'utf8'));
 if (!selection || typeof selection !== 'object' || Array.isArray(selection)) {
   throw new Error('The selection must be a JSON object mapping targets to candidate IDs.');
 }
-const candidates = JSON.parse(await readFile(new URL('index.json', candidatesDir), 'utf8'));
+const candil = batch === 'candidates-candil';
+const candidates = candil ? Object.fromEntries(Object.values(selection).map(id => [id, { unsplashId: id }])) : JSON.parse(await readFile(new URL('index.json', candidatesDir), 'utf8'));
 const simonLera = batch === 'candidates-simon-lera';
 const liaFerro = batch === 'candidates-lia-ferro';
 const losAlmendros = batch === 'candidates-los-almendros';
 const pinarAlto = batch === 'candidates-pinar-alto';
 const ramal = batch === 'candidates-ramal';
 const lasMoreras = batch === 'candidates-las-moreras';
-const grouped = lasMoreras || simonLera || liaFerro || losAlmendros || pinarAlto || ramal;
+const grouped = candil || lasMoreras || simonLera || liaFerro || losAlmendros || pinarAlto || ramal;
 const basketballCrops = new Map([
   ['pabellon-noche', [1600, 1000, 'centre']],
   ['parquet-claro', [1200, 800, 'south']],
@@ -98,6 +99,7 @@ function loadGroupedPhoto(candidate) {
   if (!/^[A-Za-z0-9_-]+$/.test(id)) throw new Error('Invalid Unsplash photo ID');
   if (!photos.has(id)) {
     const photo = JSON.parse(download(`https://api.unsplash.com/photos/${id}`));
+    if (candil) Object.assign(candidate, { photographer: photo.user.name, url: photo.links.html });
     const imageUrl = new URL(photo.urls.raw);
     if (imageUrl.origin !== 'https://images.unsplash.com') throw new Error('Invalid Unsplash image URL');
     imageUrl.searchParams.set('w', '1600');
@@ -130,7 +132,7 @@ for (const [key, number] of Object.entries(selection)) {
   const realDirectory = await realpath(path.dirname(requestedPath));
   if (realDirectory !== path.dirname(requestedPath)) throw new Error(`Invalid target directory: ${key}`);
   const target = await realpath(requestedPath).catch(error => {
-    if ((losAlmendros || pinarAlto || ramal || lasMoreras) && error.code === 'ENOENT') return requestedPath;
+    if ((losAlmendros || pinarAlto || ramal || lasMoreras || candil) && error.code === 'ENOENT') return requestedPath;
     throw error;
   });
   if (target !== requestedPath || path.extname(target).toLowerCase() !== '.webp' || targets.has(target)) {
@@ -143,7 +145,11 @@ for (const [key, number] of Object.entries(selection)) {
     : fileURLToPath(new URL(`${String(number).padStart(3, '0')}.webp`, candidatesDir));
   const crop = sharp(source).autoOrient();
   let width, height, position = sharp.strategy.attention;
-  if (pinarAlto || ramal || lasMoreras) {
+  if (candil) {
+    if (!/^[a-z]+$/.test(key)) throw new Error('Invalid Candil target');
+    [width, height] = ['tienda','escaparate','estantes'].includes(key) ? [1200, 1500] : [1600, 1000];
+    position = 'centre';
+  } else if (pinarAlto || ramal || lasMoreras) {
     const [cropWidth, cropHeight, anchor] = (lasMoreras ? tennisCrops : ramal ? ramalCrops : basketballCrops).get(key);
     [width, height] = [cropWidth, cropHeight];
     position = anchor === 'attention' ? sharp.strategy.attention : anchor;
