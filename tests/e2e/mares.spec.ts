@@ -259,3 +259,13 @@ test('la foto de vender cambia con el barrio', async ({ page }) => {
   await page.getByLabel('Barrio').selectOption('genova')
   await expect(page.locator('[data-area][data-active]')).toHaveAttribute('data-area', 'genova')
 })
+
+test('el atardecer es decorativo y no desborda en móvil', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto(base)
+  const sunset = page.locator('[data-sunset]')
+  await expect(sunset).toBeVisible()
+  await expect(sunset).toHaveAttribute('aria-hidden', 'true')
+  await sunset.evaluate(el => el.scrollIntoView({ block: 'center' }))
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+})
