@@ -419,8 +419,14 @@ html:not(.motion) #poster {
   width: 100vw;
   min-height: 0;
 }
+html:not(.motion) #poster {
+  flex: 1;
+}
 html:not(.motion) #poster img {
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 92%;
+  mask-image: linear-gradient(transparent, black 26%);
 }
 @media (max-height: 500px) and (orientation: landscape) {
   html:not(.motion) .stage {
