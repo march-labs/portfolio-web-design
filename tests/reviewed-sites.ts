@@ -119,20 +119,4 @@ export const reviewed: { name: string; paths: string[] }[] = [
       'ramal/oferta/',
     ],
   },
-  {
-    name: 'halda',
-    paths: [
-      'halda/',
-      'halda/casos/',
-      'halda/casos/inspeccion-superficial/',
-      'halda/casos/bin-picking/',
-      'halda/casos/aoi-placas/',
-      'halda/casos/metrologia-3d/',
-      'halda/casos/trazabilidad-dpm/',
-      'halda/casos/hardware-edge/',
-      'halda/servicios/',
-      'halda/laboratorio/',
-      'halda/contacto/',
-    ],
-  },
 ]

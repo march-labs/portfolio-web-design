@@ -98,5 +98,4 @@ En formularios, reservas y pagos mandan la claridad y la velocidad.
 | Los Almendros | Balón sobre el césped |
 | Pinar Alto | Balón y pabellón |
 | RAMAL | Nave 3D por instalaciones |
-| HALDA | Estación de inspección 3D |
 | Las Moreras | Pista en perspectiva |
