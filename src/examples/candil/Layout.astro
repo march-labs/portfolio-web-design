@@ -1,38 +1,116 @@
 ---
 import '@fontsource-variable/literata'
-import '@fontsource-variable/literata/wght-italic.css'
-import '@fontsource-variable/hanken-grotesk'
-import './styles/site.css'
-import {url} from '../../lib/url'
+import '@fontsource/young-serif'
+import '@fontsource-variable/familjen-grotesk'
+import './styles/candil.css'
+import { url } from '../../lib/url'
 import Hours from './components/Hours.astro'
-const {title,home=false}=Astro.props
+const { title, home = false } = Astro.props
+const frames = url('examples/candil/img/apertura/')
+const links = [
+  ['Libros', 'libros'],
+  ['La librería', 'libreria'],
+  ['Club', 'club'],
+]
 ---
-<!DOCTYPE html>
-<html lang="es"><head>
-<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<meta name="robots" content="noindex, nofollow"/>
-<title>{title} | Candil, librería en Santander</title>
-<link rel="icon" href={url('examples/candil/icons/favicon.svg')}/>
-<link rel="apple-touch-icon" href={url('examples/candil/icons/apple-touch-icon.png')}/>
-</head><body>
-<header class:list={{home}}>
-<a class="brand" href={url('candil/')}><svg width="38" height="42" viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M4 34 18 4h28l14 30H34v15l25-8v7l-27 9-27-9v-7l25 8V34Z"/></svg>Candil</a>
-<nav><a href={url('candil/libros/')}>Libros</a><a href={url('candil/libreria/')}>La librería</a><a href={url('candil/club/')}>Club</a></nav>
-<a class="basket" href={url('candil/cesta/')} aria-live="polite">Cesta (<span id="count">0</span>)</a>
-</header>
-<main><slot/></main>
-<footer><div><a class="brand" href={url('candil/')}>Candil</a><p><a href="tel:+34942000128">+34 942 000 128</a><br/><a href="mailto:hola@candil.example">hola@candil.example</a></p></div>
-<div><Hours/></div><a href={url('')}>Volver al catálogo de webs</a></footer>
-<dialog id="reserve" aria-labelledby="reserveTitle">
-<button class="close" type="button">Cerrar</button><h2 id="reserveTitle">Reservar en tienda</h2>
-<p id="selection"></p>
-<form novalidate>
-<label>Nombre<input name="nombre" autocomplete="given-name" required minlength="2"/></label>
-<label>Teléfono<input name="telefono" type="tel" autocomplete="tel" required/></label>
-<label>Día de recogida<select name="dia"></select></label>
-<small>Demostración. No se enviará la reserva.</small>
-<button class="primary">Confirmar reserva</button>
-</form><div role="status"></div>
-</dialog>
-<script>import './scripts/store'</script>
-</body></html>
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{title} | Candil, librería en Santander</title>
+    <link rel="icon" href={url('examples/candil/icons/favicon.svg')} />
+    <link rel="apple-touch-icon" href={url('examples/candil/icons/apple-touch-icon.png')} />
+    {home && <script is:inline define:vars={{ frames }}>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+        document.documentElement.classList.add('motion')
+        const preload = document.createElement('link')
+        preload.rel = 'preload'
+        preload.as = 'image'
+        preload.href = frames + (matchMedia('(aspect-ratio < 4/5)').matches ? 'm' : 'd') + '-00.webp'
+        preload.fetchPriority = 'high'
+        document.head.append(preload)
+      }
+    </script>}
+  </head>
+  <body>
+    <header class:list={{ home }}>
+      <a class="brand" href={url('candil/')}>
+        Candil
+      </a>
+      <nav>
+        {links.map(([label, path]) => (
+          <a href={url('candil/' + path + '/')}>{label}</a>
+        ))}
+      </nav>
+      <a class="basket" href={url('candil/cesta/')} aria-live="polite">
+        Cesta (<span id="count">0</span>)
+      </a>
+      <button id="menu" aria-controls="navigation" aria-haspopup="dialog">
+        Menú
+      </button>
+    </header>
+    <dialog id="navigation" aria-label="Menú">
+      <button>Cerrar</button>
+      <nav>
+        {links.map(([label, path]) => (
+          <a href={url('candil/' + path + '/')}>{label}</a>
+        ))}
+      </nav>
+    </dialog>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <div class="contact">
+        <div>
+          <p>
+            <a href="tel:+34942000128">+34 942 000 128</a>
+            <br />
+            <a href="mailto:hola@candil.example">hola@candil.example</a>
+          </p>
+        </div>
+        <div>
+          <Hours />
+        </div>
+        <nav>
+          {links.map(([label, path]) => (
+            <a href={url('candil/' + path + '/')}>{label}</a>
+          ))}
+          <a href={url('')}>Volver al catálogo de webs</a>
+        </nav>
+      </div>
+      <a class="signature" href={url('candil/')}>
+        Candil
+      </a>
+    </footer>
+    <dialog id="reserve" aria-labelledby="reserveTitle">
+      <button class="close" type="button">
+        Cerrar
+      </button>
+      <h2 id="reserveTitle">Reservar en tienda</h2>
+      <p id="selection"></p>
+      <form novalidate>
+        <label>
+          Nombre
+          <input name="nombre" autocomplete="given-name" required minlength="2" />
+        </label>
+        <label>
+          Teléfono
+          <input name="telefono" type="tel" autocomplete="tel" required />
+        </label>
+        <label>
+          Día de recogida<select name="dia"></select>
+        </label>
+        <small>Demostración. No se enviará la reserva.</small>
+        <button class="primary">Confirmar reserva</button>
+      </form>
+      <div role="status"></div>
+    </dialog>
+    <script>
+      import './scripts/store'
+    </script>
+  </body>
+</html>

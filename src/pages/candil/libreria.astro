@@ -2,7 +2,31 @@
 import Layout from '../../examples/candil/Layout.astro'
 import Photo from '../../examples/candil/components/Photo.astro'
 import Hours from '../../examples/candil/components/Hours.astro'
-import {url} from '../../lib/url'
+import { url } from '../../lib/url'
 ---
-<Layout title="La librería"><section class="spread shop"><div><h1>Siéntate y lee la primera página</h1><p>Soy Inés Cobo. Cuando me pides una recomendación, te pregunto por el último libro que te hizo perder la parada del autobús.</p><p>Te dejo tres en la butaca, junto a la lámpara. Lee la primera página de cada uno y cuéntame en cuál has pasado a la segunda.</p><p><a href={url('candil/libros/')}>Explorar los libros</a></p></div><Photo name="tienda" alt="Dos butacas bajo la luz de la lámpara"/></section>
-<section class="spread shop dark"><Photo name="estantes" alt="La luz entre los estantes"/><div><h2>Ven cuando llueva</h2><Hours/></div></section></Layout>
+
+<Layout title="La librería">
+  <section class="shop">
+    <div>
+      <h1>Siéntate y lee la primera página.</h1>
+      <p>
+        Soy Inés Cobo. Cuando me pides una recomendación, te pregunto por el último libro que te hizo
+        perder la parada del autobús.
+      </p>
+      <p>
+        Te dejo tres en la butaca, junto a la lámpara. Lee la primera página de cada uno y cuéntame en
+        cuál has pasado a la segunda.
+      </p>
+      <p>
+        <a href={url('candil/libros/')}>Explorar los libros</a>
+      </p>
+    </div>
+    <Photo name="tienda" alt="Dos butacas bajo la luz de la lámpara" />
+  </section>
+  <section class="visit wrap">
+    <h2>Ven cuando llueva.</h2>
+    <div>
+      <Hours />
+    </div>
+  </section>
+</Layout>

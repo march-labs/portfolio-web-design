@@ -1,24 +1,89 @@
 ---
 import Layout from '../../examples/candil/Layout.astro'
-import {books,euros} from '../../examples/candil/data/books'
-import Cover from '../../examples/candil/components/Cover.astro'
-import {url} from '../../lib/url'
+import { books, euros } from '../../examples/candil/data/books'
+import Volume from '../../examples/candil/components/Volume.astro'
+import { url } from '../../lib/url'
 ---
-<Layout title="Cesta"><section class="wrap"><h1>Cesta</h1>
-<div id="empty">Tu cesta está vacía. <a href={url('candil/libros/')}>Buscar un libro</a></div>
-<div id="checkout" hidden>
-<div>{books.map(book=><article hidden data-line={book.slug} class="session">
-<a href={url('candil/libro/'+book.slug+'/')} aria-label={book.title}><Cover book={book}/></a>
-<div><strong>{book.title}</strong><p>{euros(book.price)}</p><button class="link" data-remove aria-label={'Quitar '+book.title}>Quitar</button></div>
-<div class="stepper"><button data-less aria-label={'Un ejemplar menos de '+book.title}>−</button><output>1</output><button data-more aria-label={'Un ejemplar más de '+book.title}>+</button></div></article>)}
-<label><input type="checkbox" id="gift"/> Envolver para regalo sin coste</label></div>
-<form novalidate>
-<fieldset class="delivery"><legend>¿Cómo lo quieres?</legend>
-<label><input type="radio" name="delivery" value="pickup" checked/><strong>Recoger en tienda</strong><span>Gratis, en Calle de la Lluvia 12</span></label>
-<label><input type="radio" name="delivery" value="home"/><strong>Envío a casa</strong><span>3,90 €, gratis desde 30 €</span></label></fieldset>
-<label>Nombre<input name="nombre" autocomplete="name" required/></label>
-<label>Correo electrónico<input type="email" name="email" autocomplete="email" required/></label>
-<label hidden>Dirección, código postal y localidad<input name="direccion" autocomplete="street-address" disabled required/></label>
-<dl id="summary"><div><dt>Libros</dt><dd id="subtotal"></dd></div><div><dt>Entrega</dt><dd id="shipping"></dd></div><div class="total"><dt>Total</dt><dd id="total"></dd></div></dl><small>Demostración. No se realiza ningún cobro ni envío.</small>
-<button class="primary">Confirmar pedido</button>
-</form></div><div role="status" id="receipt"></div></section></Layout>
+
+<Layout title="Cesta">
+  <section class="wrap">
+    <h1>Cesta</h1>
+    <div id="empty">
+      Tu cesta está vacía. <a href={url('candil/libros/')}>Buscar un libro</a>
+    </div>
+    <div id="checkout" hidden>
+      <div>
+        {books.map((book) => (
+          <article hidden data-line={book.slug} class="session">
+            <a href={url('candil/libro/' + book.slug + '/')} aria-label={book.title}>
+              <Volume book={book} />
+            </a>
+            <div>
+              <strong>{book.title}</strong>
+              <p>{euros(book.price)}</p>
+              <button class="link" data-remove aria-label={'Quitar ' + book.title}>
+                Quitar
+              </button>
+            </div>
+            <div class="stepper">
+              <button data-less aria-label={'Un ejemplar menos de ' + book.title}>
+                −
+              </button>
+              <output>1</output>
+              <button data-more aria-label={'Un ejemplar más de ' + book.title}>
+                +
+              </button>
+            </div>
+          </article>
+        ))}
+        <label>
+          <input type="checkbox" id="gift" /> Envolver para regalo sin coste
+        </label>
+      </div>
+      <form novalidate>
+        <fieldset class="delivery">
+          <legend>¿Cómo lo quieres?</legend>
+          <label>
+            <input type="radio" name="delivery" value="pickup" checked />
+            <strong>Recoger en tienda</strong>
+            <span>Gratis, en Calle de la Lluvia 12</span>
+          </label>
+          <label>
+            <input type="radio" name="delivery" value="home" />
+            <strong>Envío a casa</strong>
+            <span>3,90 €, gratis desde 30 €</span>
+          </label>
+        </fieldset>
+        <label>
+          Nombre
+          <input name="nombre" autocomplete="name" required />
+        </label>
+        <label>
+          Correo electrónico
+          <input type="email" name="email" autocomplete="email" required />
+        </label>
+        <label hidden>
+          Dirección, código postal y localidad
+          <input name="direccion" autocomplete="street-address" disabled required />
+        </label>
+        <dl id="summary">
+          <div>
+            <dt>Libros</dt>
+            <dd id="subtotal"></dd>
+          </div>
+          <div>
+            <dt>Entrega</dt>
+            <dd id="shipping"></dd>
+          </div>
+          <div class="total">
+            <dt>Total</dt>
+            <dd id="total"></dd>
+          </div>
+        </dl>
+        <small>Demostración. No se realiza ningún cobro ni envío.</small>
+        <button class="primary">Confirmar pedido</button>
+      </form>
+    </div>
+    <div role="status" id="receipt"></div>
+  </section>
+</Layout>

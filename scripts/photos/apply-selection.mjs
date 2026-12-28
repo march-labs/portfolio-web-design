@@ -147,7 +147,7 @@ for (const [key, number] of Object.entries(selection)) {
   let width, height, position = sharp.strategy.attention;
   if (candil) {
     if (!/^[a-z]+$/.test(key)) throw new Error('Invalid Candil target');
-    [width, height] = ['tienda','estantes'].includes(key) ? [1200, 1500] : [1600, 1000];
+    [width, height] = key === 'tienda' ? [1200, 1500] : [1600, 1000];
     position = 'centre';
   } else if (pinarAlto || ramal || lasMoreras) {
     const [cropWidth, cropHeight, anchor] = (lasMoreras ? tennisCrops : ramal ? ramalCrops : basketballCrops).get(key);

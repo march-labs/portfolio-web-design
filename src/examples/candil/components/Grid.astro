@@ -1,11 +1,21 @@
 ---
-import type {Book} from '../data/books'
-import {euros} from '../data/books'
-import {url} from '../../../lib/url'
-import Cover from './Cover.astro'
-interface Props {list:Book[]}
+import type { Book } from '../data/books'
+import { euros } from '../data/books'
+import { url } from '../../../lib/url'
+import Volume from './Volume.astro'
+interface Props {
+  list: Book[]
+}
 ---
-<div class="grid">{Astro.props.list.map(book=><a data-slug={book.slug} href={url('candil/libro/'+book.slug+'/')}>
-<div class="volume" style={`view-transition-name:book-${book.slug}`}><Cover book={book}/></div>
-<strong>{book.title}</strong>{book.author}<b>{euros(book.price)}</b>{!book.stock&&<span class="sold">Agotado</span>}
-</a>)}</div>
+
+<div class="grid">
+  {Astro.props.list.map((book) => (
+    <a data-slug={book.slug} href={url('candil/libro/' + book.slug + '/')}>
+      <Volume book={book} flip shared />
+      <strong>{book.title}</strong>
+      {book.author}
+      <b>{euros(book.price)}</b>
+      {!book.stock && <span class="sold">Agotado</span>}
+    </a>
+  ))}
+</div>

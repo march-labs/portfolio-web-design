@@ -1,0 +1,31 @@
+---
+import { url } from '../../../lib/url'
+import type { Book } from '../data/books'
+interface Props {
+  book: Book
+  flip?: boolean
+  shared?: boolean
+  large?: boolean
+}
+const { book, flip, shared, large } = Astro.props
+const base = url('examples/candil/img/libros/' + book.slug + '_')
+---
+
+<span
+  class="volume"
+  data-transition={shared ? book.slug : undefined}
+  style={shared && large ? 'view-transition-name:book-' + book.slug : undefined}
+>
+  {(flip ? ['front', 'spine'] : ['front']).map((side) => (
+    <img
+      draggable="false"
+      alt=""
+      width="960"
+      height="1200"
+      src={base + side + '.webp'}
+      srcset={base + side + '-480w.webp 480w, ' + base + side + '.webp 960w'}
+      sizes={large ? '(max-width:700px) 100vw, 56vw' : '(max-width:700px) 50vw, 28vw'}
+      loading={large ? 'eager' : 'lazy'}
+    />
+  ))}
+</span>

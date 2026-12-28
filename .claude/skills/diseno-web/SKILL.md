@@ -15,6 +15,7 @@ Pocas cosas y bien hechas: buenas prácticas, transiciones suaves y animaciones 
 - **Referencias:** mira `agent-hub/ideas/reels/`. De cada una apunta qué se toma (composición, ritmo, tiempo de una animación) y qué no (textos, fotos, marca, código). Combina varias; no calques una.
 - **Patrones:** si hace falta un mecanismo concreto, hay ejemplos en `references/patrones-reels.md`. Es una consulta, no una lista de tareas.
 - **Un gesto protagonista:** una sola idea memorable, que salga del oficio. Consulta el registro del final para no repetirla. Todo lo demás la acompaña.
+- **Un objeto propio:** la marca se reconoce en algo suyo que se repite en toda la web, como el lomo de tela amarilla de Candil. Un color y ese objeto pesan más que cinco recursos.
 - **Prueba de intercambio:** cambia el nombre del cliente por el de otro sector. Si la web sigue funcionando igual, falta idea.
 
 ## 2. Ritmo de página
@@ -46,6 +47,9 @@ Antes de animar, nombra el propósito: respuesta a una acción, continuidad entr
 - Con movimiento reducido quedan fundidos, no desplazamientos.
 - El contenido se ve sin JavaScript y sin esperar a una animación. No se secuestra el scroll.
 
+### Escena 3D sin 3D en el navegador
+Para un objeto realista ligado al scroll: Blender (`pip install bpy==4.2.0`, Python 3.11) genera unos 40 fotogramas, uno para escritorio y otro para móvil, y un `canvas` los pinta. Se carga primero el fotograma 0 y luego uno de cada 8, de cada 4 y el resto. Unos 700 KB por versión. Conviene probar 3 o 4 fotogramas pequeños antes de lanzar la secuencia.
+
 Resumen propio a partir de [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT).
 
 ## 4. Señales de plantilla
@@ -60,6 +64,9 @@ Se quitan salvo que den información que el visitante necesita:
 - Tarjetas iguales en fila, con el mismo radio y la misma sombra.
 - La misma entrada con fundido en todas las secciones.
 - Fondo crema con serif y terracota, o casi negro con un acento chillón, si el cliente no lo pide.
+- Portadas de libros, productos o escenas dibujados con vectores. Mejor foto real, obra de museo o un render creíble.
+- La fila de texto a un lado y foto al otro, repetida sección tras sección.
+- Verde oscuro con serif fina como atajo de «marca con tradición».
 - Cifras grandes sin contexto, flechas en los enlaces y frases que valdrían para cualquier empresa.
 
 Los kits de los reels (shadcn, Aceternity, Liquid Glass) piden React y Tailwind. Se estudian como referencia y no se instalan.
@@ -80,10 +87,12 @@ En formularios, reservas y pagos mandan la claridad y la velocidad.
 1. Añade la web a `tests/reviewed-sites.ts` y pasa la cadena de tests de `AGENTS.md`.
 2. Hoja de contactos en escritorio y móvil, con la página entera.
 3. Mira los recortes a 1440 y 390 px: que no corten lo importante, que no haya marcas o textos legibles y que el velo no apague la foto.
-4. Los elementos fijos no tapan ni repiten lo que ya se ve en pantalla.
-5. Comprueba contraste del texto sobre las fotos, foco visible y uso con teclado.
-6. Pregunta final: ¿podría ser de otro cliente? ¿Qué se puede quitar?
-7. Si un fallo se repite, conviértelo en test. Si es de criterio, corrige esta skill.
+4. En móvil, cada gesto mueve un solo eje: una fila lateral lleva `overflow-y: hidden`, y la página baja aunque el dedo empiece encima. Las portadas con objeto llevan su propia imagen vertical.
+5. En las escenas con scroll, mira también los puntos intermedios: ningún texto pisa el objeto ni otro texto, y nada tapa a la persona de la foto.
+6. Los elementos fijos no tapan ni repiten lo que ya se ve en pantalla.
+7. Comprueba contraste del texto sobre las fotos, foco visible y uso con teclado.
+8. Pregunta final: ¿podría ser de otro cliente? ¿Qué se puede quitar?
+9. Si un fallo se repite, conviértelo en test. Si es de criterio, corrige esta skill.
 
 ## 7. Gestos ya usados
 | Web | Gesto |
@@ -99,4 +108,4 @@ En formularios, reservas y pagos mandan la claridad y la velocidad.
 | Pinar Alto | Balón y pabellón |
 | RAMAL | Nave 3D por instalaciones |
 | Las Moreras | Pista en perspectiva |
-| Candil | Estantería: el libro sale de la balda y enseña la portada |
+| Candil | El libro se abre con el scroll y su luz enciende la página |

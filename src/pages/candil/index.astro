@@ -1,30 +1,146 @@
 ---
 import Layout from '../../examples/candil/Layout.astro'
-import Spine from '../../examples/candil/components/Spine.astro'
-import Cover from '../../examples/candil/components/Cover.astro'
-import Photo from '../../examples/candil/components/Photo.astro'
+import Volume from '../../examples/candil/components/Volume.astro'
 import Actions from '../../examples/candil/components/Actions.astro'
 import Hours from '../../examples/candil/components/Hours.astro'
-import {books} from '../../examples/candil/data/books'
-import {url} from '../../lib/url'
-const pick=books[3]
+import Photo from '../../examples/candil/components/Photo.astro'
+import { books, euros } from '../../examples/candil/data/books'
+import { url } from '../../lib/url'
+const featured = books.find((book) => book.slug === 'orgullo-y-prejuicio')!
+const img = url('examples/candil/img/')
+const base = img + 'apertura/'
+const mosaic = books.slice()
+mosaic[books.indexOf(featured)] = books[14]
+mosaic[14] = featured
 ---
-<Layout title="Candil" home>
-<section class="hero">
-<h1>Fuera llueve. Quédate a leer.</h1>
-<div class="shelf">{[0,3,14,11,9,10,7,12,6,17,5,22,21,2].map(i=><Spine book={books[i]}/>)}</div>
-<div class="board"></div>
-</section>
-<section class="spread pick">
-<a class="volume" href={url('candil/libro/'+pick.slug+'/')} aria-label={pick.title}><Cover book={pick}/></a>
-<div><h2>Inés recomienda Peñas arriba</h2>
-<blockquote>«{pick.note}»</blockquote>
-<Actions book={pick}/><a href={url('candil/libro/'+pick.slug+'/')}>Ver el libro</a></div>
-</section>
-<section class="moments">
-{[['lluvia','lluvia','Para una tarde de lluvia'],['tiron','manos','Para leer de un tirón'],['regalo','regalo','Para regalar']].map(([m,name,label])=><a href={url('candil/libros/?mood='+m)}><Photo name={name} alt=""/>{label}</a>)}
-</section>
-<section class="spread shop"><Photo name="tienda" alt="Dos butacas bajo la luz de la lámpara"/><div><h2>Hay dos butacas y nadie tiene prisa</h2><Hours/><p><a href={url('candil/libreria/')}>Conocer la librería</a></p></div></section>
-<section class="club"><Photo name="club" alt="Lectura en el sofá verde"/><div><h2>Club de lectura</h2><p id="next"></p><a href={url('candil/club/')}>Ver los encuentros</a></div></section>
+
+<Layout title="Librería y editorial" home>
+  <section class="opening" data-base={base}>
+    <div class="stage" data-stage>
+      <picture id="poster">
+        <source
+          media="(scripting: none) and (aspect-ratio < 4/5), (prefers-reduced-motion: reduce) and (aspect-ratio < 4/5)"
+          srcset={base + 'm-39.webp'}
+        />
+        <source
+          media="(scripting: none), (prefers-reduced-motion: reduce)"
+          srcset={base + 'd-39.webp'}
+        />
+        <source media="(aspect-ratio < 4/5)" srcset={base + 'm-00.webp'} />
+        <img src={base + 'd-00.webp'} alt="" fetchpriority="high" />
+      </picture>
+      <canvas></canvas>
+      <div class="light"></div>
+      <h1>Abre un libro y se enciende.</h1>
+      <div class="promise">
+        <p>Veinticuatro clásicos con un cuadro en la tapa y el lomo de tela amarilla.</p>
+        <div class="actions">
+          <a class="primary" href={url('candil/libros/')}>
+            Ver los libros
+          </a>
+          <a class="button" href={url('candil/libreria/')}>
+            Venir a la tienda
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="collection" aria-label="Colección Candil">
+    <div class="collection-row" tabindex="0" role="group" aria-label="Recorrer los libros">
+      {books.map((book) => (
+        <a aria-label={book.title} href={url('candil/libro/' + book.slug + '/')}>
+          <Volume book={book} shared />
+        </a>
+      ))}
+    </div>
+    <div class="captions" aria-live="polite">
+      {books.map((book) => (
+        <div hidden={book !== featured}>
+          <h2>{book.title}</h2>
+          <p>
+            {book.author}
+            {!book.stock && ' (agotado)'} <b>{euros(book.price)}</b>
+          </p>
+          <Actions book={book} short />
+          <a class="link" href={url('candil/libro/' + book.slug + '/')}>
+            Ver el libro
+          </a>
+        </div>
+      ))}
+    </div>
+    <button class="prev" aria-label="Libro anterior">
+      ‹
+    </button>
+    <button class="next" aria-label="Libro siguiente">
+      ›
+    </button>
+  </section>
+  <section class="art">
+    <div class="gallery" data-stage>
+      <h2>Cada libro lleva un cuadro que cuelga en un museo.</h2>
+      <div class="mosaic">
+        {mosaic.map((book) => (
+          <img
+            data-featured={book === featured ? true : undefined}
+            loading="lazy"
+            alt=""
+            src={img + 'cuadros/' + book.slug + '-900w.webp'}
+          />
+        ))}
+      </div>
+      <div class="focus">
+        <img loading="lazy" src={img + 'cuadros/' + featured.slug + '.webp'} alt="Una tarde de verano" />
+        <aside>
+          <blockquote>
+            «Siempre vuelvo al primer baile. Esta vez me he fijado en quién escucha detrás de Elizabeth.»
+          </blockquote>
+          <p>Inés, sobre Orgullo y prejuicio</p>
+          <div class="pick">
+            <Volume book={featured} />
+            <div>
+              <b>{euros(featured.price)}</b>
+              <Actions book={featured} short />
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <picture class="binding">
+    <source media="(max-width:700px)" srcset={img + 'lomos-m.webp'} />
+    <img
+      width="2000"
+      height="1000"
+      loading="lazy"
+      src={img + 'lomos.webp'}
+      alt="Los lomos de la colección Candil"
+    />
+  </picture>
+  <section class="facts wrap">
+    <p>Forramos el lomo con tela de algodón.</p>
+    <p>Cosemos los pliegos con hilo.</p>
+    <p>El papel no amarillea.</p>
+    <a class="link" href={url('candil/libros/')}>
+      Ver el catálogo
+    </a>
+  </section>
+  <section class="store">
+    <Photo name="tienda" alt="Dos butacas junto a la lámpara" />
+    <div>
+      <h2>Hay dos butacas y nadie tiene prisa.</h2>
+      <Hours />
+    </div>
+  </section>
+  <section class="meeting wrap">
+    <div>
+      <h2 id="next">El jueves 7 de enero leemos Niebla.</h2>
+      <a class="primary" href={url('candil/club/#sesiones')}>
+        Apuntarme
+      </a>
+    </div>
+    <Volume book={books[6]} />
+  </section>
 </Layout>
-<script>import '../../examples/candil/scripts/shelf'</script>
+<script>
+  import '../../examples/candil/scripts/home'
+</script>

@@ -1,9 +1,20 @@
 ---
-import type {Book} from '../data/books'
-interface Props {book:Book;bar?:boolean}
-const {book,bar}=Astro.props
+import { euros } from '../data/books'
+import type { Book } from '../data/books'
+interface Props {
+  book: Book
+  bar?: boolean
+  short?: boolean
+}
+const { book, bar, short } = Astro.props
 ---
-<div class:list={['actions',{bar}]} hidden={bar}>
-<button class="primary" data-buy={book.slug} disabled={!book.stock}>Comprar</button>
-<button data-reserve={book.slug} disabled={!book.stock}>{bar?'Reservar':'Reservar en tienda'}</button>
+
+<div class:list={['actions', { bar }]} hidden={bar}>
+  {bar && <b>{euros(book.price)}</b>}
+  <button class="primary" data-buy={book.slug} disabled={!book.stock}>
+    Comprar
+  </button>
+  <button data-reserve={book.slug} disabled={!book.stock}>
+    {bar || short ? 'Reservar' : 'Reservar en tienda'}
+  </button>
 </div>

@@ -1,0 +1,443 @@
+.opening,
+.collection,
+.stage {
+  background: var(--candil);
+}
+.stage {
+  position: relative;
+  min-height: 100svh;
+  text-align: center;
+  padding: 88px var(--m) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  overflow: clip;
+}
+.stage h1 {
+  max-width: 15ch;
+}
+.promise p {
+  font-size: clamp(24px, 3.5vw, 64px);
+  max-width: 34ch;
+  line-height: 1.06;
+}
+.promise .actions,
+.captions .actions {
+  justify-content: center;
+}
+#poster {
+  order: 3;
+  flex: 1;
+  width: 100%;
+  position: relative;
+  min-height: 40svh;
+}
+#poster img,
+canvas {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-position: 50% 78%;
+}
+canvas,
+.light {
+  display: none;
+}
+.motion .opening {
+  height: 320svh;
+}
+.motion .stage,
+.motion .gallery {
+  height: 100svh;
+  position: sticky;
+  top: 0;
+  overflow: clip;
+  padding: 0;
+}
+.motion .stage {
+  background: #473015;
+}
+.motion #poster {
+  position: absolute;
+  inset: 0;
+}
+.motion canvas,
+.motion .light {
+  display: block;
+}
+.light {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse closest-side, var(--candil) 85%, transparent);
+  opacity: 0;
+  transform-origin: 50% 62%;
+}
+.motion .stage h1,
+.motion .promise {
+  position: absolute;
+  top: max(76px, 9svh);
+  width: calc(100% - 2 * var(--m));
+}
+.motion .stage h1 {
+  color: #fff9eb;
+  font-size: min(var(--big), 13svh);
+}
+.motion .promise {
+  opacity: 0;
+}
+.promise p {
+  margin: auto;
+}
+.motion .promise p {
+  font-size: min(4vw, 5.8svh);
+}
+.motion .promise .actions {
+  margin-top: 16px;
+}
+.collection {
+  position: relative;
+  text-align: center;
+  padding-bottom: 64px;
+  --width: min(54svh, 45vw);
+  --stride: calc(var(--width) * 0.68);
+}
+.collection-row {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  user-select: none;
+  padding-inline: calc((100% - var(--stride)) / 2);
+}
+.collection-row .volume {
+  width: var(--width);
+  margin-inline: calc((var(--stride) - var(--width)) / 2);
+  pointer-events: none;
+}
+.collection-row a {
+  flex: none;
+  width: var(--stride);
+  scroll-snap-align: center;
+  cursor: grab;
+}
+.collection-row img {
+  pointer-events: none;
+}
+.captions > div {
+  grid-area: 1/1;
+}
+.captions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  height: clamp(300px, 24vw, 440px);
+  padding: 0 var(--m);
+}
+.captions h2 {
+  padding-inline: 72px;
+  font-size: clamp(30px, 4vw, 72px);
+}
+.captions b {
+  margin-left: 12px;
+}
+.captions a {
+  display: inline-block;
+  margin-top: 16px;
+}
+.prev,
+.next {
+  position: absolute;
+  top: calc(var(--width) * 1.25 + 16px);
+  background: var(--candil);
+}
+.prev {
+  left: var(--m);
+}
+.next {
+  right: var(--m);
+}
+.gallery,
+.store {
+  color: white;
+  background: var(--tinta);
+}
+.gallery h2 {
+  padding: 40px var(--m);
+  text-align: center;
+}
+.mosaic {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 4px;
+  height: 76svh;
+}
+.mosaic img {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+}
+.focus {
+  position: relative;
+  overflow: clip;
+}
+.focus > img {
+  height: 90svh;
+}
+.focus > img,
+.mosaic [data-featured] {
+  object-position: 60% 32%;
+}
+aside {
+  background: var(--candil);
+  color: var(--tinta);
+  padding: clamp(24px, 3vw, 56px);
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(48%, 760px);
+}
+aside blockquote {
+  font-size: clamp(24px, min(3.1vw, 5svh), 56px);
+  line-height: 1.08;
+}
+aside > p {
+  margin-top: 12px;
+}
+.pick {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pick .volume {
+  max-width: 31%;
+  height: 24svh;
+}
+.pick .actions {
+  margin-top: 8px;
+}
+.motion .art {
+  height: 240svh;
+}
+.motion .gallery {
+  display: flex;
+  flex-direction: column;
+}
+.motion .gallery h2 {
+  font-size: min(5vw, 7svh);
+  padding-block: 4svh;
+}
+.motion .mosaic {
+  flex: 1;
+  height: 0;
+}
+.motion .focus {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.motion .focus > img {
+  height: 100%;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+.facts p {
+  margin: 0;
+}
+.store {
+  position: relative;
+}
+.store img {
+  height: 90svh;
+  object-position: 50% 60%;
+}
+.store > div {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 10svh var(--m) var(--m);
+  background: linear-gradient(transparent, #110b04a8 23%, #110b04dc);
+}
+.store h2 {
+  max-width: 19ch;
+}
+.meeting {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  align-items: center;
+}
+.meeting h2 {
+  font-size: clamp(40px, 7vw, 140px);
+  margin-bottom: 32px;
+}
+@media (max-width: 800px) {
+  .motion .stage h1 {
+    font-size: min(12vw, 9svh);
+  }
+  .motion .promise p {
+    font-size: min(6.2vw, 4.6svh);
+  }
+  .promise .actions {
+    font-size: 16px;
+  }
+  .promise a:is(.button, .primary) {
+    padding-inline: 10px;
+  }
+  .collection {
+    --width: min(52svh, 92vw);
+    --stride: min(43svh, 64vw);
+  }
+  .captions h2 {
+    padding: 0;
+  }
+  .prev,
+  .next {
+    display: none;
+  }
+  .mosaic {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+  }
+  .motion .gallery h2 {
+    font-size: min(8vw, 6svh);
+  }
+  aside {
+    position: relative;
+    width: 100%;
+    padding: 20px;
+  }
+  .motion aside {
+    position: absolute;
+  }
+  .pick .volume {
+    height: 16svh;
+    max-width: 25%;
+  }
+  .pick .actions button {
+    font-size: 16px;
+    padding-inline: 8px;
+  }
+  .pick {
+    gap: 8px;
+  }
+  .focus > img,
+  .mosaic [data-featured] {
+    object-position: 82% 32%;
+  }
+  .facts,
+  .meeting {
+    grid-template-columns: 100%;
+    gap: 24px;
+  }
+  .meeting .volume {
+    width: 68%;
+    justify-self: end;
+  }
+  .store > div {
+    position: static;
+    padding: 48px var(--m);
+  }
+  .store img {
+    height: auto;
+  }
+  .binding img {
+    aspect-ratio: 3/4;
+  }
+}
+@media (max-height: 500px) {
+  .motion .stage h1,
+  .motion .promise {
+    top: 64px;
+  }
+  .motion .stage h1 {
+    font-size: min(10vw, 10svh);
+    max-width: none;
+  }
+  .motion .promise p {
+    font-size: min(5.9vw, 5svh);
+    max-width: none;
+  }
+  .motion .promise .actions {
+    margin-top: 8px;
+  }
+  .motion .promise {
+    display: grid;
+    justify-items: center;
+  }
+  .motion .promise .actions {
+    position: absolute;
+    bottom: 8px;
+  }
+  .motion .promise {
+    bottom: 0;
+    align-content: start;
+  }
+  .motion aside {
+    padding: 12px;
+    font-size: 16px;
+  }
+  .motion aside blockquote {
+    font-size: 20px;
+  }
+  .motion aside p {
+    margin-top: 6px;
+  }
+  .motion .pick .volume {
+    height: 96px;
+  }
+  .motion .pick button {
+    font-size: 16px;
+    padding-inline: 8px;
+  }
+}
+html:not(.motion) .stage {
+  height: 100svh;
+  gap: 12px;
+  padding: 76px var(--m) 0;
+}
+html:not(.motion) .stage h1 {
+  font-size: min(9vw, 8svh);
+  max-width: 24ch;
+}
+html:not(.motion) .promise p {
+  font-size: clamp(17px, min(5vw, 3.5svh), 44px);
+  line-height: 1.12;
+  max-width: 38ch;
+}
+html:not(.motion) .promise .actions {
+  margin-top: 12px;
+}
+html:not(.motion) #poster {
+  width: 100vw;
+  min-height: 0;
+}
+html:not(.motion) #poster img {
+  object-fit: contain;
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  html:not(.motion) .stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  html:not(.motion) #poster {
+    grid-column: 2;
+    grid-row: 1/3;
+    width: 100%;
+    height: 100%;
+  }
+  html:not(.motion) .promise {
+    align-self: start;
+  }
+  html:not(.motion) .promise .actions {
+    font-size: 16px;
+  }
+}
