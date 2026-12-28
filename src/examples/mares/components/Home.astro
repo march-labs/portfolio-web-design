@@ -1,7 +1,8 @@
 ---
 import Layout from '../Layout.astro'
 import { url } from '../../../lib/url'
-import { areaName, properties, propertyImage, propertyPath, propertyPrice } from '../data/properties'
+import Day from './Day.astro'
+import { areas, areaName, selection, properties, propertyImage, propertyPath, propertyPrice } from '../data/properties'
 import Photo from './Photo.astro'
 const featured = ['villa-de-la-cornisa', 'atico-del-molinar', 'finca-del-olivar', 'mirador-de-bendinat']
   .map(slug => properties.find(property => property.slug === slug)!)
@@ -14,12 +15,9 @@ const principles = [
 <Layout>
   <section class="hero" data-carousel aria-label="Viviendas destacadas">
     {featured.map((property, index) => <div class="hero-image" data-slide data-active={index === 0 ? '' : undefined} aria-hidden={index !== 0}>
-      <Photo path={propertyImage(property)} alt={property.name} sizes="100vw" eager={index === 0} />
+      <Photo path={propertyImage(property)} alt={property.name} sizes="(orientation: portrait) 150svh, 100vw" eager={index === 0} />
     </div>)}
-    <div class="hero-heading">
-      <p data-line>Marès / Mallorca</p>
-      <h1 data-line>Casas en<br />cartera</h1>
-    </div>
+    <h1>Casas elegidas por su luz</h1>
     <div class="hero-bottom">
       <div class="hero-controls">
         <div class="progress-track" aria-hidden="true"><div data-progress></div></div>
@@ -32,7 +30,7 @@ const principles = [
       <div class="title-block" aria-live="off" data-title-block>
         {featured.map((property, index) => <div data-caption hidden={index !== 0}>
           <dl>
-            {[['Nº', String(properties.indexOf(property) + 1).padStart(2, '0'), true], ['Nombre', property.name, false], ['Zona', areaName(property.area), false], ['m²', property.size.toString(), true], ['Dormitorios', property.rooms.toString(), true], ['Precio', propertyPrice(property), true]].map(([label, value, roll]) =>
+            {[['Nombre', property.name, false], ['Zona', areaName(property.area), false], ['m²', property.size.toString(), true], ['Dormitorios', property.rooms.toString(), true], ['Precio', propertyPrice(property), true]].map(([label, value, roll]) =>
               <div><dt>{label}</dt><dd>{label === 'Nombre' ? <a href={url(propertyPath(property))}>{value}</a> : roll ? <span data-digits>{value}</span> : value}</dd></div>
             )}
           </dl>
@@ -40,19 +38,30 @@ const principles = [
       </div>
     </div>
   </section>
+  <Day />
   <section class="section property-index" data-index>
-    <div class="section-head"><div><p class="kicker">01 / Cartera</p><h2>Índice</h2></div><a class="text-link" href={url('mares/propiedades/')}>Filtrar propiedades</a></div>
-    <div class="index-labels index-grid" aria-hidden="true"><span>Nº</span><span>Vivienda</span><span>Zona</span><span>Superficie</span><span>Precio</span></div>
-    {properties.map((property, index) => <a class="index-row index-grid" href={url(propertyPath(property))} data-index-row data-preview={url(propertyImage(property))}>
-      <span class="index-no">{String(index + 1).padStart(2, '0')}</span>
-      <div class="index-thumb"><Photo path={propertyImage(property)} sizes="100px" /></div>
+    <div class="section-head"><h2>Todas las casas</h2><a class="text-link" href={url('mares/propiedades/')}>Filtrar propiedades</a></div>
+    <div class="index-labels index-grid" aria-hidden="true"><span>Vivienda</span><span>Zona</span><span>Superficie</span><span>Precio</span></div>
+    {selection.map(property => <a class="index-row index-grid" href={url(propertyPath(property))} data-index-row data-preview={url(propertyImage(property))}>
+      <div class="index-thumb"><Photo path={propertyImage(property)} sizes="100px" shared={property.slug} /></div>
       <span class="index-name">{property.name}</span><span class="index-zone">{areaName(property.area)}</span><span class="index-size">{property.size} m²</span><span class="index-price">{propertyPrice(property)}</span>
     </a>)}
     <div class="cursor-photo" aria-hidden="true"><img alt="" /></div>
   </section>
   <section class="section selling">
-    <div><p class="kicker">02 / Método</p><h2>Cómo vendemos</h2></div>
-    <ol>{principles.map(([title, copy], index) => <li><span class="kicker">0{index + 1}</span><div><h3>{title}</h3><p>{copy}</p></div></li>)}</ol>
+    <Photo path="examples/mares/img/prop-08-c.webp" width={1080} height={1350} />
+    <div><h2>Cómo vendemos</h2>
+      {principles.map(([title, copy]) => <div><h3>{title}</h3><p>{copy}</p></div>)}
+    </div>
   </section>
-  <section class="section valuation-cta"><div><p class="kicker">03 / Valoración</p><h2>¿Cuánto vale tu casa?</h2></div><a class="text-link" href={url('mares/vender/')}>Estimar el precio</a></section>
+  <section class="section valuation-cta">
+    <h2>¿Cuánto vale tu casa?</h2>
+    <form method="get" action={url('mares/vender/')}>
+      <select aria-label="Barrio" name="barrio" required>
+        <option value="">Elige un barrio</option>
+        {areas.map(area => <option value={area.id}>{area.name}</option>)}
+      </select>
+      <button class="button">Estimar el precio</button>
+    </form>
+  </section>
 </Layout>

@@ -6,11 +6,11 @@ const { property } = Astro.props as { property: Property }
 ---
 <article class="property-card" data-property={property.slug}>
   <a href={url(propertyPath(property))}>
-    <Photo path={propertyImage(property)} sizes="(max-width: 650px) 100vw, 50vw" />
+    <Photo path={propertyImage(property)} shared={property.slug} sizes="(max-width: 760px) 100vw, 92vw" />
     <div class="card-content">
-      <p class="kicker">{areaName(property.area)} / {property.operation}</p>
       <h3>{property.name}</h3>
-      <div class="card-data"><span>{property.size} m² / {property.rooms} dormitorios</span><span>{propertyPrice(property)}</span></div>
+      <p>{areaName(property.area)}, en {property.operation}</p>
+      <div class="card-data"><span>{property.size} m², {property.rooms} dormitorios</span><span>{propertyPrice(property)}</span></div>
     </div>
   </a>
 </article>

@@ -1,3 +1,6 @@
+import { initDay } from './day'
+import { initVisitBar } from './visit-bar'
+import { initSharedPhoto } from './shared-photo'
 import { initCarousel, initIndex, initLivePlan, initSolar } from './dossier'
 import { initContact, initGallery, initListings, initMortgage, initValuation } from './interactions'
 
@@ -26,16 +29,12 @@ function start() {
   if (index) initIndex(index, scope)
   if (plan) initLivePlan(plan, signal)
   if (solar) initSolar(solar, signal)
-  if (scope.reduce) return
-
-  const observer = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
-    if (!isIntersecting) return
-    target.classList.add('in-view')
-    observer.unobserve(target)
-  }), { threshold: .12 })
-  body.querySelectorAll('[data-reveal]').forEach(photo => observer.observe(photo))
-  signal.addEventListener('abort', () => observer.disconnect(), { once: true })
+  if (index) initDay(body, scope)
+  const bar = body.querySelector<HTMLElement>('[data-visit-bar]')
+  if (bar) initVisitBar(bar, signal)
 }
+
+initSharedPhoto()
 
 document.addEventListener('astro:page-load', start)
 document.addEventListener('astro:before-swap', () => page?.abort())

@@ -71,10 +71,18 @@ export const properties: Property[] = [
   },
 ]
 
+// Keep the catalogue order stable, as it determines the photo numbers.
+export const selection = [6, 2, 3, 7, 5, 1, 4, 8].map(id => properties[id - 1])
+
 export const areaName = (id: Area) => areas.find(area => area.id === id)!.name
 export const number = new Intl.NumberFormat('es-ES', { useGrouping: 'always' })
 export const euros = (price: number) => `${number.format(Math.round(price))} €`
 export const propertyPrice = (property: Property) => euros(property.price) + (property.operation === 'alquiler' ? '/mes' : '')
 export const propertyPath = (property: Property) => `mares/propiedades/${property.slug}/`
-export const propertyImage = (property: Property, frame = 'a') =>
-  `examples/mares/img/prop-${String(properties.findIndex(item => item.slug === property.slug) + 1).padStart(2, '0')}-${frame}.webp`
+export const propertyImage = (property: Property, frame = 'a') => {
+  if (property.slug === 'patio-de-sant-jaume') {
+    if (frame === 'a') frame = 'b'
+    else if (frame === 'b') frame = 'a'
+  }
+  return `examples/mares/img/prop-${String(properties.findIndex(item => item.slug === property.slug) + 1).padStart(2, '0')}-${frame}.webp`
+}

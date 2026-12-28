@@ -96,6 +96,9 @@ test('la planta responde al foco y el recorrido de luz al teclado', async ({ pag
   await page.clock.setFixedTime(new Date('2026-06-21T10:00:00Z'))
   await page.goto(detail)
   const plan = page.locator('[data-live-plan]')
+  await expect(plan.locator('[data-room-image="b"]')).toHaveAttribute('data-active', '')
+  await expect(plan.locator('[data-room]').first()).toHaveCSS('opacity', '1')
+  await expect(page.locator('[data-solar] [data-room]').first()).toHaveCSS('opacity', '1')
   await plan.getByRole('button', { name: 'Paso, 8 metros cuadrados' }).focus()
   await expect(plan.locator('[data-room-info]')).toContainText('Paso / 8 m² / Fachada 0°')
   await expect(plan.locator('[data-room-image="b"]')).toHaveAttribute('data-active', '')
@@ -134,4 +137,125 @@ test('los filtros móviles aplican cambios al confirmar y devuelven el foco', as
   await sheet.getByRole('button', { name: 'Limpiar' }).click()
   await expect(opener).toBeFocused()
   await expect(page).not.toHaveURL(/operacion=|barrio=/)
+})
+
+const listing = base + 'propiedades/'
+test('la portada recorre el día', async ({ page }) => {
+  await page.goto(base)
+  const scenes = page.locator('[data-scene]')
+  await expect(scenes).toHaveCount(3)
+  await expect(page.locator('body')).toHaveAttribute('data-light', 'manana')
+  await scenes.last().evaluate(el => el.scrollIntoView())
+  await expect(page.locator('body')).toHaveAttribute('data-light', 'tarde')
+  await page.locator('[data-index]').evaluate(el => el.scrollIntoView())
+  await expect(page.locator('body')).toHaveAttribute('data-light', 'noche')
+  await page.locator('.valuation-cta').evaluate(el => el.scrollIntoView())
+  await expect(page.locator('body')).toHaveAttribute('data-light', 'manana')
+})
+
+test.describe('HTML', () => {
+  test.use({ javaScriptEnabled: false })
+  test('sin JavaScript se ven las escenas', async ({ page }) => {
+    await page.goto(base)
+    await expect(page.locator('[data-scene]')).toHaveCount(3)
+    await expect(page.locator('[data-scene] .scene-image img')).toHaveCount(3)
+    for (const photo of await page.locator('[data-scene] img').all()) {
+      await expect(photo).toBeVisible()
+      await expect(photo).toHaveCSS('clip-path', 'none')
+    }
+  })
+})
+
+test('el barrio pasa al valorador', async ({ page }) => {
+  await page.goto(base)
+  await page.locator('form[method=get]').getByLabel('Barrio').selectOption('genova')
+  await page.getByRole('button', { name: 'Estimar el precio' }).click()
+  await expect(page).toHaveURL(base + 'vender/?barrio=genova')
+  await expect(page.getByLabel('Barrio')).toHaveValue('genova')
+})
+
+test('la foto une listado y ficha', async ({ page, reducedMotion }) => {
+  await page.goto(listing)
+  await page.evaluate(() => {
+    document.addEventListener('astro:after-swap', () => {
+      const photos = [...document.querySelectorAll('[data-shared-photo], [data-shared-target]')]
+      const marked = photos.filter(photo => getComputedStyle(photo).viewTransitionName === 'mares-photo')
+      document.body.dataset.transitionCount = String(marked.length)
+    })
+  })
+  const expected = reducedMotion === 'reduce' ? '0' : '1'
+  await page.locator('[data-shared-photo="patio-de-sant-jaume"]').click()
+  await expect(page.locator('[data-shared-target="patio-de-sant-jaume"]')).toBeVisible()
+  await expect(page.locator('body')).toHaveAttribute('data-transition-count', expected)
+  await expect(page.locator('[data-shared-target]')).toHaveCSS('view-transition-name', 'none')
+  await page.goBack()
+  await expect(page).toHaveURL(listing)
+  await expect(page.locator('[data-results]')).toBeVisible()
+  await expect(page.locator('body')).toHaveAttribute('data-transition-count', expected)
+  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll('*')].filter(el => getComputedStyle(el).viewTransitionName === 'mares-photo').length)).toBe(0)
+})
+
+test('volver desde un enlace directo no falla', async ({ page }) => {
+  const errors: Error[] = []
+  page.on('pageerror', error => errors.push(error))
+  await page.goto(detail)
+  await page.getByRole('navigation').getByText('Propiedades').click()
+  await expect(page.locator('[data-results]')).toBeVisible()
+  await page.goBack()
+  await expect(page.locator('[data-gallery]')).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('nunca hay dos fotos con el mismo nombre', async ({ page }) => {
+  const errors: Error[] = []
+  page.on('pageerror', error => errors.push(error))
+  await page.goto(listing)
+  const counts = await page.locator('[data-property] a').evaluateAll(links => links.slice(0, 2).map(link => {
+    (link as HTMLElement).click()
+    return document.querySelectorAll('[style*="mares-photo"]').length
+  }))
+  expect(Math.max(...counts)).toBeLessThanOrEqual(1)
+  await expect(page.locator('[data-gallery]')).toBeVisible()
+  expect(errors).toEqual([])
+})
+
+test('la barra no tapa el resumen en escritorio', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(detail)
+  const bar = page.locator('[data-visit-bar]')
+  await expect(page.locator('.detail-intro')).toBeInViewport()
+  await expect(bar).toBeHidden()
+  await page.locator('.description').evaluate(el => el.scrollIntoView())
+  await expect(bar).toBeInViewport()
+  await page.evaluate(() => scrollTo(0, 0))
+  await expect(bar).toBeHidden()
+})
+
+test('la barra lleva a la visita', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto(detail)
+  const bar = page.locator('[data-visit-bar]')
+  await expect(bar).toBeInViewport()
+  const link = bar.getByText('Pedir visita')
+  await expect(link).toHaveAttribute('href', '#visita')
+  await link.click()
+  await expect(page.locator('#visita')).toBeInViewport()
+  await expect(bar).toBeHidden()
+  await expect(link).not.toBeFocused()
+  await page.locator('footer').scrollIntoViewIfNeeded()
+  await expect(bar).toBeHidden()
+  await expect(link).not.toBeFocused()
+})
+
+test('vender acepta el barrio por URL', async ({ page }) => {
+  for (const barrio of ['genova', 'inventado']) {
+    await page.goto(base + 'vender/?barrio=' + barrio)
+    await expect(page.getByLabel('Barrio')).toHaveValue(barrio === 'genova' ? barrio : '')
+  }
+})
+
+test('la foto de vender cambia con el barrio', async ({ page }) => {
+  await page.goto(base + 'vender/')
+  await page.getByLabel('Barrio').selectOption('genova')
+  await expect(page.locator('[data-area][data-active]')).toHaveAttribute('data-area', 'genova')
 })

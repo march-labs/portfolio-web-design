@@ -5,7 +5,7 @@ const { visit = false } = Astro.props
   <label>Nombre<input name="nombre" autocomplete="name" required /></label>
   <label>Correo electrónico<input name="correo" type="email" autocomplete="email" required /></label>
   {visit ? <fieldset class="slots"><legend>Franja para la visita</legend>
-    {['Martes · 10:00–12:00', 'Jueves · 16:00–18:00', 'Sábado · 10:00–12:00'].map(slot =>
+    {['Martes, 10:00–12:00', 'Jueves, 16:00–18:00', 'Sábado, 10:00–12:00'].map(slot =>
       <label><input type="radio" name="franja" value={slot} required /><span>{slot}</span></label>
     )}
   </fieldset> : <label>Mensaje <span>(opcional)</span><textarea name="mensaje" rows="3"></textarea></label>}

@@ -18,6 +18,9 @@ Complementa a `frontend-design` (dirección visual general). Aquí está lo que 
 - Cada sección cambia algo importante respecto a la anterior: composición, escala o fondo.
 - Una sección sin imagen, dato útil o interacción se elimina o se une a otra.
 - El espacio vacío separa o destaca algo. Media pantalla vacía porque falta contenido es un hueco.
+- Dos secciones seguidas pueden compartir fondo; tres seguidas ya se leen como un bloque.
+- El titular de una escena con foto se ve en la misma pantalla que la foto. Más de 100svh los separa.
+- La primera foto de un listado es la mejor, y las de más ancho van a las casas o productos más vistosos.
 - Lo que el visitante quiere hacer está a mano también en móvil.
 
 ## 3. Movimiento
@@ -70,9 +73,11 @@ En formularios, reservas y pagos mandan la claridad y la velocidad.
 ## 6. Revisión
 1. Añade la web a `tests/reviewed-sites.ts` y pasa la cadena de tests de `AGENTS.md`.
 2. Hoja de contactos en escritorio y móvil, con la página entera.
-3. Comprueba contraste del texto sobre las fotos, foco visible y uso con teclado.
-4. Pregunta final: ¿podría ser de otro cliente? ¿Qué se puede quitar?
-5. Si un fallo se repite, conviértelo en test. Si es de criterio, corrige esta skill.
+3. Mira los recortes a 1440 y 390 px: que no corten lo importante, que no haya marcas o textos legibles y que el velo no apague la foto.
+4. Los elementos fijos no tapan ni repiten lo que ya se ve en pantalla.
+5. Comprueba contraste del texto sobre las fotos, foco visible y uso con teclado.
+6. Pregunta final: ¿podría ser de otro cliente? ¿Qué se puede quitar?
+7. Si un fallo se repite, conviértelo en test. Si es de criterio, corrige esta skill.
 
 ## 7. Gestos ya usados
 | Web | Gesto |
@@ -81,7 +86,7 @@ En formularios, reservas y pagos mandan la claridad y la velocidad.
 | RUIDO | Nombre gigante que se encoge sobre la foto |
 | Bar Caribe | Rótulo de neón |
 | Inés Arranz | Frases que se recomponen con el scroll |
-| Marès | La luz del día |
+| Marès | Bajar por la página es pasar el día; la foto crece hasta la ficha |
 | Simón Lera | Cuadro que gira y enseña el reverso |
 | Lía Ferro | Cuerpo en líneas para elegir la zona |
 | Los Almendros | Balón sobre el césped |

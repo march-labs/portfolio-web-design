@@ -1,0 +1,27 @@
+---
+import { url } from '../../../lib/url'
+import { properties, propertyImage, propertyPath, propertyPrice } from '../data/properties'
+import Photo from './Photo.astro'
+
+const scenes = [
+  ['atico-del-molinar', 'manana', 'Por la mañana, la luz entra en el salón por dos fachadas.'],
+  ['mirador-de-bendinat', 'mediodia', 'Al mediodía, el sol llena la terraza orientada al sur.'],
+  ['finca-del-olivar', 'tarde', 'Por la tarde, la sombra de los olivos se alarga sobre los bancales.'],
+]
+---
+<div class="daylight" aria-hidden="true"></div>
+{scenes.map(([slug, time, copy]) => {
+  const house = properties.find(item => item.slug === slug)!
+  return <section data-scene={time}>
+    <a class="scene-image" href={url(propertyPath(house))} aria-label={house.name}>
+      <Photo path={propertyImage(house)} shared={slug} sizes={time === 'mediodia' ? '(orientation: portrait) 150svh, 100vw' : '(max-width: 760px) 84svh, 67vw'} />
+    </a>
+    {time !== 'mediodia' && <div class="portrait"><Photo path={propertyImage(house, 'c')} width={1080} height={1350} sizes="30vw" /></div>}
+    <div class="scene-copy">
+      <h2>{house.name}</h2>
+      <p>{copy}</p>
+      <div class="summary"><span>{house.size} m²</span><span>{house.rooms} dormitorios</span><span>{propertyPrice(house)}</span></div>
+      <a class="text-link" href={url(propertyPath(house))}>Ver la casa</a>
+    </div>
+  </section>
+})}

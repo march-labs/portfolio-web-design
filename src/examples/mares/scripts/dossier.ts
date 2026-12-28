@@ -1,7 +1,7 @@
 import { palmaSun, roomIsLit } from '../lib/solar'
 
 interface Scope { signal: AbortSignal; reduce: boolean }
-const ease = 'cubic-bezier(.22,.72,.18,1)'
+const ease = 'cubic-bezier(.23,1,.32,1)'
 
 function rollDigits(container: HTMLElement) {
   const value = container.getAttribute('aria-label') ?? container.textContent ?? ''
@@ -90,7 +90,7 @@ export function initCarousel(root: HTMLElement, { signal, reduce }: Scope) {
 }
 
 export function initIndex(root: HTMLElement, { signal, reduce }: Scope) {
-  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return
+  if (reduce || !matchMedia('(hover: hover) and (pointer: fine)').matches) return
   const preview = root.querySelector<HTMLElement>('.cursor-photo')!
   const image = preview.querySelector('img')!
   let frame = 0
@@ -108,9 +108,7 @@ export function initIndex(root: HTMLElement, { signal, reduce }: Scope) {
     const height = preview.offsetHeight
     targetX = Math.max(16, Math.min(innerWidth - width - 16, event.clientX + 38))
     targetY = Math.max(16, Math.min(innerHeight - height - 16, event.clientY - height / 2))
-    if (reduce) {
-      preview.style.transform = `translate(${targetX}px,${targetY}px)`
-    } else if (!frame) {
+    if (!frame) {
       x = targetX
       y = targetY
       draw()

@@ -51,7 +51,7 @@ Colores: mañana `--cal:#EEEAE3`, tarde `--mares:#DCC7A1`, noche `--badia:#0E2A3
    El fondo pasa de un color a otro fundiendo capas fijas por `opacity`.
 3. **Índice** sobre fondo noche, con filas grandes y foto al cursor. Título «Todas las casas».
 4. **Cómo vendemos:** foto vertical y tres pasos en texto, sin números.
-5. **¿Cuánto vale tu casa?:** selector de barrio en la propia portada que abre `vender/?barrio=<id>` con el barrio ya elegido.
+5. **¿Cuánto vale tu casa?:** selector de barrio en la propia portada que abre `vender/?barrio=<id>` con el barrio ya elegido. Vuelve a la luz de la mañana, como un nuevo día.
 
 **Paso de tarjeta a ficha:** la foto pulsada (tarjeta, escena o fila con miniatura) crece hasta ser la foto principal; al volver, regresa a su sitio. Con movimiento reducido o sin soporte, cambio directo.
 
@@ -65,4 +65,4 @@ Colores: mañana `--cal:#EEEAE3`, tarde `--mares:#DCC7A1`, noche `--badia:#0E2A3
 Medidas exactas, cortes responsive y nombres de clases.
 
 ## Pendiente de referencias
-El dueño va a subir capturas y GIF al hub. Se revisan antes de programar Marès; si cambian la dirección, se actualiza esta spec.
+El dueño va a subir capturas y GIF al hub. A petición suya, Marès se programó sin esperarlas; se aplican después.

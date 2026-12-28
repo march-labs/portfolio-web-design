@@ -7,21 +7,21 @@ const { property } = Astro.props as { property: Property }
 const plan = plans[property.slug]
 ---
 <section class="section dossier" data-live-plan>
-  <div class="section-head"><div><p class="kicker">01 / {plan.level}</p><h2>Planta</h2></div><p class="kicker">Esquema orientativo</p></div>
+  <div class="section-head"><div><h2>Planta</h2></div><p>{plan.level}, esquema orientativo</p></div>
   <div class="dossier-grid">
     <div class="drawing">
       <Plan {plan} />
       <p class="drawing-caption" data-room-info aria-live="polite">Selecciona una estancia.</p>
     </div>
     <div class="room-photos">
-      {['a','b','c'].map(key => <div data-room-image={key} data-active={key === 'a' ? '' : undefined} aria-hidden={key !== 'a'}>
+      {['a','b','c'].map(key => <div data-room-image={key} data-active={key === 'b' ? '' : undefined} aria-hidden={key !== 'b'}>
         <Photo path={propertyImage(property, key)} alt={`Vista de ${property.name}`} />
       </div>)}
     </div>
   </div>
 </section>
 <section class="section dossier" data-solar>
-  <div class="section-head"><div><p class="kicker">02 / Orientación</p><h2>El recorrido de la luz</h2></div><p class="kicker" data-solar-date></p></div>
+  <div class="section-head"><div><h2>El recorrido de la luz</h2></div><p data-solar-date></p></div>
   <div class="dossier-grid">
     <div class="drawing"><Plan {plan} solar /><p class="drawing-caption">Incidencia estimada en fachada y dirección de la sombra.</p></div>
     <div class="light-controls">

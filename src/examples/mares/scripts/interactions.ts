@@ -1,5 +1,5 @@
 import { animate } from 'motion'
-import { euros, properties, type Area } from '../data/properties'
+import { euros, properties, selection, type Area } from '../data/properties'
 import { mortgage, valuation, type conditions, type valuationExtras } from '../lib/finance'
 import { filterListings, readListing, writeListing } from '../lib/listing'
 
@@ -38,7 +38,7 @@ export function initListings(root: HTMLElement, { signal, reduce }: Scope) {
   function render(params: URLSearchParams, updateUrl = false) {
     const query = readListing(params)
     const canonical = writeListing(query)
-    const matching = filterListings(properties, query)
+    const matching = filterListings(query.orden === 'seleccion' ? selection : properties, query)
     const ids = new Set(matching.map(property => property.slug))
     syncFields(query, canonical)
     const filterCount = canonical.size - Number(canonical.has('orden')) - Number(canonical.has('vista'))
@@ -49,7 +49,7 @@ export function initListings(root: HTMLElement, { signal, reduce }: Scope) {
     const summary = `${matching.length} ${matching.length === 1 ? 'vivienda' : 'viviendas'}`
     if (summary !== count.textContent && !reduce) {
       countAnimation?.cancel()
-      countAnimation = animate(count, { y: [5, 0], opacity: [.9, 1] }, { duration: .45, ease: [.22, .72, .18, 1] })
+      countAnimation = animate(count, { y: [5, 0], opacity: [.9, 1] }, { duration: .45, ease: [.23, 1, .32, 1] })
     }
     count.textContent = summary
     grid.hidden = query.vista !== 'lista' || !matching.length
@@ -165,6 +165,15 @@ export function initMortgage(form: HTMLFormElement, { signal }: Scope) {
 }
 
 export function initValuation(form: HTMLFormElement, { signal }: Scope) {
+  const area = form.querySelector<HTMLSelectElement>('select[name=barrio]')!
+  const photos = document.querySelectorAll<HTMLElement>('.area-photos [data-area]')
+  const initial = new URLSearchParams(location.search).get('barrio')
+  if (initial !== null) area.value = [...area.options].some(option => option.value === initial) ? initial : ''
+  function syncPhoto() {
+    photos.forEach(photo => photo.toggleAttribute('data-active', photo.dataset.area === area.value))
+  }
+  syncPhoto()
+  area.addEventListener("change", syncPhoto, { signal })
   const steps = [...form.querySelectorAll<HTMLFieldSetElement>('[data-step]')]
   const stepCount = form.querySelector<HTMLElement>('[data-step-count]')!
   const next = form.querySelector<HTMLButtonElement>('[data-step-next]')!

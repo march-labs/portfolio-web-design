@@ -1,13 +1,13 @@
 ---
 import Layout from '../Layout.astro'
 import { url } from '../../../lib/url'
-import { properties, propertyPath } from '../data/properties'
+import { selection, properties, propertyPath } from '../data/properties'
 import Filters from './Filters.astro'
 import Card from './Card.astro'
 import BayMap from './BayMap.astro'
 ---
 <Layout title="Propiedades">
-  <section class="section page-intro"><p class="kicker">Venta y alquiler · Mallorca</p><h1>Las propiedades</h1><p>Pisos, casas y villas entre el centro de Palma y la bahía.</p></section>
+  <section class="section page-intro"><h1>Las propiedades</h1><p>Pisos, casas y villas entre el centro de Palma y la bahía.</p></section>
   <section class="section listing" data-listing aria-label="Listado de propiedades">
     <button class="button" type="button" data-filter-open aria-haspopup="dialog" aria-controls="listing-filters" hidden><span>Filtros (<span data-filter-count>0</span>)</span></button>
     <div data-filter-inline><Filters /></div>
@@ -24,7 +24,7 @@ import BayMap from './BayMap.astro'
         <button type="button" data-view="mapa" aria-pressed="false">Mapa</button>
       </div>
     </div>
-    <div class="card-grid" data-results>{properties.map(property => <Card {property} />)}</div>
+    <div class="card-grid" data-results>{selection.map(property => <Card {property} />)}</div>
     <div class="map-results" data-map-results hidden>
       <BayMap />
       <ul class="pin-links">{properties.map(property => <li data-pin={property.slug}><a href={url(propertyPath(property))}>{property.name}</a></li>)}</ul>

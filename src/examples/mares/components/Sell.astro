@@ -1,16 +1,16 @@
 ---
 import Layout from '../Layout.astro'
-import { areas, features } from '../data/properties'
+import { areas, properties, propertyImage, features } from '../data/properties'
 import { valuationExtras } from '../lib/finance'
 import Contact from './Contact.astro'
 import Photo from './Photo.astro'
 ---
 <Layout title="Vender">
-  <section class="section page-intro"><p class="kicker">Vende con Marès</p><h1>¿Cuánto vale tu casa?</h1><p>Estima el precio de venta de tu vivienda en tres pasos.</p></section>
-  <section class="section split">
+  <section class="valuation">
     <div class="valuation-panel">
+      <h1>¿Cuánto vale tu casa?</h1>
       <form data-valuation>
-        <p class="kicker" data-step-count aria-live="polite">Paso 1 de 3</p>
+        <p data-step-count aria-live="polite">Paso 1 de 3</p>
         <fieldset data-step>
           <legend>¿Dónde está?</legend>
           <label>Barrio<select name="barrio" required><option value="">Elige un barrio</option>{areas.map(area => <option value={area.id}>{area.name}</option>)}</select></label>
@@ -33,6 +33,11 @@ import Photo from './Photo.astro'
         <h3>Hablemos de tu vivienda</h3><Contact />
       </div>
     </div>
-    <Photo path="examples/mares/img/prop-03-c.webp" width={1080} height={1350} reveal />
+    <div class="area-photos">
+      <div data-area="" data-active><Photo path="examples/mares/img/prop-03-c.webp" width={1080} height={1350} eager /></div>
+      {areas.map(area => <div data-area={area.id}>
+        <Photo path={propertyImage(properties.find(item => item.area === area.id)!)} sizes="50vw" />
+      </div>)}
+    </div>
   </section>
 </Layout>
