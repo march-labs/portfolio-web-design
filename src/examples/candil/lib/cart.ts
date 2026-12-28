@@ -2,8 +2,8 @@ import {bookBySlug} from '../data/books'
 export type Item={slug:string;qty:number}
 export function setQty(items:Item[],slug:string,qty:number){
  const count=Number.isFinite(qty)?Math.min(Math.floor(qty),bookBySlug(slug)?.stock??0):0
- const rest=items.filter(i=>i.slug!==slug)
- return count>0?[...rest,{slug,qty:count}]:rest
+ if(count<=0)return items.filter(i=>i.slug!==slug)
+ return items.some(i=>i.slug===slug)?items.map(i=>i.slug===slug?{slug,qty:count}:i):[...items,{slug,qty:count}]
 }
 export function addItem(items:Item[],slug:string){
  return setQty(items,slug,1+(items.find(i=>i.slug===slug)?.qty??0))

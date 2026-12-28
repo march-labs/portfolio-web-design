@@ -114,7 +114,7 @@ for (const [width, height] of viewports) {
             }
 
             const maresPhotoWindow = element.parentElement?.closest('[data-mares] .hero-image')
-            const clippingWindow = maresPhotoWindow ?? element.parentElement?.closest('[data-section="ticker"], [data-rail-active] [data-rail-window], [data-wall] [data-rail-window], [data-gallery-track], [data-vitrina-track], [data-stage], .filters')
+            const clippingWindow = maresPhotoWindow ?? element.parentElement?.closest('[data-section="ticker"], [data-rail-active] [data-rail-window], [data-wall] [data-rail-window], [data-gallery-track], [data-vitrina-track], [data-stage], .filters, .shelf, .jacket')
             const clips = clippingWindow &&
               ['clip', 'hidden', 'auto'].includes(getComputedStyle(clippingWindow).overflowX)
             const outOfBounds = (rect: DOMRect) => rect.width > 0 && (rect.left < -.5 || rect.right > innerWidth + .5)

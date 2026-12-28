@@ -4,7 +4,7 @@ export interface Book {
  genre:'novela'|'poesia'|'misterio'|'aventura'|'ensayo'
  moods:('lluvia'|'tiron'|'regalo')[]
  price:number; pages:number; binding:'tapa dura'|'bolsillo'; stock:number
- synopsis:string; opening?:string; cover:CoverSpec
+ synopsis:string; opening?:string; note?:string; cover:CoverSpec
 }
 type Entry=[string,string,number,Book['genre'],Book['moods'],number,number,string,string,string?]
 const entries:Entry[]=[
@@ -33,11 +33,19 @@ const entries:Entry[]=[
  ['Una habitación|propia','Virginia Woolf',1929,'ensayo',['regalo','tiron'],1390,176,'704059 f7dca3 cd8171','Woolf hace las cuentas de lo que cuesta escribir una novela. Entran en el cálculo una cerradura, una renta y el derecho a pisar el césped.','Pero, diréis, te hemos pedido que hables de las mujeres y la novela. ¿Qué tiene eso que ver con una habitación propia?'],
  ['La isla|del tesoro','Robert Louis Stevenson',1883,'aventura',['tiron'],1490,304,'ecd69e 1a4847 c55534','Un marinero deja un cofre en la posada de Jim. Dentro hay un mapa que todos a bordo de la Hispaniola querrían guardar en su bolsillo.','El señor Trelawney, el doctor Livesey y los demás caballeros me han pedido que escriba todos los pormenores de la isla del tesoro.']
 ]
+// Inés's own words stand in where there is no opening passage to quote.
+const notes:Record<number,string>={
+ 1:'Empiézalo sin miedo a las páginas. A las cincuenta ya conoces a todo el barrio.',
+ 2:'Fíjate en la cocina. Todo lo que importa en esa casa se decide junto al fuego.',
+ 3:'Lo abro cuando desde Santander ya no se ven las montañas. En cuanto Marcelo entra en la cocina de su tío, me parece oír la leña.',
+ 5:'Las rimas, de día. El monte de las Ánimas, de noche y con alguien en casa.',
+ 7:'Abre por «A un olmo seco». Si te quedas un rato callado, llévatelo.'
+}
 export const books:Book[]=entries.map(([name,author,year,genre,moods,price,pages,colors,synopsis,opening],design)=>{
  const title=name.replace('|',' ')
  const slug=title.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll(' ','-')
  const [paper,ink,accent]=colors.split(' ').map(c=>'#'+c)
- return {title,slug,author,year,genre,moods,price,pages,synopsis,opening,stock:5,binding:price>=1500?'tapa dura':'bolsillo',cover:{paper,ink,accent,design,lines:name.split('|')}}
+ return {title,slug,author,year,genre,moods,price,pages,synopsis,opening,note:notes[design],stock:design===16?0:5,binding:price>=1500?'tapa dura':'bolsillo',cover:{paper,ink,accent,design,lines:name.split('|')}}
 })
 export const bookBySlug=(slug:string)=>books.find(b=>b.slug===slug)
 export const euros=(n:number)=>(n/100).toFixed(2).replace('.',',')+' €'

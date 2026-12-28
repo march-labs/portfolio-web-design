@@ -21,16 +21,21 @@ function update(){
  const item=items.find(i=>i.slug===row.dataset.line)
  row.hidden=!item
  if(!item)return
- const select=row.querySelector('select')!
- select.value=String(item.qty)
  const change=(qty:number)=>{items=setQty(items,item.slug,qty);persist()}
- select.onchange=()=>change(Number(select.value))
- row.querySelector('button')!.onclick=()=>change(0)
+ const button=(name:string)=>row.querySelector<HTMLButtonElement>('[data-'+name+']')!
+ row.querySelector('output')!.textContent=String(item.qty)
+ button('less').disabled=item.qty===1
+ button('more').disabled=item.qty>=bookBySlug(item.slug)!.stock
+ button('less').onclick=()=>change(item.qty-1)
+ button('more').onclick=()=>change(item.qty+1)
+ button('remove').onclick=()=>change(0)
  })
  const delivery=form.delivery.value
  form.direccion.disabled=form.direccion.parentElement.hidden=delivery==='pickup'
  const {subtotal,shipping,total}=totals(items,delivery)
- get('#summary').textContent='Libros '+euros(subtotal)+' + entrega '+euros(shipping)+'. Total '+euros(total)
+ get('#subtotal').textContent=euros(subtotal)
+ get('#shipping').textContent=shipping?euros(shipping):'Gratis'
+ get('#total').textContent=euros(total)
 }
 function persist(){save(key,items);update()}
 update()
@@ -62,7 +67,7 @@ function valid(f:HTMLFormElement){
  return !first
 }
 if(form){
- form.delivery.onchange=update
+ form.onchange=update
  form.onsubmit=e=>{
  e.preventDefault()
  if(!items.length||!valid(form))return

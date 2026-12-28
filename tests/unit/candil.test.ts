@@ -29,3 +29,10 @@ test('local closing times and Sunday',()=>{
  expect(days.every(d=>d.getDay())).toBe(true)
  }
 })
+test('sold out books and repeated edits keep the basket sane',()=>{
+ const sold=books.find(b=>!b.stock)!
+ expect(addItem([],sold.slug)).toEqual([])
+ const two=addItem(addItem([],books[0].slug),books[1].slug)
+ expect(setQty(two,books[0].slug,3).map(i=>i.slug)).toEqual([books[0].slug,books[1].slug])
+ expect(totals([],'home')).toEqual({subtotal:0,shipping:0,total:0})
+})

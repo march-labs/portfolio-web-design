@@ -11,11 +11,11 @@ const similar=books.filter(b=>b!==book&&b.moods.some(m=>book.moods.includes(m)))
 <Layout title={book.title}>
 <section class="spread detail">
 <div class="volume" style={`view-transition-name:book-${book.slug}`}><Cover book={book}/></div>
-<div><h1>{book.title}</h1><p>{book.author}</p><b>{euros(book.price)}</b><p>{book.stock?'Disponible en tienda':'Agotado'}</p>
+<div><h1>{book.title}</h1><p>{book.author}</p><p class="price">{euros(book.price)}</p><p>{book.stock?'Disponible en tienda':'Agotado por ahora. Llámanos y te avisamos cuando llegue.'}</p>
 <Actions book={book}/><Actions book={book} bar/></div>
 </section>
 <section class="reading"><div><h2>Sobre el libro</h2><p>{book.synopsis}</p>
 <p>{book.pages} páginas en {book.binding}. Ediciones Candil.<br/>Primera publicación en {book.year}.</p></div>
-{book.opening&&<div class="leaf"><h2>Primeras líneas</h2><p>{book.opening}</p></div>}</section>
+{book.opening&&<div class="leaf"><h2>Primeras líneas</h2><p>{book.opening}</p></div>}{!book.opening&&book.note&&<div class="note"><h2>Lo que dice Inés</h2><blockquote>«{book.note}»</blockquote></div>}</section>
 <section class="wrap"><h2>Para seguir leyendo</h2><Grid list={similar}/></section>
 </Layout>

@@ -3,6 +3,7 @@ import Layout from '../../examples/candil/Layout.astro'
 import Spine from '../../examples/candil/components/Spine.astro'
 import Cover from '../../examples/candil/components/Cover.astro'
 import Photo from '../../examples/candil/components/Photo.astro'
+import Actions from '../../examples/candil/components/Actions.astro'
 import Hours from '../../examples/candil/components/Hours.astro'
 import {books} from '../../examples/candil/data/books'
 import {url} from '../../lib/url'
@@ -16,14 +17,14 @@ const pick=books[3]
 </section>
 <section class="spread pick">
 <a class="volume" href={url('candil/libro/'+pick.slug+'/')} aria-label={pick.title}><Cover book={pick}/></a>
-<div><h2>Inés recomienda <a href={url('candil/libro/'+pick.slug+'/')}>Peñas arriba</a></h2>
-<blockquote>«Lo abro cuando desde Santander ya no se ven las montañas. En cuanto Marcelo entra en la cocina de su tío, me parece oír la leña.»</blockquote>
-<a href={url('candil/libros/')}>Ver todos los libros</a></div>
+<div><h2>Inés recomienda Peñas arriba</h2>
+<blockquote>«{pick.note}»</blockquote>
+<Actions book={pick}/><a href={url('candil/libro/'+pick.slug+'/')}>Ver el libro</a></div>
 </section>
 <section class="moments">
 {[['lluvia','lluvia','Para una tarde de lluvia'],['tiron','manos','Para leer de un tirón'],['regalo','regalo','Para regalar']].map(([m,name,label])=><a href={url('candil/libros/?mood='+m)}><Photo name={name} alt=""/>{label}</a>)}
 </section>
-<section class="spread"><Photo name="tienda" alt="Dos butacas bajo la luz de la lámpara"/><div><h2><a href={url('candil/libreria/')}>La librería</a></h2><Hours/></div></section>
+<section class="spread shop"><Photo name="tienda" alt="Dos butacas bajo la luz de la lámpara"/><div><h2>Hay dos butacas y nadie tiene prisa</h2><Hours/><p><a href={url('candil/libreria/')}>Conocer la librería</a></p></div></section>
 <section class="club"><Photo name="club" alt="Lectura en el sofá verde"/><div><h2>Club de lectura</h2><p id="next"></p><a href={url('candil/club/')}>Ver los encuentros</a></div></section>
 </Layout>
 <script>import '../../examples/candil/scripts/shelf'</script>
