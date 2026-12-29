@@ -7,7 +7,7 @@ Fuente: `agent-hub/ideas/reels/assets/` (hojas de contacto y avances animados a 
 |---|---|---|
 | Hoja que sube | La sección nueva entra algo girada, tapa la anterior y se endereza | Marcas con carácter, papel, carteles |
 | Píxeles | El borde se deshace en cuadrados de los colores de la marca | Tecnología, datos |
-| Arco de luz | Un arco con degradado sube y cambia la página de clara a oscura | Tiempo, luz, noche |
+| Arco de luz | Un arco con degradado sube y cambia la página de clara a oscura. En Candil va de noche a día, y la sección siguiente entra antes de que acabe para no dejar una pantalla vacía | Tiempo, luz, noche |
 
 ## Entre páginas
 | Patrón | Qué se ve | Encaja con |

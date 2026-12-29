@@ -16,6 +16,7 @@ Pocas cosas y bien hechas: buenas prácticas, transiciones suaves y animaciones 
 - **Patrones:** si hace falta un mecanismo concreto, hay ejemplos en `references/patrones-reels.md`. Es una consulta, no una lista de tareas.
 - **Un gesto protagonista:** una sola idea memorable, que salga del oficio. Consulta el registro del final para no repetirla. Todo lo demás la acompaña.
 - **Un objeto propio:** la marca se reconoce en algo suyo que se repite en toda la web, como la balda de Candil. Un color y ese objeto pesan más que cinco recursos.
+- **El gesto sirve al producto:** la portada enseña lo que se vende y crea ambiente. Una animación larga de un objeto suelto, aunque sea bonita, retrasa lo importante. Por eso se retiró el libro que se abría en Candil. El producto se enseña entero, sin adornos de marca encima.
 - **Prueba de intercambio:** cambia el nombre del cliente por el de otro sector. Si la web sigue funcionando igual, falta idea.
 
 ## 2. Ritmo de página
@@ -48,7 +49,7 @@ Antes de animar, nombra el propósito: respuesta a una acción, continuidad entr
 - El contenido se ve sin JavaScript y sin esperar a una animación. No se secuestra el scroll.
 
 ### Escena 3D sin 3D en el navegador
-Para un objeto realista ligado al scroll: Blender (`pip install bpy==4.2.0`, Python 3.11) genera unos 40 fotogramas, uno para escritorio y otro para móvil, y un `canvas` los pinta. Se carga primero el fotograma 0 y luego uno de cada 8, de cada 4 y el resto. Unos 700 KB por versión. Conviene probar 3 o 4 fotogramas pequeños antes de lanzar la secuencia.
+Para una escena realista ligada al scroll: Blender (`pip install bpy==4.2.0`, Python 3.11) genera una imagen larga y la web la desplaza con `transform`. La luz va aparte, en una capa de degradado fija, y así los objetos entran y salen de ella. Conviene probar en pequeño antes del render final. Ejemplo: `scripts/render/candil/`.
 
 Resumen propio a partir de [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT).
 
