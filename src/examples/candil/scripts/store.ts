@@ -237,7 +237,10 @@ function shareEdition(destination: string | null | undefined, transition: ViewTr
     document.querySelectorAll<HTMLAnchorElement>('.grid a, .collection-row a'),
   ).find((a) => a.pathname === target.pathname)
   const render = link?.querySelector<HTMLElement>('[data-transition]')
+  // A shelf link may point to the same edition as an offscreen collection card.
   if (!render) return
+  const bounds = render.getBoundingClientRect()
+  if (bounds.top >= innerHeight || bounds.bottom <= 0) return
   render.style.viewTransitionName = 'book-' + render.dataset.transition
   transition.finished.finally(() => render.style.removeProperty('view-transition-name'))
 }

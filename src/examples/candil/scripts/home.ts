@@ -2,17 +2,62 @@ export {}
 const el = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 const motion = document.documentElement.classList.contains('motion')
-const opening = el('.opening'),
-  stage = el('.stage'),
-  poster = el<HTMLImageElement>('#poster img')
-const portrait = matchMedia('(aspect-ratio < 4/5)')
-const base = opening.dataset.base!
-function sequence() {
-  const canvas = el<HTMLCanvasElement>('canvas'),
-    ctx = canvas.getContext('2d')!
-  const title = el('.opening h1'),
-    promise = el('.promise'),
-    light = el('.light')
+const strip = el('.strip')
+const legend = el('.legend')
+const shelf = el('.shelf')
+let keyboardOffset: number | undefined
+strip.querySelectorAll('a').forEach((link) => {
+  link.onmouseenter = () => {
+    legend.textContent = link.dataset.caption!
+  }
+  link.onmouseleave = () => {
+    legend.textContent = ''
+  }
+  link.onfocus = () => {
+    if (!link.matches(':focus-visible')) return
+    legend.textContent = link.dataset.caption!
+    if (!motion) return
+    keyboardOffset = Math.max(
+      0,
+      Math.min(
+        strip.offsetWidth - shelf.clientWidth,
+        link.offsetLeft + (link.offsetWidth - shelf.clientWidth) / 2,
+      ),
+    )
+    strip.style.transform = 'translateX(' + -keyboardOffset + 'px)'
+  }
+  link.onblur = () => {
+    legend.textContent = ''
+    keyboardOffset = undefined
+  }
+})
+
+function scenes() {
+  const opening = el('.opening'),
+    stage = el('.stage')
+  const intro = el('.intro'),
+    lamp = el('.lamp'),
+    sunrise = el('.sunrise')
+  let current = 0,
+    raf = 0,
+    pointer = 0,
+    light = 0,
+    start = 0,
+    travel = 0
+  function schedule() {
+    if (!raf) raf = requestAnimationFrame(draw)
+  }
+  const fine = matchMedia('(hover: hover) and (pointer: fine)')
+  stage.onpointermove = (event) => {
+    if (!fine.matches) return
+    pointer = (event.clientX / stage.clientWidth - 0.5) * 12
+    schedule()
+  }
+  stage.onpointerleave = () => {
+    pointer = 0
+    schedule()
+  }
+  strip.addEventListener('focusout', schedule)
   const gallery = el('.gallery'),
     art = el('.art'),
     mosaic = el('.mosaic'),
@@ -20,66 +65,16 @@ function sequence() {
     panel = el('aside')
   const lead = el('.gallery h2'),
     painting = el('.focus>img')
-  let frames: HTMLImageElement[] = [],
-    last: HTMLImageElement | undefined
-  let current = 0,
-    raf = 0
-  function schedule() {
-    if (!raf) raf = requestAnimationFrame(draw)
-  }
-  async function load() {
-    const batch: HTMLImageElement[] = []
-    frames = batch
-    const prefix = base + (portrait.matches ? 'm' : 'd') + '-'
-    for (const step of [8, 4, 1]) {
-      if (batch !== frames) return
-      const queue = Array.from({ length: 39 }, (_, i) => i + 1).filter(
-        (i) => i % step === 0 && !batch[i],
-      )
-      async function worker() {
-        while (queue.length && batch === frames) {
-          const n = queue.shift()!
-          const image = new Image()
-          image.fetchPriority = 'low'
-          image.src = prefix + String(n).padStart(2, '0') + '.webp'
-          try {
-            await image.decode()
-            batch[n] = image
-            schedule()
-          } catch {}
-        }
-      }
-      await Promise.all(Array.from({ length: 4 }, worker))
-    }
-  }
-  function paint(n: number) {
-    let image = poster,
-      distance = n
-    frames.forEach((candidate, i) => {
-      if (Math.abs(i - n) < distance) {
-        image = candidate
-        distance = Math.abs(i - n)
-      }
-    })
-    if (last === image || !image.naturalWidth) return
-    const w = canvas.width,
-      h = canvas.height
-    const scale = Math.max(w / image.naturalWidth, h / image.naturalHeight)
-    const width = image.naturalWidth * scale,
-      height = image.naturalHeight * scale
-    ctx.drawImage(image, (w - width) / 2, (h - height) * 0.6, width, height)
-    last = image
-  }
   let dx = 0,
     dy = 0,
     sx = 1,
     sy = 1,
     previousZoom = -1
   function measure() {
-    const dpr = Math.min(devicePixelRatio, 2)
-    canvas.width = stage.clientWidth * dpr
-    canvas.height = stage.clientHeight * dpr
-    last = undefined
+    const overflow = strip.offsetWidth - shelf.clientWidth
+    start = overflow * 0.04
+    travel =
+      shelf.clientWidth > 800 ? overflow * 0.45 : Math.min(overflow * 0.32, stage.clientHeight)
     const tile = el('.mosaic [data-featured]')
     const w = gallery.clientWidth,
       h = gallery.clientHeight
@@ -88,7 +83,11 @@ function sequence() {
     sx = w / tile.offsetWidth
     sy = h / tile.offsetHeight
     mosaic.style.transformOrigin =
-      tile.offsetLeft + tile.offsetWidth / 2 + 'px ' + (tile.offsetTop + tile.offsetHeight / 2) + 'px'
+      tile.offsetLeft +
+      tile.offsetWidth / 2 +
+      'px ' +
+      (tile.offsetTop + tile.offsetHeight / 2) +
+      'px'
     previousZoom = -1
     schedule()
   }
@@ -101,17 +100,21 @@ function sequence() {
     current += 0.24 * (target - current)
     if (Math.abs(current - target) < 0.001) current = target
     else schedule()
-    paint(Math.round(39 * clamp(current / 0.68)))
-    const start = clamp(1 - current / 0.14),
-      end = clamp((current - 0.66) / 0.08),
-      glow = clamp((current - 0.86) / 0.14)
-    title.style.opacity = String(start)
-    title.style.transform = 'translateY(' + (start - 1) * 20 + 'px)'
-    promise.style.opacity = String(end)
-    promise.inert = end === 0
-    light.style.opacity = String(glow)
-    light.style.transform = 'scale(' + (0.15 + glow * 1.85) + ')'
-    document.body.classList.toggle('bright', current > 0.44)
+    light += (pointer - light) * 0.065
+    if (Math.abs(pointer - light) > 0.01) schedule()
+    lamp.style.transform = 'translateX(' + light + '%)'
+    strip.style.transform = 'translateX(' + -(keyboardOffset ?? start + travel * current) + 'px)'
+    // Keep the reveal registered to native scroll, even on a jump to the collection.
+    const rise = clamp((target - 0.55) / 0.45)
+    sunrise.style.transform =
+      'translateY(' + (1 - rise) * 100 + '%) scaleX(' + (1 + rise * 0.3) + ')'
+    intro.style.opacity = String(clamp(1 - rise * 4))
+    const covered = rise >= 0.25
+    if (intro.inert !== covered) {
+      intro.inert = covered
+      shelf.inert = covered
+    }
+    document.body.classList.toggle('bright', rise > 0.66)
     if (p === previousZoom) return
     previousZoom = p
     const z = clamp(p / 0.7) ** 2
@@ -136,22 +139,11 @@ function sequence() {
   const observer = new ResizeObserver(measure)
   observer.observe(gallery)
   observer.observe(lead)
-  poster.onload = () => {
-    last = undefined
-    schedule()
-  }
-  portrait.onchange = load
+  observer.observe(strip)
+  observer.observe(stage)
   measure()
-  poster
-    .decode()
-    .catch(() => {})
-    .then(load)
 }
-if (motion) sequence()
-else {
-  el('#poster source:last-of-type').setAttribute('srcset', base + 'm-39.webp')
-  poster.src = base + 'd-39.webp'
-}
+if (motion) scenes()
 const row = el('.collection-row'),
   captions = el('.captions')
 const links = Array.from(row.querySelectorAll('a'))

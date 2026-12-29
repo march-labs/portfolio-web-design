@@ -3,7 +3,7 @@ import Layout from '../../../examples/candil/Layout.astro'
 import Grid from '../../../examples/candil/components/Grid.astro'
 import Volume from '../../../examples/candil/components/Volume.astro'
 import Actions from '../../../examples/candil/components/Actions.astro'
-import { books, euros } from '../../../examples/candil/data/books'
+import { books, edition, euros } from '../../../examples/candil/data/books'
 export function getStaticPaths() {
   return books.map((book) => ({ params: { slug: book.slug }, props: { book } }))
 }
@@ -53,7 +53,7 @@ const similar = books
       <h2>Sobre el libro</h2>
       <p>{book.synopsis}</p>
       <p>
-        {book.pages} páginas en {book.binding}. Ediciones Candil.
+        {book.pages} páginas en {book.binding}. Ediciones Candil. {edition}
         <br />
         Primera publicación en {book.year}.
       </p>

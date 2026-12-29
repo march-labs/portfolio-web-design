@@ -54,36 +54,54 @@ test('basket recalculates delivery and quantities', async ({ page }) => {
   await expect(page.locator('#empty')).toBeVisible()
 })
 for (const [width, height] of [
+  [320, 568],
   [390, 844],
+  [844, 390],
   [1440, 900],
 ]) {
-  test('opening and collection at ' + width, async ({ page, reducedMotion }) => {
+  test('shelf and collection at ' + width, async ({ page, reducedMotion }) => {
     await page.setViewportSize({ width, height })
     await page.goto('/candil/')
     await page.evaluate(() => document.fonts.ready)
     const stage = page.locator('.stage')
+    const strip = stage.locator('.strip')
+    const first = (await strip.boundingBox())!
+    expect(first.width).toBeGreaterThan(width)
+    await expect(strip.locator('a:not([tabindex="-1"])')).toHaveCount(24)
     if (reducedMotion === 'reduce') {
       await expect(stage).toHaveCSS('position', 'relative')
+      await expect(stage.locator('.shelf')).toHaveCSS('overflow-x', 'auto')
     } else {
+      let previous = Infinity
       for (let i = 0; i < 12; i++) {
-        await stage.evaluate(
-          (s, i) => scrollTo(0, (i * (s.parentElement!.clientHeight - s.clientHeight)) / 11),
-          i,
+        await page.evaluate(
+          async (y) => {
+            scrollTo(0, y)
+            await new Promise((resolve) =>
+              requestAnimationFrame(() => requestAnimationFrame(resolve)),
+            )
+          },
+          Math.round((i * height) / 11),
         )
-        await page.waitForTimeout(250)
+        if (i) await expect.poll(async () => (await strip.boundingBox())!.x).toBeLessThan(previous)
+        const box = (await strip.boundingBox())!
+        expect(box.y).toBe(first.y)
+        expect(box.height).toBe(first.height)
+        expect(box.width).toBeCloseTo(first.width, 2)
+        previous = box.x
         const visible = await stage.evaluate((s) =>
-          Array.from(s.querySelectorAll('h1,.promise'))
-            .filter((n) => Number(getComputedStyle(n).opacity) > 0)
+          Array.from(s.querySelectorAll('h1,.intro a'))
+            .filter((n) => n.checkVisibility({ opacityProperty: true }))
             .map((n) => n.getBoundingClientRect().toJSON()),
         )
+        if (!i) expect(visible).toHaveLength(3)
+        if (i === 11) expect(visible).toHaveLength(0)
         for (const r of visible) {
           expect(r.left).toBeGreaterThanOrEqual(0)
           expect(r.right).toBeLessThanOrEqual(width)
           expect(r.top).toBeGreaterThanOrEqual(0)
-          expect(r.bottom).toBeLessThanOrEqual(height)
+          expect(r.bottom).toBeLessThan(box.y + box.height * 0.18)
         }
-        if (visible.length === 2) expect(visible[0].bottom).toBeLessThanOrEqual(visible[1].top)
-        if (i === 0 || i === 11) expect(visible.length).toBe(1)
       }
     }
     const row = page.locator('.collection-row')
@@ -115,7 +133,10 @@ test('switch the book from front to spine and back', async ({ page }) => {
   await page.mouse.down()
   await page.mouse.move(box.x + 200, box.y + box.height * 0.65)
   await page.mouse.up()
-  await expect(page.getByRole('button', { name: 'Portada' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: 'Portada' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
 })
 test('the collection uses the centred title for checkout and navigation', async ({ page }) => {
   await page.goto('/candil/')
@@ -139,7 +160,7 @@ test('moods survive reload and can be cleared', async ({ page }) => {
   await expect(page.locator('.grid a:visible')).toHaveCount(24)
   await expect(page).toHaveURL(/libros\/$/)
 })
-test('the opening stays in flow without scripting and with reduced data', async ({
+test('the shelf scrolls natively without scripting and with reduced data', async ({
   browser,
   baseURL,
 }) => {
@@ -156,10 +177,9 @@ test('the opening stays in flow without scripting and with reduced data', async 
     await page.goto('/candil/')
     await expect(page.locator('.stage')).toHaveCSS('position', 'relative')
     await expect(page.locator('.opening')).toHaveCSS('height', '844px')
-    await expect(page.locator('.promise')).toBeInViewport()
-    expect(
-      await page.locator('#poster img').evaluate((image) => (image as HTMLImageElement).currentSrc),
-    ).toContain('m-39.webp')
+    await expect(page.locator('.intro')).toBeInViewport()
+    await expect(page.locator('.shelf')).toHaveCSS('overflow-x', 'auto')
+    await expect(page.locator('.shelf')).toHaveCSS('overflow-y', 'hidden')
     await page.close()
   }
 })
@@ -188,4 +208,56 @@ test('a vertical touch starting on a book scrolls only the page', async ({ brows
     before.left,
   ])
   await page.close()
+})
+
+for (const [width, height] of [
+  [390, 844],
+  [844, 390],
+  [1440, 900],
+]) {
+  test(
+    'swipe over shelf and tap a book at ' + width,
+    async ({ browser, baseURL, reducedMotion }) => {
+      const page = await browser.newPage({
+        baseURL,
+        viewport: { width, height },
+        hasTouch: true,
+        isMobile: true,
+        reducedMotion,
+      })
+      await page.goto('/candil/')
+      const session = await page.context().newCDPSession(page)
+      for (let i = 0; i <= 10; i++) {
+        await session.send('Input.dispatchTouchEvent', {
+          type: i === 0 ? 'touchStart' : i === 10 ? 'touchEnd' : 'touchMove',
+          touchPoints: i === 10 ? [] : [{ x: width / 2, y: height * (0.8 - i * 0.03) }],
+        })
+      }
+      await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(50)
+      await page.goto('/candil/')
+      const book = await page.locator('.strip a').evaluateAll((links) => {
+        const link = links.find((a) => {
+          const r = a.getBoundingClientRect()
+          return r.left > 0 && r.right < innerWidth
+        })!
+        const r = link.getBoundingClientRect()
+        return { x: r.x + r.width / 2, y: r.y + r.height / 2, href: (link as HTMLAnchorElement).href }
+      })
+      await page.touchscreen.tap(book.x, book.y)
+      await expect(page).toHaveURL(book.href)
+      await page.close()
+    },
+  )
+}
+
+test('keyboard focus brings shelf books into the light and identifies them', async ({ page }) => {
+  await page.goto('/candil/')
+  await page.locator('.intro .button').focus()
+  await page.keyboard.press('Tab')
+  const first = page.locator('.strip a').first()
+  await expect(first).toBeFocused()
+  await expect(first).toBeInViewport({ ratio: 0.99 })
+  await expect(page.locator('.legend')).toHaveText('Fortunata y Jacinta — Benito Pérez Galdós')
+  await page.locator('.intro .primary').click()
+  await expect(page.locator('.collection-row')).toBeInViewport()
 })

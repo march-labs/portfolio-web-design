@@ -1,107 +1,223 @@
-.opening,
-.collection,
-.stage {
-  background: var(--candil);
-}
 .stage {
   position: relative;
-  min-height: 100svh;
-  text-align: center;
-  padding: 88px var(--m) 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
+  height: 100svh;
   overflow: clip;
-}
-.stage h1 {
-  max-width: 15ch;
-}
-.promise p {
-  font-size: clamp(24px, 3.5vw, 64px);
-  max-width: 34ch;
-  line-height: 1.06;
-}
-.promise .actions,
-.captions .actions {
-  justify-content: center;
-}
-#poster {
-  order: 3;
-  flex: 1;
-  width: 100%;
-  position: relative;
-  min-height: 40svh;
-}
-#poster img,
-canvas {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  width: 100%;
-  object-position: 50% 78%;
-}
-canvas,
-.light {
-  display: none;
+  text-align: center;
+  background: var(--noche);
+  color: var(--luz);
 }
 .motion .opening {
-  height: 320svh;
+  height: 200svh;
 }
 .motion .stage,
 .motion .gallery {
-  height: 100svh;
   position: sticky;
   top: 0;
+  height: 100svh;
   overflow: clip;
-  padding: 0;
 }
-.motion .stage {
-  background: #473015;
+.intro {
+  position: relative;
+  z-index: 1;
+  height: 42svh;
+  padding: 72px 3vw 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
 }
-.motion #poster {
+.stage h1 {
+  font-size: min(7.65vw, 13svh);
+}
+.intro .actions,
+.captions .actions {
+  justify-content: center;
+}
+.intro .actions {
+  margin-top: min(3svh, 32px);
+}
+.shelf {
+  position: absolute;
+  inset: auto 0 0;
+  --height: 64svh;
+  height: var(--height);
+  overflow: auto hidden;
+  scrollbar-width: none;
+  mask-image: linear-gradient(transparent, black 18%);
+}
+.motion .shelf {
+  overflow: clip;
+  touch-action: pan-y pinch-zoom;
+}
+.strip {
+  position: relative;
+  display: flex;
+  width: calc(var(--height) * var(--aspect));
+  min-width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.strip picture {
+  flex: 0 0 calc(100% / 3);
+  min-width: 0;
+}
+.strip img {
+  height: 100%;
+  object-fit: fill;
+}
+.strip a {
+  position: absolute;
+  top: 18%;
+  bottom: 9%;
+}
+.strip a::before {
+  content: '';
   position: absolute;
   inset: 0;
+  background: linear-gradient(#ffce8733, #ffac571a);
+  opacity: 0;
+  transition: opacity 220ms;
 }
-.motion canvas,
-.motion .light {
-  display: block;
+.strip a:focus-visible {
+  outline: 3px solid var(--luz);
+  outline-offset: -4px;
 }
-.light {
+.strip a:focus-visible::before {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .strip a:hover::before {
+    opacity: 1;
+  }
+}
+.lamp,
+.sunrise,
+.legend {
+  position: absolute;
+  pointer-events: none;
+}
+.lamp {
+  inset: 0 -15%;
+  background:
+    radial-gradient(ellipse 46% 60% at 50% 40%, #f0772a5c, transparent),
+    radial-gradient(ellipse 49% 66% at 50% 64%, transparent 32%, #10070238 68%, #100702e0);
+}
+.motion .stage::before {
+  content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse closest-side, var(--candil) 85%, transparent);
-  opacity: 0;
-  transform-origin: 50% 62%;
+  background: var(--noche);
+  z-index: 1;
+  pointer-events: none;
+  animation: ignite 1.2s ease-out both;
 }
-.motion .stage h1,
-.motion .promise {
-  position: absolute;
-  top: max(76px, 9svh);
-  width: calc(100% - 2 * var(--m));
+@keyframes ignite {
+  from {
+    opacity: 0.89;
+  }
+  to {
+    opacity: 0;
+  }
 }
-.motion .stage h1 {
-  color: #fff9eb;
-  font-size: min(var(--big), 13svh);
+.legend {
+  bottom: 1svh;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #160b05ed;
+  padding: 4px 14px;
+  font-size: min(17px, 3.5svh);
 }
-.motion .promise {
-  opacity: 0;
+.legend:empty {
+  display: none;
 }
-.promise p {
-  margin: auto;
+.sunrise {
+  inset: auto 0 0;
+  height: 10svh;
+  background: linear-gradient(transparent, #ffd3a1);
 }
-.motion .promise p {
-  font-size: min(4vw, 5.8svh);
+.motion .strip,
+.motion .lamp,
+.motion .sunrise {
+  will-change: transform;
 }
-.motion .promise .actions {
-  margin-top: 16px;
+.motion .sunrise {
+  height: 220%;
+  transform: translateY(100%);
+  background: radial-gradient(
+    ellipse 115% 100% at 50% 100%,
+    #ffd3a1 61%,
+    var(--albaricoque) 71%,
+    var(--naranja) 80%,
+    var(--brasa) 88%,
+    #7a2a0800 100%
+  );
+}
+@media (max-width: 800px) {
+  .shelf {
+    --height: 54svh;
+  }
+  .intro {
+    height: 50svh;
+    padding-top: 64px;
+  }
+  .stage h1 {
+    font-size: min(12.5vw, 10svh);
+    max-width: 14ch;
+  }
+  .intro .actions {
+    font-size: min(4.6vw, 17px);
+  }
+  .intro a:is(.primary, .button) {
+    padding-inline: 10px;
+  }
+  .legend {
+    display: none;
+  }
+}
+@media (max-height: 540px) {
+  header.home {
+    height: min(16svh, 64px);
+  }
+  .intro {
+    padding-top: min(17svh, 68px);
+    height: 46svh;
+  }
+  .stage h1 {
+    font-size: min(7vw, 11svh);
+    max-width: none;
+  }
+  .intro .actions {
+    margin-top: 2svh;
+    font-size: 16px;
+  }
+  .intro a:is(.primary, .button) {
+    min-height: min(11svh, 46px);
+  }
 }
 .collection {
+  background:
+    linear-gradient(#ffd3a1, transparent 18%),
+    radial-gradient(ellipse at top, #ffd3a1, #ffa65c 56%, #f08738);
   position: relative;
   text-align: center;
   padding-bottom: 64px;
   --width: min(54svh, 45vw);
   --stride: calc(var(--width) * 0.68);
+}
+/* Los libros suben dentro de la luz: el fondo empieza donde acaba la portada. */
+.motion .collection {
+  z-index: 1;
+  isolation: isolate;
+  margin-top: -40svh;
+  background: none;
+}
+.motion .collection::before {
+  content: '';
+  position: absolute;
+  inset: 40svh 0 0;
+  z-index: -1;
+  background:
+    linear-gradient(#ffd3a1, transparent 24%),
+    radial-gradient(ellipse at top, #ffd3a1, #ffa65c 60%, #f08738);
 }
 .collection-row {
   display: flex;
@@ -152,7 +268,7 @@ canvas,
 .next {
   position: absolute;
   top: calc(var(--width) * 1.25 + 16px);
-  background: var(--candil);
+  background: var(--albaricoque);
 }
 .prev {
   left: var(--m);
@@ -162,7 +278,7 @@ canvas,
 }
 .gallery,
 .store {
-  color: white;
+  color: var(--luz);
   background: var(--tinta);
 }
 .gallery h2 {
@@ -194,7 +310,7 @@ canvas,
   object-position: 60% 32%;
 }
 aside {
-  background: var(--candil);
+  background: var(--albaricoque);
   color: var(--tinta);
   padding: clamp(24px, 3vw, 56px);
   position: absolute;
@@ -245,13 +361,30 @@ aside > p {
 .motion .focus > img {
   height: 100%;
 }
-.facts {
+.stack {
+  position: relative;
+  background: var(--noche);
+  color: var(--luz);
+  min-height: 100svh;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
+  align-content: center;
+  padding: var(--m) var(--m) var(--m) 55%;
+  gap: 36px;
 }
-.facts p {
-  margin: 0;
+.stack picture {
+  position: absolute;
+  inset: 0;
+}
+.stack img {
+  height: 100%;
+}
+.stack h2,
+.facts {
+  position: relative;
+}
+.facts .link {
+  display: inline-block;
+  margin-top: 24px;
 }
 .store {
   position: relative;
@@ -269,7 +402,8 @@ aside > p {
 .store h2 {
   max-width: 19ch;
 }
-.meeting {
+.meeting.wrap {
+  background: radial-gradient(ellipse 46% 62% at 78% 52%, #a8480f, #4a1c07 55%, var(--noche));
   display: grid;
   grid-template-columns: 60% 40%;
   align-items: center;
@@ -279,18 +413,6 @@ aside > p {
   margin-bottom: 32px;
 }
 @media (max-width: 800px) {
-  .motion .stage h1 {
-    font-size: min(12vw, 9svh);
-  }
-  .motion .promise p {
-    font-size: min(6.2vw, 4.6svh);
-  }
-  .promise .actions {
-    font-size: 16px;
-  }
-  .promise a:is(.button, .primary) {
-    padding-inline: 10px;
-  }
   .collection {
     --width: min(52svh, 92vw);
     --stride: min(43svh, 64vw);
@@ -333,9 +455,12 @@ aside > p {
     object-position: 82% 32%;
   }
   .facts,
-  .meeting {
+  .meeting.wrap {
     grid-template-columns: 100%;
     gap: 24px;
+  }
+  .meeting.wrap {
+    background: radial-gradient(ellipse 90% 42% at 66% 68%, #a8480f, #4a1c07 55%, var(--noche));
   }
   .meeting .volume {
     width: 68%;
@@ -348,38 +473,30 @@ aside > p {
   .store img {
     height: auto;
   }
-  .binding img {
+  .stack {
+    display: block;
+    padding: 0;
+    min-height: 0;
+  }
+  .stack picture {
+    position: static;
+  }
+  .stack img {
+    height: auto;
     aspect-ratio: 3/4;
+  }
+  .stack h2 {
+    position: absolute;
+    inset: 0 0 auto;
+    padding: 6vw var(--m);
+    text-align: center;
+    font-size: 8vw;
+  }
+  .facts {
+    padding: 32px var(--m) 64px;
   }
 }
 @media (max-height: 500px) {
-  .motion .stage h1,
-  .motion .promise {
-    top: 64px;
-  }
-  .motion .stage h1 {
-    font-size: min(10vw, 10svh);
-    max-width: none;
-  }
-  .motion .promise p {
-    font-size: min(5.9vw, 5svh);
-    max-width: none;
-  }
-  .motion .promise .actions {
-    margin-top: 8px;
-  }
-  .motion .promise {
-    display: grid;
-    justify-items: center;
-  }
-  .motion .promise .actions {
-    position: absolute;
-    bottom: 8px;
-  }
-  .motion .promise {
-    bottom: 0;
-    align-content: start;
-  }
   .motion aside {
     padding: 12px;
     font-size: 16px;
@@ -396,54 +513,5 @@ aside > p {
   .motion .pick button {
     font-size: 16px;
     padding-inline: 8px;
-  }
-}
-html:not(.motion) .stage {
-  height: 100svh;
-  gap: 12px;
-  padding: 76px var(--m) 0;
-}
-html:not(.motion) .stage h1 {
-  font-size: min(9vw, 8svh);
-  max-width: 24ch;
-}
-html:not(.motion) .promise p {
-  font-size: clamp(17px, min(5vw, 3.5svh), 44px);
-  line-height: 1.12;
-  max-width: 38ch;
-}
-html:not(.motion) .promise .actions {
-  margin-top: 12px;
-}
-html:not(.motion) #poster {
-  width: 100vw;
-  min-height: 0;
-}
-html:not(.motion) #poster {
-  flex: 1;
-}
-html:not(.motion) #poster img {
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 92%;
-  mask-image: linear-gradient(transparent, black 26%);
-}
-@media (max-height: 500px) and (orientation: landscape) {
-  html:not(.motion) .stage {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto 1fr;
-  }
-  html:not(.motion) #poster {
-    grid-column: 2;
-    grid-row: 1/3;
-    width: 100%;
-    height: 100%;
-  }
-  html:not(.motion) .promise {
-    align-self: start;
-  }
-  html:not(.motion) .promise .actions {
-    font-size: 16px;
   }
 }

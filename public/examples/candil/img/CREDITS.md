@@ -32,4 +32,4 @@ Obras difundidas por sus museos en Unsplash.
 - `una-habitacion-propia`: María, Helene Schjerfbeck, 1909. Galería Nacional de Finlandia. [Unsplash](https://unsplash.com/photos/a-woman-in-a-white-dress-reads-a-book-7qj1uJYmHQ0), cuenta Europeana.
 - `la-isla-del-tesoro`: Barcas de pesca con vendedores regateando, J. M. W. Turner, 1832-1842. Art Institute of Chicago. [Unsplash](https://unsplash.com/photos/boats-battling-rough-seas-under-stormy-skies-8AqxgpTFe1g), cuenta Art Institute of Chicago.
 
-Libros, lomos y secuencia de apertura: renders propios hechos con Blender.
+Libros: renders propios hechos con Blender.

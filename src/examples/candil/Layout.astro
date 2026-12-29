@@ -6,7 +6,6 @@ import './styles/candil.css'
 import { url } from '../../lib/url'
 import Hours from './components/Hours.astro'
 const { title, home = false } = Astro.props
-const frames = url('examples/candil/img/apertura/')
 const links = [
   ['Libros', 'libros'],
   ['La librería', 'libreria'],
@@ -18,20 +17,15 @@ const links = [
 <html lang="es">
   <head>
     <meta charset="utf-8" />
+    <meta name="theme-color" content="#160B05" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>{title} | Candil, librería en Santander</title>
     <link rel="icon" href={url('examples/candil/icons/favicon.svg')} />
     <link rel="apple-touch-icon" href={url('examples/candil/icons/apple-touch-icon.png')} />
-    {home && <script is:inline define:vars={{ frames }}>
+    {home && <script is:inline>
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
         document.documentElement.classList.add('motion')
-        const preload = document.createElement('link')
-        preload.rel = 'preload'
-        preload.as = 'image'
-        preload.href = frames + (matchMedia('(aspect-ratio < 4/5)').matches ? 'm' : 'd') + '-00.webp'
-        preload.fetchPriority = 'high'
-        document.head.append(preload)
       }
     </script>}
   </head>

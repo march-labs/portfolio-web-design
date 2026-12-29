@@ -1,3 +1,5 @@
+export const edition = 'El color del lomo viene del cuadro de la portada.'
+
 export interface Book {
   slug: string
   title: string

@@ -10,4 +10,4 @@ def go(f):
     im.save(f'{O}/{n}.webp',quality=84,method=4)
     im.resize((w//2,h//2),Image.LANCZOS).save(f'{O}/{n}-480w.webp',quality=82,method=4)
 from concurrent.futures import ProcessPoolExecutor as E
-if __name__=='__main__': list(E(4).map(go,sorted(glob.glob('bk/*.png'))))
+if __name__=='__main__': list(E(4).map(go,sorted(glob.glob('bk3/*.png'))))

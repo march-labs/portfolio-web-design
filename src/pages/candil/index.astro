@@ -4,48 +4,51 @@ import Volume from '../../examples/candil/components/Volume.astro'
 import Actions from '../../examples/candil/components/Actions.astro'
 import Hours from '../../examples/candil/components/Hours.astro'
 import Photo from '../../examples/candil/components/Photo.astro'
+import shelf from '../../examples/candil/data/shelf.json'
 import { books, euros } from '../../examples/candil/data/books'
 import { url } from '../../lib/url'
 const featured = books.find((book) => book.slug === 'orgullo-y-prejuicio')!
 const img = url('examples/candil/img/')
-const base = img + 'apertura/'
 const mosaic = books.slice()
 mosaic[books.indexOf(featured)] = books[14]
 mosaic[14] = featured
 ---
 
 <Layout title="Librería y editorial" home>
-  <section class="opening" data-base={base}>
+  <section class="opening">
     <div class="stage" data-stage>
-      <picture id="poster">
-        <source
-          media="(scripting: none) and (aspect-ratio < 4/5), (prefers-reduced-motion: reduce) and (aspect-ratio < 4/5)"
-          srcset={base + 'm-39.webp'}
-        />
-        <source
-          media="(scripting: none), (prefers-reduced-motion: reduce)"
-          srcset={base + 'd-39.webp'}
-        />
-        <source media="(aspect-ratio < 4/5)" srcset={base + 'm-00.webp'} />
-        <img src={base + 'd-00.webp'} alt="" fetchpriority="high" />
-      </picture>
-      <canvas></canvas>
-      <div class="light"></div>
-      <h1>Abre un libro y se enciende.</h1>
-      <div class="promise">
-        <p>Veinticuatro clásicos con un cuadro en la tapa y el lomo de tela amarilla.</p>
+      <div class="intro">
+        <h1>Quédate un capítulo más.</h1>
         <div class="actions">
-          <a class="primary" href={url('candil/libros/')}>
-            Ver los libros
-          </a>
-          <a class="button" href={url('candil/libreria/')}>
-            Venir a la tienda
-          </a>
+          <a class="primary" href={url('candil/#coleccion')}>Ver los libros</a>
+          <a class="button" href={url('candil/libreria/')}>Venir a la tienda</a>
         </div>
       </div>
+      <div class="shelf">
+        <div class="strip" style={{ '--aspect': shelf.aspect }}>
+          {[0, 1, 2].map(i => (
+            <picture>
+              <source media="(max-width:800px)" srcset={img + 'estante/b-' + i + '.webp'} />
+              <img src={img + 'estante/a-' + i + '.webp'} alt="" fetchpriority="high" />
+            </picture>
+          ))}
+          {shelf.spots.map(([slug, left, width], i) => {
+            const book = books.find(b => b.slug === slug)!
+            return (
+              <a href={url('candil/libro/' + slug + '/')} aria-label={book.title}
+                data-caption={book.title + ' — ' + book.author}
+                tabindex={shelf.spots.findIndex(spot => spot[0] === slug) === i ? undefined : -1}
+                style={{ left: left + '%', width: width + '%' }}></a>
+            )
+          })}
+        </div>
+      </div>
+      <div class="lamp"></div>
+      <div class="legend"></div>
+      <div class="sunrise"></div>
     </div>
   </section>
-  <section class="collection" aria-label="Colección Candil">
+  <section id="coleccion" class="collection" aria-label="Colección Candil">
     <div class="collection-row" tabindex="0" role="group" aria-label="Recorrer los libros">
       {books.map((book) => (
         <a aria-label={book.title} href={url('candil/libro/' + book.slug + '/')}>
@@ -77,7 +80,7 @@ mosaic[14] = featured
   </section>
   <section class="art">
     <div class="gallery" data-stage>
-      <h2>Cada libro lleva un cuadro que cuelga en un museo.</h2>
+      <h2>Cada portada es un cuadro que cuelga en un museo.</h2>
       <div class="mosaic">
         {mosaic.map((book) => (
           <img
@@ -106,23 +109,18 @@ mosaic[14] = featured
       </div>
     </div>
   </section>
-  <picture class="binding">
-    <source media="(max-width:700px)" srcset={img + 'lomos-m.webp'} />
-    <img
-      width="2000"
-      height="1000"
-      loading="lazy"
-      src={img + 'lomos.webp'}
-      alt="Los lomos de la colección Candil"
-    />
-  </picture>
-  <section class="facts wrap">
-    <p>Forramos el lomo con tela de algodón.</p>
-    <p>Cosemos los pliegos con hilo.</p>
-    <p>El papel no amarillea.</p>
-    <a class="link" href={url('candil/libros/')}>
-      Ver el catálogo
-    </a>
+  <section class="stack">
+    <picture>
+      <source media="(max-width:800px)" srcset={img + 'pila-m.webp'} />
+      <img width="1920" height="1080" loading="lazy" src={img + 'pila.webp'} alt="Libros de Candil apilados bajo la lámpara" />
+    </picture>
+    <h2>Hechos para releer.</h2>
+    <div class="facts">
+      <p>El cuadro ocupa toda la tapa.</p>
+      <p>Cosemos los pliegos con hilo.</p>
+      <p>El papel no amarillea.</p>
+      <a class="link" href={url('candil/libros/')}>Ver el catálogo</a>
+    </div>
   </section>
   <section class="store">
     <Photo name="tienda" alt="Dos butacas junto a la lámpara" />

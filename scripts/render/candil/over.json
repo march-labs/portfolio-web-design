@@ -1,0 +1,51 @@
+{
+ "fortunata-y-jacinta": {
+  "pos": "bottom",
+  "focus": [
+   0.55,
+   0.2
+  ]
+ },
+ "orgullo-y-prejuicio": {
+  "pos": "bottom",
+  "focus": [
+   0.8,
+   0.5
+  ]
+ },
+ "alicia-en-el-pais-de-las-maravillas": {
+  "pos": "bottom",
+  "veil": 0.9
+ },
+ "veinte-mil-leguas-de-viaje-submarino": {
+  "pos": "bottom",
+  "veil": 0.92
+ },
+ "la-metamorfosis": {
+  "veil": 0.97
+ },
+ "rimas-y-leyendas": {
+  "veil": 0.7
+ },
+ "crimen-y-castigo": {
+  "pos": "bottom"
+ },
+ "frankenstein": {
+  "tone": "47545f"
+ },
+ "cumbres-borrascosas": {
+  "tone": "5b4a6e"
+ },
+ "niebla": {
+  "tone": "2c3a55"
+ },
+ "los-pazos-de-ulloa": {
+  "tone": "1f4a45"
+ },
+ "dracula": {
+  "tone": "3a4a55"
+ },
+ "mujercitas": {
+  "tone": "a8352f"
+ }
+}

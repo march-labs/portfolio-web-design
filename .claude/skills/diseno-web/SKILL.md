@@ -15,7 +15,7 @@ Pocas cosas y bien hechas: buenas prácticas, transiciones suaves y animaciones 
 - **Referencias:** mira `agent-hub/ideas/reels/`. De cada una apunta qué se toma (composición, ritmo, tiempo de una animación) y qué no (textos, fotos, marca, código). Combina varias; no calques una.
 - **Patrones:** si hace falta un mecanismo concreto, hay ejemplos en `references/patrones-reels.md`. Es una consulta, no una lista de tareas.
 - **Un gesto protagonista:** una sola idea memorable, que salga del oficio. Consulta el registro del final para no repetirla. Todo lo demás la acompaña.
-- **Un objeto propio:** la marca se reconoce en algo suyo que se repite en toda la web, como el lomo de tela amarilla de Candil. Un color y ese objeto pesan más que cinco recursos.
+- **Un objeto propio:** la marca se reconoce en algo suyo que se repite en toda la web, como la balda de Candil. Un color y ese objeto pesan más que cinco recursos.
 - **Prueba de intercambio:** cambia el nombre del cliente por el de otro sector. Si la web sigue funcionando igual, falta idea.
 
 ## 2. Ritmo de página
@@ -108,4 +108,4 @@ En formularios, reservas y pagos mandan la claridad y la velocidad.
 | Pinar Alto | Balón y pabellón |
 | RAMAL | Nave 3D por instalaciones |
 | Las Moreras | Pista en perspectiva |
-| Candil | El libro se abre con el scroll y su luz enciende la página |
+| Candil | Balda de noche que pasa bajo la lámpara y un arco de luz naranja abre el catálogo |
