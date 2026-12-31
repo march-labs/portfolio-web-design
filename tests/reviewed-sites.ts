@@ -1,5 +1,5 @@
 export const reviewed: { name: string; paths: string[] }[] = [
-  {name:'candil',paths:['candil/','candil/libros/','candil/libro/la-regenta/','candil/libro/veinte-mil-leguas-de-viaje-submarino/','candil/cesta/','candil/libreria/','candil/club/']},
+  {name:'llibres-coloms',paths:['llibres-coloms/','llibres-coloms/libro/la-regenta/','llibres-coloms/libro/veinte-mil-leguas-de-viaje-submarino/','llibres-coloms/cesta/']},
   {
     name: 'mares',
     paths: [

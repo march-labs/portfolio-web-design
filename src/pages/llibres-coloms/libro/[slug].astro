@@ -1,0 +1,37 @@
+---
+import Layout from '../../../examples/llibres-coloms/Layout.astro'
+import Grid from '../../../examples/llibres-coloms/components/Grid.astro'
+import Volume from '../../../examples/llibres-coloms/components/Volume.astro'
+import Actions from '../../../examples/llibres-coloms/components/Actions.astro'
+import { books, euros } from '../../../examples/llibres-coloms/data/books'
+export function getStaticPaths() {
+  return books.map((book) => ({ params: { slug: book.slug }, props: { book } }))
+}
+const { book } = Astro.props
+const related = books
+  .filter((b) => b !== book)
+  .sort((a, b) => Number(b.genre === book.genre) - Number(a.genre === book.genre))
+  .slice(0, 4)
+---
+
+<Layout title={book.title} bg={book.bg} ink={book.ink}>
+  <section class="detail wrap">
+    <Volume book={book} large />
+    <div>
+      <h1>{book.title}</h1>
+      <p class="writer">{book.author}</p>
+      <b>{euros(book.price)}</b>
+      <p>
+        {book.pages} páginas en {book.binding}, publicado en {book.year}.
+      </p>
+      <p>{book.synopsis}</p>
+      {book.stock ? <Actions book={book} /> : <strong>Agotado</strong>}
+      {book.opening && <blockquote>«{book.opening}»</blockquote>}
+    </div>
+  </section>
+  <section class="related wrap">
+    <h2>También en la mesa</h2>
+    <Grid books={related} />
+  </section>
+  {book.stock > 0 && <Actions book={book} bar />}
+</Layout>

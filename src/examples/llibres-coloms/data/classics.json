@@ -1,0 +1,260 @@
+{
+  "el-conde-de-montecristo": {
+    "title": "El conde de Montecristo",
+    "author": "Alexandre Dumas",
+    "year": 1844,
+    "genre": "aventura",
+    "price": 2650,
+    "pages": 1280,
+    "synopsis": "Una denuncia anónima lleva a Edmond Dantès a una prisión en mitad del mar. Al otro lado del muro alguien cava un túnel en dirección equivocada.",
+    "opening": "El 24 de febrero de 1815, el vigía de Nuestra Señora de la Guarda anunció la llegada del tres palos Faraón, procedente de Esmirna, Trieste y Nápoles.",
+    "binding": "tapa dura"
+  },
+  "don-quijote-de-la-mancha": {
+    "title": "Don Quijote de la Mancha",
+    "author": "Miguel de Cervantes",
+    "year": 1605,
+    "genre": "aventura",
+    "price": 2800,
+    "pages": 1216,
+    "synopsis": "Un hidalgo ensilla su caballo para corregir las injusticias del mundo. A su lado, Sancho aprende a discutir hasta con lo que ven sus ojos.",
+    "opening": "En un lugar de la Mancha, de cuyo nombre no quiero acordarme, no ha mucho tiempo que vivía un hidalgo de los de lanza en astillero, adarga antigua, rocín flaco y galgo corredor.",
+    "binding": "tapa dura"
+  },
+  "fortunata-y-jacinta": {
+    "title": "Fortunata y Jacinta",
+    "author": "Benito Pérez Galdós",
+    "year": 1887,
+    "genre": "novela",
+    "price": 2450,
+    "pages": 1056,
+    "synopsis": "Dos mujeres recorren el mismo Madrid por puertas distintas. Un hijo y las promesas de Juanito Santa Cruz acaban por cruzar sus caminos.",
+    "binding": "tapa dura"
+  },
+  "la-regenta": {
+    "title": "La Regenta",
+    "author": "Leopoldo Alas «Clarín»",
+    "year": 1884,
+    "genre": "novela",
+    "price": 1950,
+    "pages": 896,
+    "synopsis": "En Vetusta hasta el balcón de Ana Ozores tiene espectadores. Dos hombres se disputan su atención mientras ella busca un rincón donde pensar a solas.",
+    "opening": "La heroica ciudad dormía la siesta.",
+    "binding": "tapa dura"
+  },
+  "moby-dick": {
+    "title": "Moby Dick",
+    "author": "Herman Melville",
+    "year": 1851,
+    "genre": "aventura",
+    "price": 2290,
+    "pages": 768,
+    "synopsis": "Ismael se embarca para quitarse de encima la melancolía. A bordo del Pequod descubre que su capitán solo sabe navegar detrás de una ballena.",
+    "opening": "Llamadme Ismael.",
+    "binding": "tapa dura"
+  },
+  "crimen-y-castigo": {
+    "title": "Crimen y castigo",
+    "author": "Fiódor Dostoyevski",
+    "year": 1866,
+    "genre": "misterio",
+    "price": 2190,
+    "pages": 704,
+    "synopsis": "Un estudiante cuenta los pasos que separan su cuarto de la casa de una prestamista. Después del crimen cada encuentro en la escalera se vuelve un interrogatorio.",
+    "opening": "A primeros de julio, en una tarde de calor sofocante, un joven salió de la buhardilla que alquilaba en el callejón S.",
+    "binding": "tapa dura"
+  },
+  "jane-eyre": {
+    "title": "Jane Eyre",
+    "author": "Charlotte Brontë",
+    "year": 1847,
+    "genre": "novela",
+    "price": 1890,
+    "pages": 624,
+    "synopsis": "Jane acepta un puesto de institutriz en Thornfield. Por la noche una carcajada al otro lado del pasillo desmiente la calma de la casa.",
+    "opening": "Aquel día era imposible salir a pasear.",
+    "binding": "tapa dura"
+  },
+  "mujercitas": {
+    "title": "Mujercitas",
+    "author": "Louisa May Alcott",
+    "year": 1868,
+    "genre": "novela",
+    "price": 1890,
+    "pages": 560,
+    "synopsis": "Las cuatro hermanas March preparan una Navidad con un dólar cada una. En el desván, Jo ya está escribiendo un papel para cada hermana.",
+    "opening": "La Navidad sin regalos no será Navidad, refunfuñó Jo, tumbada en la alfombra.",
+    "binding": "tapa dura"
+  },
+  "dracula": {
+    "title": "Drácula",
+    "author": "Bram Stoker",
+    "year": 1897,
+    "genre": "misterio",
+    "price": 1990,
+    "pages": 544,
+    "synopsis": "Jonathan Harker encuentra cerradas todas las puertas de su castillo salvo una. Diarios, telegramas y cartas siguen la pista del conde hasta Londres.",
+    "opening": "Salí de Múnich a las ocho y treinta y cinco de la tarde del primero de mayo y llegué a Viena a primera hora de la mañana siguiente.",
+    "binding": "tapa dura"
+  },
+  "penas-arriba": {
+    "title": "Peñas arriba",
+    "author": "José María de Pereda",
+    "year": 1895,
+    "genre": "novela",
+    "price": 1850,
+    "pages": 512,
+    "synopsis": "Marcelo sube al valle de su tío con el equipaje justo para una visita. La nieve se cierra sobre los caminos y cambia sus planes.",
+    "binding": "tapa dura"
+  },
+  "veinte-mil-leguas-de-viaje-submarino": {
+    "title": "Veinte mil leguas de viaje submarino",
+    "author": "Julio Verne",
+    "year": 1870,
+    "genre": "aventura",
+    "price": 1990,
+    "pages": 496,
+    "synopsis": "Una expedición sale a cazar un monstruo marino y acaba viviendo dentro de él. Desde el salón del Nautilus vemos pasar bosques sumergidos.",
+    "opening": "El año 1866 estuvo marcado por un suceso extraño, un fenómeno inexplicado e inexplicable que nadie habrá olvidado.",
+    "binding": "tapa dura"
+  },
+  "orgullo-y-prejuicio": {
+    "title": "Orgullo y prejuicio",
+    "author": "Jane Austen",
+    "year": 1813,
+    "genre": "novela",
+    "price": 1790,
+    "pages": 432,
+    "synopsis": "En el primer baile Darcy se niega a bailar con Elizabeth. Harán falta varias visitas y una carta muy larga para deshacer aquella primera impresión.",
+    "opening": "Es una verdad universalmente admitida que un soltero con una gran fortuna ha de necesitar esposa.",
+    "binding": "tapa dura"
+  },
+  "cumbres-borrascosas": {
+    "title": "Cumbres borrascosas",
+    "author": "Emily Brontë",
+    "year": 1847,
+    "genre": "novela",
+    "price": 1590,
+    "pages": 384,
+    "synopsis": "Un huésped oye unos dedos en el cristal en plena tormenta. La historia de Catherine y Heathcliff lleva años golpeando esa ventana.",
+    "opening": "1801. Acabo de volver de visitar a mi casero, el único vecino que va a darme quehacer.",
+    "binding": "tapa blanda"
+  },
+  "madame-bovary": {
+    "title": "Madame Bovary",
+    "author": "Gustave Flaubert",
+    "year": 1857,
+    "genre": "novela",
+    "price": 1450,
+    "pages": 368,
+    "synopsis": "Emma guarda el recuerdo de un baile como si fuera una promesa. En provincias intenta comprar a crédito la vida que imaginó aquella noche.",
+    "opening": "Estábamos en la sala de estudio cuando entró el director, seguido de un alumno nuevo vestido de paisano y de un bedel que traía un gran pupitre.",
+    "binding": "tapa blanda"
+  },
+  "rimas-y-leyendas": {
+    "title": "Rimas y leyendas",
+    "author": "Gustavo Adolfo Bécquer",
+    "year": 1871,
+    "genre": "poesia",
+    "price": 1290,
+    "pages": 352,
+    "synopsis": "Las golondrinas vuelven al balcón y una campana suena en la noche de difuntos. Del verso más íntimo pasamos al miedo que corre de boca en boca.",
+    "binding": "tapa blanda"
+  },
+  "los-pazos-de-ulloa": {
+    "title": "Los pazos de Ulloa",
+    "author": "Emilia Pardo Bazán",
+    "year": 1886,
+    "genre": "novela",
+    "price": 1490,
+    "pages": 336,
+    "synopsis": "Un capellán llega a un caserón gallego donde manda el administrador. En la cocina, entre perros de caza, descubre quién paga el precio de ese orden.",
+    "binding": "tapa blanda"
+  },
+  "la-isla-del-tesoro": {
+    "title": "La isla del tesoro",
+    "author": "Robert Louis Stevenson",
+    "year": 1883,
+    "genre": "aventura",
+    "price": 1490,
+    "pages": 304,
+    "synopsis": "Un marinero deja un cofre en la posada de Jim. Dentro hay un mapa que todos a bordo de la Hispaniola querrían guardar en su bolsillo.",
+    "opening": "El señor Trelawney, el doctor Livesey y los demás caballeros me han pedido que escriba todos los pormenores de la isla del tesoro.",
+    "binding": "tapa blanda"
+  },
+  "frankenstein": {
+    "title": "Frankenstein",
+    "author": "Mary Shelley",
+    "year": 1818,
+    "genre": "misterio",
+    "price": 1650,
+    "pages": 288,
+    "synopsis": "Víctor consigue dar vida a un cuerpo y huye de la habitación. Su criatura tendrá que aprender sola las palabras con las que pedirle cuentas.",
+    "opening": "Te alegrará saber que ninguna desgracia ha acompañado el inicio de una empresa que mirabas con tan malos ojos.",
+    "binding": "tapa blanda"
+  },
+  "niebla": {
+    "title": "Niebla",
+    "author": "Miguel de Unamuno",
+    "year": 1914,
+    "genre": "novela",
+    "price": 1150,
+    "pages": 224,
+    "synopsis": "Augusto sale de casa sin saber hacia dónde caminar. Cuando decide tomar las riendas de su vida, tropieza con el hombre que la escribe.",
+    "binding": "tapa blanda"
+  },
+  "alicia-en-el-pais-de-las-maravillas": {
+    "title": "Alicia en el país de las maravillas",
+    "author": "Lewis Carroll",
+    "year": 1865,
+    "genre": "aventura",
+    "price": 1550,
+    "pages": 208,
+    "synopsis": "Un conejo consulta el reloj y Alicia se precipita tras él. Al fondo de la madriguera hasta su propia estatura es una sorpresa.",
+    "opening": "Alicia empezaba a cansarse de estar sentada junto a su hermana en la orilla sin tener nada que hacer.",
+    "binding": "tapa blanda"
+  },
+  "campos-de-castilla": {
+    "title": "Campos de Castilla",
+    "author": "Antonio Machado",
+    "year": 1912,
+    "genre": "poesia",
+    "price": 1090,
+    "pages": 192,
+    "synopsis": "Una curva del Duero basta para detener el paseo. Entre chopos y tierras de labor, Machado deja que el paisaje nos cuente a quién echa de menos.",
+    "binding": "bolsillo"
+  },
+  "una-habitacion-propia": {
+    "title": "Una habitación propia",
+    "author": "Virginia Woolf",
+    "year": 1929,
+    "genre": "ensayo",
+    "price": 1390,
+    "pages": 176,
+    "synopsis": "Woolf hace las cuentas de lo que cuesta escribir una novela. Entran en el cálculo una cerradura, una renta y el derecho a pisar el césped.",
+    "opening": "Pero, diréis, te hemos pedido que hables de las mujeres y la novela. ¿Qué tiene eso que ver con una habitación propia?",
+    "binding": "bolsillo"
+  },
+  "romancero-gitano": {
+    "title": "Romancero gitano",
+    "author": "Federico García Lorca",
+    "year": 1928,
+    "genre": "poesia",
+    "price": 1400,
+    "pages": 144,
+    "synopsis": "La luna entra en una fragua y un niño le pide que se marche. Dieciocho romances donde el metal y el verde suenan a presagio.",
+    "opening": "La luna vino a la fragua\ncon su polisón de nardos.",
+    "binding": "bolsillo"
+  },
+  "la-metamorfosis": {
+    "title": "La metamorfosis",
+    "author": "Franz Kafka",
+    "year": 1915,
+    "genre": "misterio",
+    "price": 990,
+    "pages": 112,
+    "synopsis": "Gregorio despierta con un caparazón y lo primero que le preocupa es perder el tren. A la puerta del dormitorio ya está llamando su jefe.",
+    "opening": "Una mañana, al despertar de sueños intranquilos, Gregorio Samsa se encontró en su cama convertido en un insecto monstruoso.",
+    "binding": "bolsillo"
+  }
+}

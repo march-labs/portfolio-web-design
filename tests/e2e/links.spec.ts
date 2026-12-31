@@ -13,3 +13,10 @@ test('the catalogue links to Encargo only from its header menu', async ({ page }
   await expect(page.getByRole('navigation', { name: 'Menú del catálogo' })
     .getByRole('link', { name: 'Encargo', exact: true })).toHaveAttribute('href', siteRoot + 'encargo/')
 })
+
+test('the bookshop links to 48 distinct detail pages', async ({ page }) => {
+  await page.goto(siteRoot + 'llibres-coloms/')
+  const urls = await page.locator('.grid a').evaluateAll(links => links.map(a => a.getAttribute('href')))
+  expect(new Set(urls).size).toBe(48)
+  expect(urls.every(path => path?.startsWith(siteRoot + 'llibres-coloms/libro/'))).toBe(true)
+})

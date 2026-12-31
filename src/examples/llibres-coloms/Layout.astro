@@ -1,0 +1,84 @@
+---
+import '@fontsource-variable/parkinsans'
+import './styles/shop.css'
+import Mark from './components/Mark.astro'
+import { url } from '../../lib/url'
+const { title, home = false, bg = '#fff', ink = '#1b0e0a' } = Astro.props
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content={bg} />
+    <title>{title} | Llibres Coloms</title>
+    <link rel="icon" href={url('examples/llibres-coloms/icons/favicon.svg')} />
+    <link rel="apple-touch-icon" href={url('examples/llibres-coloms/icons/apple-touch-icon.png')} />
+  </head>
+  <body class:list={[{ home }]} style={{ '--bg': bg, '--ink': ink }}>
+    <header>
+      <a class="brand" aria-label="Llibres Coloms" href={url('llibres-coloms/')}>
+        <Mark />
+        <span>Llibres Coloms</span>
+      </a>
+      <a href={url('llibres-coloms/#libros')}>Libros</a>
+      <a href={url('llibres-coloms/cesta/')}>
+        Cesta (<span id="count">0</span>)
+      </a>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <div>
+        Carrer de les Ballesteries 24, Girona
+        <br />
+        <a href="https://www.google.com/maps/search/?api=1&query=Carrer+de+les+Ballesteries+24+Girona">
+          Cómo llegar
+        </a>
+      </div>
+      <div>
+        De lunes a viernes de 10 a 14 y de 16:30 a 20
+        <br />
+        Sábados de 10 a 14
+      </div>
+      <div>
+        <a href="tel:+34972000128">+34 972 000 128</a>
+        <br />
+        <a href="mailto:hola@llibrescoloms.example">hola@llibrescoloms.example</a>
+      </div>
+    </footer>
+    <canvas hidden aria-hidden="true"></canvas>
+    <script>
+      import './scripts/motion'
+    </script>
+    <dialog id="reserve" aria-labelledby="reserveTitle">
+      <button class="close" type="button">
+        Cerrar
+      </button>
+      <h2 id="reserveTitle">Reservar en tienda</h2>
+      <p id="selection"></p>
+      <form novalidate>
+        <label>
+          Nombre
+          <input name="nombre" autocomplete="given-name" required minlength="2" />
+        </label>
+        <label>
+          Teléfono
+          <input name="telefono" type="tel" autocomplete="tel" required />
+        </label>
+        <label>
+          Día de recogida<select name="dia"></select>
+        </label>
+        <small>Demostración. No se enviará la reserva.</small>
+        <button class="primary">Confirmar reserva</button>
+      </form>
+      <div role="status"></div>
+    </dialog>
+    <script>
+      import './scripts/store'
+    </script>
+  </body>
+</html>

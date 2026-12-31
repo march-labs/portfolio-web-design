@@ -1,0 +1,52 @@
+---
+import Layout from '../../examples/llibres-coloms/Layout.astro'
+import Grid from '../../examples/llibres-coloms/components/Grid.astro'
+import { books, genres, formats } from '../../examples/llibres-coloms/data/books'
+import { url } from '../../lib/url'
+---
+
+<Layout title="Librería en Girona" home>
+  <section class="hero">
+    <div class="intro">
+      <h1>Llibres Coloms</h1>
+      <p>Clásicos con portadas nuevas, en Girona y en tu casa.</p>
+      <a class="primary" href={url('llibres-coloms/#libros')}>
+        Ver los libros
+      </a>
+    </div>
+  </section>
+  <section id="libros">
+    <div class="wrap catalogue">
+      <h2 aria-live="polite">48 libros</h2>
+      <div class="toolbar">
+        <div class="controls">
+          <input type="search" aria-label="Buscar por título o autor" placeholder="Título o autor" />
+          <select aria-label="Formato">
+            <option value="">Cualquier formato</option>
+            {formats.map((f) => (
+              <option value={f}>{f[0].toUpperCase() + f.slice(1)}</option>
+            ))}
+          </select>
+          <button id="color" aria-pressed="false">
+            Por color
+          </button>
+        </div>
+        <div class="genres filters">
+          {Object.entries({ '': 'Todos', ...genres }).map(([key, name]) => (
+            <button data-genre={key} aria-pressed={!key}>
+              {name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <Grid books={books} />
+      <div id="none" hidden>
+        <p>No hay libros con estos filtros.</p>
+        <button>Limpiar filtros</button>
+      </div>
+    </div>
+  </section>
+</Layout>
+<script>
+  import '../../examples/llibres-coloms/scripts/catalog'
+</script>

@@ -11,7 +11,7 @@ const examples = [
   ['UD Los Almendros', 'los-almendros'],
   ['CB Pinar Alto', 'pinar-alto'],
   ['RAMAL Instalaciones', 'ramal'],
-  ['Candil', 'candil'],
+  ['Llibres Coloms', 'llibres-coloms'],
   ['CT Las Moreras', 'las-moreras'],
 ]
 

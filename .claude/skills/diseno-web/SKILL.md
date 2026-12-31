@@ -15,8 +15,8 @@ Pocas cosas y bien hechas: buenas prácticas, transiciones suaves y animaciones 
 - **Referencias:** mira `agent-hub/ideas/reels/`. De cada una apunta qué se toma (composición, ritmo, tiempo de una animación) y qué no (textos, fotos, marca, código). Combina varias; no calques una.
 - **Patrones:** si hace falta un mecanismo concreto, hay ejemplos en `references/patrones-reels.md`. Es una consulta, no una lista de tareas.
 - **Un gesto protagonista:** una sola idea memorable, que salga del oficio. Consulta el registro del final para no repetirla. Todo lo demás la acompaña.
-- **Un objeto propio:** la marca se reconoce en algo suyo que se repite en toda la web, como la balda de Candil. Un color y ese objeto pesan más que cinco recursos.
-- **El gesto sirve al producto:** la portada enseña lo que se vende y crea ambiente. Una animación larga de un objeto suelto, aunque sea bonita, retrasa lo importante. Por eso se retiró el libro que se abría en Candil. El producto se enseña entero, sin adornos de marca encima.
+- **Un objeto propio:** la marca se reconoce en algo suyo que se repite en toda la web, como la paloma de Llibres Coloms. Un color y ese objeto pesan más que cinco recursos.
+- **El gesto sirve al producto:** la portada enseña lo que se vende y crea ambiente. Una animación larga de un objeto suelto, aunque sea bonita, retrasa lo importante. El producto se enseña entero, sin adornos de marca encima.
 - **Prueba de intercambio:** cambia el nombre del cliente por el de otro sector. Si la web sigue funcionando igual, falta idea.
 
 ## 2. Ritmo de página
@@ -49,7 +49,7 @@ Antes de animar, nombra el propósito: respuesta a una acción, continuidad entr
 - El contenido se ve sin JavaScript y sin esperar a una animación. No se secuestra el scroll.
 
 ### Escena 3D sin 3D en el navegador
-Para una escena realista ligada al scroll: Blender (`pip install bpy==4.2.0`, Python 3.11) genera una imagen larga y la web la desplaza con `transform`. La luz va aparte, en una capa de degradado fija, y así los objetos entran y salen de ella. Conviene probar en pequeño antes del render final. Ejemplo: `scripts/render/candil/`.
+Para una escena realista ligada al scroll: Blender (`pip install bpy==4.2.0`, Python 3.11) genera una imagen larga y la web la desplaza con `transform`. La luz va aparte, en una capa de degradado fija, y así los objetos entran y salen de ella. Conviene probar en pequeño antes del render final.
 
 Resumen propio a partir de [emilkowalski/skills](https://github.com/emilkowalski/skills) (MIT).
 
@@ -109,4 +109,4 @@ En formularios, reservas y pagos mandan la claridad y la velocidad.
 | Pinar Alto | Balón y pabellón |
 | RAMAL | Nave 3D por instalaciones |
 | Las Moreras | Pista en perspectiva |
-| Candil | Balda de noche que pasa bajo la lámpara y un arco de luz naranja abre el catálogo |
+| Llibres Coloms | Pintura que gotea y descubre el catálogo; una gota del color del libro abre su ficha |

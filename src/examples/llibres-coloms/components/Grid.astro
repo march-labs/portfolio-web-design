@@ -1,0 +1,26 @@
+---
+import Volume from './Volume.astro'
+import { url } from '../../../lib/url'
+import { euros, type Book } from '../data/books'
+interface Props {
+  books: Book[]
+}
+const { books } = Astro.props
+---
+
+<div class="grid">
+  {books.map((book) => (
+    <a
+      data-slug={book.slug}
+      data-tone={book.bg}
+      href={url('llibres-coloms/libro/' + book.slug + '/')}
+    >
+      <Volume book={book} />
+      <span class="caption">
+        <strong>{book.title}</strong>
+        <span class="author">{book.author}</span>
+        <span>{euros(book.price)}</span>
+      </span>
+    </a>
+  ))}
+</div>

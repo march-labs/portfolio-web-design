@@ -4,7 +4,7 @@ import sharp from 'sharp'
 
 const root = new URL(process.argv[2] ?? 'http://127.0.0.1:4399/')
 const output = new URL('../../public/showcase/img/screens/', import.meta.url)
-const examples = ['ruido', 'bar-caribe', 'ines-arranz', 'mares', 'simon-lera', 'lia-ferro', 'los-almendros', 'pinar-alto', 'ramal', 'las-moreras', 'candil']
+const examples = ['ruido', 'bar-caribe', 'ines-arranz', 'mares', 'simon-lera', 'lia-ferro', 'los-almendros', 'pinar-alto', 'ramal', 'las-moreras', 'llibres-coloms']
 const selected = process.argv.slice(3)
 for (const name of selected) {
   if (!examples.includes(name)) throw new Error(`Ejemplo desconocido: ${name}`)
@@ -16,7 +16,7 @@ const viewports = [
 
 await mkdir(output, { recursive: true })
 const targets = selected.length ? selected : examples
-const browser = await chromium.launch(targets.includes('las-moreras')
+const browser = await chromium.launch(targets.includes('las-moreras') || targets.includes('llibres-coloms')
   ? { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }
   : {})
 try {
@@ -24,6 +24,7 @@ try {
     const page = await browser.newPage({ viewport, reducedMotion: 'reduce', hasTouch: device === 'mobile' })
     try {
       for (const example of targets) {
+        await page.emulateMedia({ reducedMotion: example === 'llibres-coloms' ? 'no-preference' : 'reduce' })
         const url = new URL(`${example}/`, root)
         const response = await page.goto(url.href)
         if (!response?.ok()) throw new Error(`No se pudo cargar ${url}`)

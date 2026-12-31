@@ -6,5 +6,6 @@ export default defineConfig({
   site: process.env.SITE_URL ?? 'https://marchrovira.com',
   base: process.env.BASE_PATH ?? '/',
   output: 'static',
+  redirects: { '/candil/': '/llibres-coloms/' },
   trailingSlash: 'always',
 })

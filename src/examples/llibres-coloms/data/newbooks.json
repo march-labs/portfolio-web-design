@@ -1,0 +1,242 @@
+{
+ "solitud": {
+  "title": "Solitud",
+  "author": "Víctor Català",
+  "year": 1905,
+  "pages": 288,
+  "genre": "novela",
+  "price": 1790,
+  "binding": "tapa blanda",
+  "synopsis": "Mila llega con su marido a una ermita perdida en la montaña. El silencio, un pastor que cuenta historias y un hombre al que teme le enseñan a decidir por sí misma."
+ },
+ "canigo": {
+  "title": "Canigó",
+  "author": "Jacint Verdaguer",
+  "year": 1886,
+  "pages": 240,
+  "genre": "poesia",
+  "price": 1650,
+  "binding": "tapa blanda",
+  "synopsis": "Un caballero sube a la montaña y se queda con la reina de las hadas mientras los suyos van a la guerra. El gran poema de los Pirineos."
+ },
+ "l-auca-del-senyor-esteve": {
+  "title": "L’auca del senyor Esteve",
+  "author": "Santiago Rusiñol",
+  "year": 1907,
+  "pages": 272,
+  "genre": "novela",
+  "price": 1590,
+  "binding": "tapa blanda",
+  "synopsis": "Tres generaciones detrás del mostrador de La Puntual, una mercería de la Ribera. El problema llega cuando el nieto quiere ser escultor."
+ },
+ "tirant-lo-blanc": {
+  "title": "Tirant lo Blanc",
+  "author": "Joanot Martorell",
+  "year": 1490,
+  "pages": 980,
+  "genre": "aventura",
+  "price": 3200,
+  "binding": "tapa dura",
+  "synopsis": "Un caballero bretón gana torneos, salva Constantinopla y pierde la cabeza por la princesa Carmesina. Cervantes lo salvó de la hoguera."
+ },
+ "terra-baixa": {
+  "title": "Terra baixa",
+  "author": "Àngel Guimerà",
+  "year": 1897,
+  "pages": 176,
+  "genre": "teatro",
+  "price": 1290,
+  "binding": "bolsillo",
+  "synopsis": "Manelic baja de la montaña para casarse con Marta sin saber que ella pertenece al amo. Un drama en tres actos que acaba a dentelladas."
+ },
+ "la-bogeria": {
+  "title": "La bogeria",
+  "author": "Narcís Oller",
+  "year": 1899,
+  "pages": 160,
+  "genre": "novela",
+  "price": 1190,
+  "binding": "bolsillo",
+  "synopsis": "Daniel Serrallonga se exalta por todo y sus amigos se ríen. Años después discuten cuándo empezó su locura y qué parte tuvieron ellos."
+ },
+ "ana-karenina": {
+  "title": "Ana Karenina",
+  "author": "Lev Tolstói",
+  "year": 1878,
+  "pages": 1010,
+  "genre": "novela",
+  "price": 2890,
+  "binding": "tapa dura",
+  "synopsis": "Ana deja a su marido por un oficial y San Petersburgo le cierra las puertas. En el campo, Levin busca otra forma de vivir."
+ },
+ "nana": {
+  "title": "Nana",
+  "author": "Émile Zola",
+  "year": 1880,
+  "pages": 480,
+  "genre": "novela",
+  "price": 1690,
+  "binding": "tapa blanda",
+  "synopsis": "No sabe cantar ni actuar, pero llena el teatro cada noche. Nana arruina a medio París en los últimos años del Segundo Imperio."
+ },
+ "middlemarch": {
+  "title": "Middlemarch",
+  "author": "George Eliot",
+  "year": 1871,
+  "pages": 912,
+  "genre": "novela",
+  "price": 2790,
+  "binding": "tapa dura",
+  "synopsis": "Dorothea quiere cambiar el mundo y se casa con el hombre equivocado. Una ciudad entera de provincias, con sus deudas, bodas y secretos."
+ },
+ "grandes-esperanzas": {
+  "title": "Grandes esperanzas",
+  "author": "Charles Dickens",
+  "year": 1861,
+  "pages": 620,
+  "genre": "novela",
+  "price": 2190,
+  "binding": "tapa dura",
+  "synopsis": "Pip ayuda a un preso fugado en un cementerio. Años después alguien paga su educación en Londres y él cree saber quién es."
+ },
+ "estudio-en-escarlata": {
+  "title": "Estudio en escarlata",
+  "author": "Arthur Conan Doyle",
+  "year": 1887,
+  "pages": 208,
+  "genre": "misterio",
+  "price": 1290,
+  "binding": "bolsillo",
+  "synopsis": "Un cadáver sin heridas, una palabra escrita con sangre y un médico que busca compañero de piso. Así se conocen Holmes y Watson."
+ },
+ "el-retrato-de-dorian-gray": {
+  "title": "El retrato de Dorian Gray",
+  "author": "Oscar Wilde",
+  "year": 1890,
+  "pages": 304,
+  "genre": "novela",
+  "price": 1890,
+  "binding": "tapa dura",
+  "synopsis": "Dorian no envejece. Lo hace su retrato, escondido en el desván, que guarda la cuenta de todo lo que ha hecho."
+ },
+ "emma": {
+  "title": "Emma",
+  "author": "Jane Austen",
+  "year": 1815,
+  "pages": 528,
+  "genre": "novela",
+  "price": 1950,
+  "binding": "tapa dura",
+  "synopsis": "Emma Woodhouse se cree buena casamentera. Se equivoca con todos los vecinos y también con lo que siente ella."
+ },
+ "walden": {
+  "title": "Walden",
+  "author": "Henry David Thoreau",
+  "year": 1854,
+  "pages": 352,
+  "genre": "ensayo",
+  "price": 1690,
+  "binding": "tapa blanda",
+  "synopsis": "Dos años, dos meses y dos días en una cabaña junto a un lago. Thoreau anota lo que gasta, lo que planta y lo que piensa."
+ },
+ "noches-blancas": {
+  "title": "Noches blancas",
+  "author": "Fiódor Dostoyevski",
+  "year": 1848,
+  "pages": 112,
+  "genre": "novela",
+  "price": 990,
+  "binding": "bolsillo",
+  "synopsis": "Dos desconocidos se encuentran en un puente de San Petersburgo. Tienen cuatro noches para contárselo todo."
+ },
+ "viaje-al-centro-de-la-tierra": {
+  "title": "Viaje al centro de la Tierra",
+  "author": "Julio Verne",
+  "year": 1864,
+  "pages": 320,
+  "genre": "aventura",
+  "price": 1490,
+  "binding": "bolsillo",
+  "synopsis": "Un pergamino en clave lleva al profesor Lidenbrock a un volcán de Islandia. Su sobrino preferiría quedarse en casa."
+ },
+ "odisea": {
+  "title": "Odisea",
+  "author": "Homero",
+  "year": -700,
+  "pages": 512,
+  "genre": "poesia",
+  "price": 2290,
+  "binding": "tapa dura",
+  "synopsis": "Ulises tarda diez años en volver de Troya. En casa, Penélope teje de día y desteje de noche."
+ },
+ "hojas-de-hierba": {
+  "title": "Hojas de hierba",
+  "author": "Walt Whitman",
+  "year": 1855,
+  "pages": 448,
+  "genre": "poesia",
+  "price": 1890,
+  "binding": "tapa blanda",
+  "synopsis": "Whitman canta a los cuerpos, a los oficios y a los caminos. Pasó la vida entera ampliando este único libro."
+ },
+ "el-jardin-secreto": {
+  "title": "El jardín secreto",
+  "author": "Frances Hodgson Burnett",
+  "year": 1911,
+  "pages": 336,
+  "genre": "aventura",
+  "price": 1590,
+  "binding": "tapa blanda",
+  "synopsis": "Mary Lennox encuentra la llave de un jardín cerrado desde hace diez años. Decide que aún está vivo."
+ },
+ "las-flores-del-mal": {
+  "title": "Las flores del mal",
+  "author": "Charles Baudelaire",
+  "year": 1857,
+  "pages": 256,
+  "genre": "poesia",
+  "price": 1690,
+  "binding": "tapa blanda",
+  "synopsis": "París, el tedio, el vino y la belleza de lo que se estropea. Un tribunal prohibió seis de estos poemas."
+ },
+ "al-faro": {
+  "title": "Al faro",
+  "author": "Virginia Woolf",
+  "year": 1927,
+  "pages": 256,
+  "genre": "novela",
+  "price": 1750,
+  "binding": "tapa blanda",
+  "synopsis": "Los Ramsay prometen a su hijo una excursión al faro. Pasan diez años y una guerra antes de que la barca salga."
+ },
+ "kokoro": {
+  "title": "Kokoro",
+  "author": "Natsume Sōseki",
+  "year": 1914,
+  "pages": 288,
+  "genre": "novela",
+  "price": 1650,
+  "binding": "tapa blanda",
+  "synopsis": "Un estudiante admira a un hombre que visita cada mes la misma tumba. Una carta larga explica por qué."
+ },
+ "el-corazon-de-las-tinieblas": {
+  "title": "El corazón de las tinieblas",
+  "author": "Joseph Conrad",
+  "year": 1899,
+  "pages": 144,
+  "genre": "aventura",
+  "price": 1190,
+  "binding": "bolsillo",
+  "synopsis": "Marlow remonta un río africano en busca de Kurtz, el mejor agente de la compañía. Cuanto más se acerca, menos entiende el negocio."
+ },
+ "cuento-de-navidad": {
+  "title": "Cuento de Navidad",
+  "author": "Charles Dickens",
+  "year": 1843,
+  "pages": 128,
+  "genre": "novela",
+  "price": 1090,
+  "binding": "bolsillo",
+  "synopsis": "Tres fantasmas visitan a Scrooge en una sola noche. Por la mañana manda comprar el pavo más grande de la tienda."
+ }
+}

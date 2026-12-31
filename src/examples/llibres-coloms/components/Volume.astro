@@ -1,0 +1,23 @@
+---
+import { url } from '../../../lib/url'
+import type { Book } from '../data/books'
+interface Props {
+  book: Book
+  large?: boolean
+}
+const { book, large } = Astro.props
+const path = url('examples/llibres-coloms/img/libros/' + book.slug)
+---
+
+<span class="cover" data-format={book.binding}>
+  <img
+    width="800"
+    height="1200"
+    src={path + '.webp'}
+    srcset={path + '-400w.webp 400w, ' + path + '.webp 800w'}
+    sizes={large ? '(max-width:767px) 65vw, 38vw' : '(max-width:767px) 44vw, 23vw'}
+    alt=""
+    loading={large ? 'eager' : 'lazy'}
+    style={large ? { 'view-transition-name': 'book-' + book.slug } : {}}
+  />
+</span>
